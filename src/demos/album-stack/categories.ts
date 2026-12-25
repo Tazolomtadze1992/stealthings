@@ -2,7 +2,7 @@ import albumData from './albums.json'
 
 /**
  * Your hip-hop categories. Covers + 30s previews come from albums.json
- * (fetched from Apple's iTunes Search API and saved into public/albums/).
+ * (from Apple's iTunes Search API) and load from Apple, no files are kept here.
  *
  * Every category always has 7 slots. A slot with no album yet stays a solid
  * colour block from `fallback` — the greybox never fully goes away, which is
