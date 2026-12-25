@@ -60,12 +60,12 @@ function All() {
   const mine = demos.filter((d) => d.by === 'tazo')
   return (
     <div className="px-3 pb-24 md:px-5">
-      <Section title="Clerk" demos={clerk} first />
+      <Section title="Learning from Lorenzo" demos={his} first />
       <Section title="AccessGrid" demos={grid} />
       <Section title="Website sections" demos={site} />
       <Section title="Product interactions" demos={product} />
-      <Section title="Learning from Lorenzo" demos={his} />
       <Section title="Mine" demos={mine} />
+      <Section title="Clerk" demos={clerk} />
       <footer className="mt-10 flex flex-wrap gap-x-6 gap-y-1 px-1 text-sm text-black/55">
         <span>Originals by the people named on each page, many by <a className="text-black underline decoration-black/25 underline-offset-3 hover:decoration-black" href="https://x.com/lorenzodossi" target="_blank" rel="noreferrer">Lorenzo Dossi</a></span>
         <span>Photos: <a className="text-black underline decoration-black/25 underline-offset-3 hover:decoration-black" href="https://mjpro.ai" target="_blank" rel="noreferrer">MJ Pro by ciguleva</a></span>

@@ -55,7 +55,7 @@ edge and the photo crops itself by 3.4px to make room. Selected and not selected
 
 ## Website sections
 
-Twelve pieces in the gallery's first section are straight copies of live ElevenLabs and ElevenReader page sections,
+Twelve pieces under "Website sections" are straight copies of live ElevenLabs and ElevenReader page sections,
 measured on the pages (sizes, colours, timings). Only photos, words and the font are ours. Lorenzo works on those sites,
 but nothing on them says who made which section. Copy first, restyle later in the project that needs it: each piece
 keeps its colours, corners and font as a few variables at the top of its CSS.

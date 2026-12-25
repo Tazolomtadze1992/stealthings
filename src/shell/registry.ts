@@ -157,6 +157,9 @@ export const demos: DemoMeta[] = [
   { slug: 'orbit', title: 'Orbit', blurb: 'No 3D engine: one rotation, and every circle is redrawn as the exact ellipse you would see.', by: 'lorenzo', from: 'video', differs: 'Click replays the intro', post: post('2106052830129991758'), size: 'wide', zoom: 0.5 },
   { slug: 'album-stack', title: 'Album stack', blurb: 'The genre stack made square, with my records and real previews.', by: 'tazo', size: 'wide', zoom: 0.62 },
 ]
+// Same order as the sections in Gallery.tsx, so the arrows on a piece page walk through the gallery from top to bottom.
+const ORDER: DemoMeta['by'][] = ['lorenzo', 'accessgrid', 'site', 'product', 'tazo', 'clerk']
+demos.sort((a, b) => ORDER.indexOf(a.by) - ORDER.indexOf(b.by))
 export { post }
 
 const modules = import.meta.glob<{ default: ComponentType<DemoProps> }>('../demos/*/Demo.tsx')
