@@ -1,0 +1,59 @@
+.ruler-timeline {
+  --ink: #000;
+  --muted: rgb(119 113 105);
+  --surface: rgb(245 243 241);
+  --button: #fff;
+  --line: rgb(0 0 0 / .075);
+  --ring: rgb(229 229 229);
+  --tick: rgb(0 0 0 / .12);
+  --corner: 16px;
+  --display: "Inter Tight", "Inter", sans-serif;
+  --text: "Inter", sans-serif;
+  --ease: cubic-bezier(.4, 0, .2, 1);
+
+  container-type: inline-size; width: 100%; max-width: 1280px; color: var(--ink); font: 400 16px/24px var(--text);
+}
+.ruler-timeline-inner { padding: 0 77px; }
+.ruler-timeline :is(h2, h3, p) { margin: 0; font-weight: 400; text-box: trim-both cap alphabetic; } /* text boxes end at the letters, so the gaps are real */
+.ruler-timeline button { padding: 0; border: 0; border-radius: 999px; color: inherit; cursor: pointer; }
+.ruler-timeline button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.ruler-timeline header { display: grid; grid-template-columns: 517px 517px; justify-content: space-between; align-items: center; padding: 0 20px; }
+.ruler-timeline h2 { font: 400 32px/36px var(--display); letter-spacing: .035em; text-wrap: balance; }
+.ruler-timeline header p { font-size: 15px; line-height: 22px; letter-spacing: .01em; }
+
+.ruler-timeline-panel { box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; place-content: center; column-gap: 28px; min-height: 496px; margin-top: 40px; padding: 96px max(64px, 50% - 448px); border-radius: var(--corner); background: var(--surface); box-shadow: inset 0 0 0 .5px var(--line); }
+.ruler-timeline-arrow { display: grid; place-items: center; align-self: start; width: 40px; height: 40px; margin-top: 78.5px; background: var(--button); box-shadow: 0 0 0 .5px rgb(0 0 0 / .125), 0 1px 1px rgb(0 0 0 / .04), 0 2px 4px rgb(0 0 0 / .04); }
+
+/* Three rows: name, ruler, words. Every event covers all three, one on top of the other, so the longest text sets the height. */
+.ruler-timeline-stage { display: grid; grid-template-rows: auto 142px auto; row-gap: 16px; justify-self: center; width: round(down, 100%, 8px); }
+.ruler-timeline-ruler { grid-area: 2 / 1; position: relative; background: linear-gradient(90deg, var(--tick) .5px, transparent .5px calc(100% - .5px), var(--tick) 0) 50% 50% / 9px 9px repeat-x; }
+.ruler-timeline-ruler button { position: absolute; inset: 0 auto 0 calc(50% - 5px - round(down, var(--at), 9px) - 9px); width: 19px; background: none; }
+.ruler-timeline-ruler i { position: absolute; left: 9px; top: calc(50% - 4.5px); width: 1px; height: 9px; background: var(--ink); }
+.ruler-timeline-ruler button::after { content: ''; position: absolute; inset: 0; border: 1px solid var(--ring); border-radius: inherit; opacity: 0; }
+.ruler-timeline-ruler i, .ruler-timeline-ruler button::after { transition: transform 300ms var(--ease), opacity 300ms var(--ease); }
+.ruler-timeline-ruler [aria-selected='true'] i { transform: scale(1.5, 13.78); }
+.ruler-timeline-ruler [aria-selected='true']::after { opacity: 1; }
+
+.ruler-timeline-event { grid-area: 1 / 1 / -1 / 1; position: relative; left: calc(50% - 5px - round(down, var(--at), 9px) - 127.5px); display: grid; grid-template-rows: subgrid; width: 256px; text-align: center; text-wrap: balance; pointer-events: none; }
+.ruler-timeline-event h3 { font-size: 16px; letter-spacing: .01em; }
+.ruler-timeline-event div { grid-row: 3; }
+.ruler-timeline-event p { font-size: 14px; line-height: 21px; letter-spacing: .01em; }
+.ruler-timeline-event p + p { margin-top: 16px; color: var(--muted); }
+.ruler-timeline-event :is(h3, p) { opacity: 0; transform: translateY(var(--from, -4px)); transition: opacity 300ms var(--ease), transform 300ms var(--ease); }
+.ruler-timeline-event h3 { --from: 4px; }
+.ruler-timeline-event[data-on='true'] :is(h3, p) { opacity: 1; transform: none; transition-delay: 100ms; }
+.ruler-timeline-event[data-on='true'] p { transition-delay: 150ms; }
+.ruler-timeline-event[data-on='true'] p + p { transition-delay: 200ms; }
+
+@container (max-width: 1150px) { .ruler-timeline-inner { padding: 0 29px; } .ruler-timeline header { grid-template-columns: 1fr 1fr; gap: 32px; } }
+@container (max-width: 767px) {
+  .ruler-timeline header { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 0 16px; }
+  .ruler-timeline h2 { font-size: 26px; line-height: 32px; }
+  .ruler-timeline-panel { --corner: 12px; grid-template-columns: 1fr 1fr; gap: 24px 16px; min-height: 0; margin-top: 24px; padding: 48px 32px 40px; }
+  .ruler-timeline-stage { grid-area: 1 / 1 / auto / -1; }
+  .ruler-timeline-event { left: 0; width: 100%; max-width: 256px; justify-self: center; }
+  .ruler-timeline-arrow { margin: 0; }
+  .ruler-timeline-arrow[data-back] { justify-self: end; }
+}
+@media (prefers-reduced-motion: reduce) { .ruler-timeline *, .ruler-timeline *::after { transition: none !important; } }

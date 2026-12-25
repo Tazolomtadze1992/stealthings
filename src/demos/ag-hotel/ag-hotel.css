@@ -1,0 +1,91 @@
+/* Hotel key in the phone */
+.ag-hotel, .ag-hotel-scene {
+  --ag-hotel-back: #1b1b1e;
+  --ag-hotel-panel: #26262b;
+  --ag-hotel-glass: rgb(255 255 255 / 0.06);
+  --ag-hotel-member: radial-gradient(456.68px 204px at 150px 204px, #9c9387, #aba7a0);
+  --ag-hotel-corner: 16px;
+  --ag-hotel-phone: -apple-system, 'SF Pro Text', 'Inter', sans-serif;
+  --ag-hotel-body: 'Inter', sans-serif;
+}
+/* ---- The stage: 1216 by 600, shrunk to the width it is given ---- */
+.ag-hotel-scene { position: relative; width: 100%; aspect-ratio: 1216 / 600; container-type: inline-size; pointer-events: none; }
+/* tan(atan2(a, b)) is a trick to get a / b as a plain number out of two lengths. */
+.ag-hotel-stage { position: absolute; left: 50%; top: 50%; width: 1216px; height: 600px; margin: -300px 0 0 -608px; scale: tan(atan2(100cqw, 1216px)); }
+/* Phones: the panel is 4 to 3 and shows the middle of the stage, as on the site. */
+@media (max-width: 767px) { .ag-hotel-scene { aspect-ratio: 4 / 3; } .ag-hotel-stage { scale: .45; } }
+.ag-hotel-stage * { box-sizing: border-box; margin: 0; padding: 0; }
+.ag-hotel-stage :is(i, b, span, p, div, svg, ol, li, em, img) { max-width: none; }
+.ag-hotel-stage { font: 400 13px/20px var(--ag-hotel-phone); color: #fff; }
+.ag-hotel-stage > * { position: absolute; }
+.ag-hotel-stage b { font-weight: 510; }
+.ag-hotel-phone { left: 381px; top: 13px; }
+.ag-hotel-phone text { font: 500 13px var(--ag-hotel-phone); letter-spacing: -0.02px; }
+.ag-hotel-body { filter: drop-shadow(0 6px 4px rgb(0 0 0 / 0.06)) drop-shadow(0 6px 28px rgb(0 0 0 / 0.05)); }
+.ag-hotel-stage[data-member] { mask-image: radial-gradient(814.72px 402px at 608px 197px, #000 62.9%, transparent 99%); }
+
+.ag-hotel-round { top: 133px; width: 32px; height: 32px; border-radius: 48px; background: var(--ag-hotel-glass); box-shadow: inset 0 -0.5px 0 rgb(255 255 255 / 0.16), inset 0 0.5px 0 rgb(255 255 255 / 0.16); fill: none; stroke: rgb(255 255 255 / 0.85); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.ag-hotel-card { left: 458px; top: 181px; width: 300px; height: 199px; overflow: hidden; border-radius: var(--ag-hotel-corner); box-shadow: 0 2px 5px rgb(0 0 0 / 0.2), 0 0 68px rgb(104 113 121 / 0.3); background: #3d3a36; }
+.ag-hotel-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.1), inset 0 -1px 0 rgb(255 255 255 / 0.1); }
+[data-member] .ag-hotel-card { background: var(--ag-hotel-member); box-shadow: 0 2px 5px rgb(0 0 0 / 0.2), 0 0 68px 5px rgb(255 255 255 / 0.16); }
+[data-member] .ag-hotel-card::after { box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.2), inset 0 -1px 0 rgb(255 255 255 / 0.1); }
+.ag-hotel-card > * { position: absolute; white-space: nowrap; }
+.ag-hotel-card img { left: -4px; top: -74px; width: 309px; height: 309px; object-fit: cover; }
+.ag-hotel-logo { left: 16px; top: 19px; display: flex; align-items: center; gap: 7px; font: 600 20px/22px var(--ag-hotel-body); letter-spacing: -0.6px; }
+.ag-hotel-stay { right: 16px; top: 12px; text-align: right; }
+.ag-hotel-stay b, .ag-hotel-member b { display: block; font-size: 9px; font-weight: 650; line-height: 16px; }
+.ag-hotel-stay span { display: block; font-size: 16px; font-weight: 440; line-height: 20px; letter-spacing: -0.64px; }
+[data-member] .ag-hotel-stay span, .ag-hotel-member span { display: block; font-size: 15px; font-weight: 510; line-height: 24px; letter-spacing: 0; }
+.ag-hotel-member b { font-weight: 540; }
+.ag-hotel-member { left: 16px; top: 143px; }
+.ag-hotel-title { left: 16px; top: 159px; font-size: 18px; line-height: 24px; }
+.ag-hotel-arch { left: 90px; top: 47px; mix-blend-mode: overlay; }
+.ag-hotel-globe { left: 15.5px; top: 22.5px; }
+.ag-hotel-shine { inset: 0; background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.1) 50%, transparent 70%); transform: translateX(-100%); }
+
+.ag-hotel-box { left: 458px; width: 300px; height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: var(--ag-hotel-corner); background: var(--ag-hotel-glass); letter-spacing: -0.13px; white-space: nowrap; }
+.ag-hotel-tall { height: 92px; }
+.ag-hotel-box p { display: flex; flex-direction: column; gap: 4px; }
+.ag-hotel-box b { font-size: 20px; line-height: 20px; letter-spacing: -0.8px; font-variant-numeric: lining-nums tabular-nums; }
+.ag-hotel-box .ag-hotel-loose { letter-spacing: 0; }
+.ag-hotel-box strong { font-weight: 510; }
+.ag-hotel-box p span { font-variant-numeric: lining-nums tabular-nums; opacity: 0.5; }
+.ag-hotel-key { align-self: flex-start; margin-top: 4px !important; }
+.ag-hotel-head { left: 474px; top: 512px; font-size: 15px; line-height: 20px; letter-spacing: -0.15px; }
+.ag-hotel-go { position: relative; width: 93.5px; height: 36px; border-radius: 56px; background: rgb(255 255 255 / 0.12); font-weight: 540; }
+.ag-hotel-go em { position: absolute; right: 12px; top: 8px; font-style: normal; }
+.ag-hotel-go em:first-child { opacity: 0; }
+
+/* ---- The panel and the feature line ---- */
+.ag-hotel { box-sizing: border-box; width: 100%; padding: 24px max(24px, calc((100% - 1216px) / 2)) 40px; border-radius: 6px; background: var(--ag-hotel-back); color: #fff; }
+.ag-hotel-panel { position: relative; aspect-ratio: 1216 / 600; overflow: hidden; border-radius: 6px; background: var(--ag-hotel-panel); }
+/* The new picture fades and comes into focus over the last one. */
+.ag-hotel-layer { position: absolute; inset: 0; background: var(--ag-hotel-panel); animation: ag-hotel-in 300ms cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+@keyframes ag-hotel-in { from { opacity: 0; filter: blur(2px); } }
+.ag-hotel-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 264px)); gap: 48px; margin: 40px 0 0; padding: 0; list-style: none; }
+.ag-hotel-item { position: relative; opacity: 0.5; transition: opacity 200ms ease, transform 300ms cubic-bezier(0.23, 1, 0.32, 1); }
+.ag-hotel-item[data-open] { opacity: 1; transform: translateY(-8px); }
+.ag-hotel-item p { margin: 16px 0 0; font: 400 14px/24px var(--ag-hotel-body); letter-spacing: -0.14px; color: #b8b9c1; }
+.ag-hotel-item button { display: inline; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: 500; letter-spacing: inherit; color: #fff; cursor: pointer; outline: none; }
+.ag-hotel-item button::after { content: ''; position: absolute; inset: 0; }
+.ag-hotel-item:has(button:focus-visible) { outline: 2px solid #fff; outline-offset: 6px; border-radius: 4px; }
+.ag-hotel-icon { display: block; width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.ag-hotel-ring { position: absolute; top: 4px; right: 0; width: 16px; height: 16px; opacity: 0; transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1); fill: none; stroke: #fff; stroke-width: 1.5; }
+.ag-hotel-ring circle:first-child { stroke: rgb(255 255 255 / 0.16); }
+.ag-hotel-ring circle + circle { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ag-hotel-ring path { stroke-width: 1.1; stroke-linecap: round; opacity: 0; transform: scale(0.7); transform-origin: center; transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1), transform 260ms cubic-bezier(0.23, 1, 0.32, 1); }
+.ag-hotel-item[data-open] .ag-hotel-ring { opacity: 1; }
+.ag-hotel-items[data-held] .ag-hotel-item[data-open] .ag-hotel-ring path { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) { .ag-hotel-item:not([data-open]):hover { opacity: 0.85; } }
+@media (max-width: 1023px) { .ag-hotel-items { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 767px) {
+  .ag-hotel-panel { aspect-ratio: 4 / 3; }
+  .ag-hotel-items { grid-template-columns: 1fr; gap: 40px; }
+  .ag-hotel-item[data-open] { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ag-hotel-ring { display: none; }
+  .ag-hotel-item { transition: opacity 200ms ease; }
+  .ag-hotel-layer { animation: ag-hotel-plain 200ms ease backwards; }
+  @keyframes ag-hotel-plain { from { opacity: 0; } }
+}

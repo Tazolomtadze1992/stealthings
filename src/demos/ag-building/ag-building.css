@@ -1,0 +1,74 @@
+/* Windows light up */
+.ag-building, .ag-building-scene {
+  --ag-building-back: #1b1b1e;
+  --ag-building-panel: #26262b;
+  --ag-building-wall: #3a3a40;
+  --ag-building-sill: #42424a;
+  --ag-building-light: #b8b9c1;
+  --ag-building-key: #285df5;
+  --ag-building-body: 'Inter', sans-serif;
+}
+/* ---- The stage: 1216 by 600, shrunk to the width it is given ---- */
+.ag-building-scene { position: relative; width: 100%; aspect-ratio: 1216 / 600; container-type: inline-size; pointer-events: none; }
+/* tan(atan2(a, b)) is a trick to get a / b as a plain number out of two lengths. */
+.ag-building-stage { position: absolute; left: 50%; top: 50%; width: 1216px; height: 600px; margin: -300px 0 0 -608px; scale: tan(atan2(100cqw, 1216px)); }
+/* Phones: the panel is 4 to 3 and shows the middle of the stage, as on the site. */
+@media (max-width: 767px) { .ag-building-scene { aspect-ratio: 4 / 3; } .ag-building-stage { scale: .42; } }
+.ag-building-stage * { box-sizing: border-box; margin: 0; padding: 0; }
+.ag-building-stage :is(i, b, span, p, div, svg, ol, li, em, img) { max-width: none; }
+.ag-building-stage { font-family: var(--ag-building-body); letter-spacing: -0.2px; }
+.ag-building-house { position: absolute; inset: 128px 0 0; mask-image: linear-gradient(to bottom, #000 200px, rgb(0 0 0 / 0.6) 330px, transparent 430px); }
+.ag-building-wall { position: absolute; background: var(--ag-building-wall); }
+.ag-building-roof { left: 232px; top: 0; width: 432px; height: 16px; clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 4px 100%); }
+.ag-building-post { left: 254px; top: 16px; bottom: 0; width: 4px; }
+.ag-building-post + .ag-building-post { left: 638px; }
+.ag-building-win { position: absolute; display: flex; gap: 4px; width: 100px; height: 100px; }
+.ag-building-win::after { content: ''; position: absolute; left: -5px; right: -5px; top: 100%; height: 6px; background: var(--ag-building-sill); }
+.ag-building-win i { flex: 1 1 0; background: var(--ag-building-wall); }
+.ag-building-win[data-lit] i { background: var(--ag-building-light); box-shadow: 0 0 16px rgb(184 185 193 / 0.18); }
+.ag-building-list { position: absolute; left: 710px; top: 231px; width: 273px; list-style: none; }
+.ag-building-row { display: flex; align-items: center; gap: 12px; height: 40px; }
+.ag-building-row + .ag-building-row { border-top: 1px solid rgb(255 255 255 / 0.04); }
+.ag-building-unit { display: grid; flex: 0 0 26px; place-items: center; height: 20px; border-radius: 4px; background: rgb(0 0 0 / 0.14); font-size: 11px; line-height: 20px; color: #747583; }
+.ag-building-name { position: relative; flex: auto; font-size: 14px; line-height: 24px; color: #fff; white-space: nowrap; }
+.ag-building-chip { position: relative; display: inline-flex; align-items: center; justify-content: center; height: 20px; padding: 0 5px; overflow: hidden; border-radius: 4px; background: var(--ag-building-wall); font-weight: 500; font-size: 11px; line-height: 20px; letter-spacing: -0.35px; color: #d9d9de; white-space: nowrap; transition: background-color 300ms ease, color 300ms ease; }
+.ag-building-chip[data-state='soon'] { color: #92939e; }
+.ag-building-chip:is([data-state='moving'], [data-state='issued']) { background: var(--ag-building-key); color: #fff; }
+/* The light: a bright copy of the name seen through a soft 56px lamp, and a 24px sheen for the chip. */
+.ag-building-lamp { position: absolute; left: 0; top: -8px; width: 56px; height: 40px; overflow: hidden; opacity: 0; mask-image: linear-gradient(90deg, transparent, #000 35%, #000 65%, transparent); }
+.ag-building-lamp > span { position: absolute; left: 0; top: 8px; color: #fff; text-shadow: 0 0 4px #fff, 0 0 10px rgb(255 255 255 / 0.8), 0 0 18px rgb(255 255 255 / 0.45); }
+.ag-building-sheen { position: absolute; inset: 0 auto 0 0; width: 24px; background: linear-gradient(90deg, rgb(255 255 255 / 0), rgb(255 255 255 / 0.5), rgb(255 255 255 / 0)); opacity: 0; }
+
+/* ---- The panel and the feature line ---- */
+.ag-building { box-sizing: border-box; width: 100%; padding: 24px max(24px, calc((100% - 1216px) / 2)) 40px; border-radius: 6px; background: var(--ag-building-back); color: #fff; }
+.ag-building-panel { position: relative; aspect-ratio: 1216 / 600; overflow: hidden; border-radius: 6px; background: var(--ag-building-panel); }
+/* The new picture fades and comes into focus over the last one. */
+.ag-building-layer { position: absolute; inset: 0; background: var(--ag-building-panel); animation: ag-building-in 300ms cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+@keyframes ag-building-in { from { opacity: 0; filter: blur(2px); } }
+.ag-building-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 264px)); gap: 48px; margin: 40px 0 0; padding: 0; list-style: none; }
+.ag-building-item { position: relative; opacity: 0.5; transition: opacity 200ms ease, transform 300ms cubic-bezier(0.23, 1, 0.32, 1); }
+.ag-building-item[data-open] { opacity: 1; transform: translateY(-8px); }
+.ag-building-item p { margin: 16px 0 0; font: 400 14px/24px var(--ag-building-body); letter-spacing: -0.14px; color: #b8b9c1; }
+.ag-building-item button { display: inline; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: 500; letter-spacing: inherit; color: #fff; cursor: pointer; outline: none; }
+.ag-building-item button::after { content: ''; position: absolute; inset: 0; }
+.ag-building-item:has(button:focus-visible) { outline: 2px solid #fff; outline-offset: 6px; border-radius: 4px; }
+.ag-building-icon { display: block; width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.ag-building-ring { position: absolute; top: 4px; right: 0; width: 16px; height: 16px; opacity: 0; transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1); fill: none; stroke: #fff; stroke-width: 1.5; }
+.ag-building-ring circle:first-child { stroke: rgb(255 255 255 / 0.16); }
+.ag-building-ring circle + circle { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ag-building-ring path { stroke-width: 1.1; stroke-linecap: round; opacity: 0; transform: scale(0.7); transform-origin: center; transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1), transform 260ms cubic-bezier(0.23, 1, 0.32, 1); }
+.ag-building-item[data-open] .ag-building-ring { opacity: 1; }
+.ag-building-items[data-held] .ag-building-item[data-open] .ag-building-ring path { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) { .ag-building-item:not([data-open]):hover { opacity: 0.85; } }
+@media (max-width: 1023px) { .ag-building-items { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 767px) {
+  .ag-building-panel { aspect-ratio: 4 / 3; }
+  .ag-building-items { grid-template-columns: 1fr; gap: 40px; }
+  .ag-building-item[data-open] { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ag-building-ring { display: none; }
+  .ag-building-item { transition: opacity 200ms ease; }
+  .ag-building-layer { animation: ag-building-plain 200ms ease backwards; }
+  @keyframes ag-building-plain { from { opacity: 0; } }
+}

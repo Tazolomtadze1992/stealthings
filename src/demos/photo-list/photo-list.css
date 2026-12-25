@@ -1,0 +1,78 @@
+.photo-list {
+  --ink: #000;
+  --pale: #a59f97;                 /* names that are not picked */
+  --pale-hover: #777169;
+  --quiet: #777169;                /* text under the name */
+  --surface: #fff;
+  --placeholder: #f5f3f1;          /* shows for a moment while photos change */
+  --line: rgb(0 0 0 / .05);        /* the two thin lines at the sides */
+  --corner: 16px;
+  --display: "Inter Tight", "Inter", sans-serif;
+  --display-fit: .038em;           /* opens Inter Tight up to the width of their font, so lines break in the same places. 0 for your own font */
+  --text: "Inter", sans-serif;
+  --raised: 0 0 0 .5px rgb(0 0 0 / .125), 0 1px 1px rgb(0 0 0 / .04), 0 2px 4px rgb(0 0 0 / .04);
+  --side: 64px;                    /* page margin */
+  --soft: cubic-bezier(.16, 1, .3, 1);
+  box-sizing: border-box; width: 100%; max-width: calc(1178px + 2 * var(--side)); padding-inline: var(--side); color: var(--ink); font: 400 15px/22px var(--text);
+}
+.photo-list *, .photo-list *::before, .photo-list *::after { box-sizing: border-box }
+.photo-list :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+
+/* `text-box` cuts the empty room above capitals and below the baseline, as the original does. */
+.photo-list-frame { container-type: inline-size; padding: 100px 12px; border-inline: 1px solid var(--line) }
+.photo-list h2 { margin: 0 auto 80px; max-width: 707px; font: 400 32px/36px var(--display); letter-spacing: var(--display-fit); text-align: center; text-wrap: balance; text-box: trim-both cap alphabetic }
+.photo-list h3 { position: relative; margin: 0 }
+
+.photo-list-rows { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 31.5px; min-height: calc((100cqw - 12px) / 2); padding-left: 20px }
+.photo-list-item { width: calc(41.667cqw - 47px) } /* 5 of 12 columns, 422px */
+.photo-list h3 button { display: block; width: 100%; padding: 0; border: 0; border-radius: 4px; background: none; cursor: pointer; text-align: left; font: 400 24px/32px var(--display); letter-spacing: calc(var(--display-fit) + .006em); text-box: trim-both cap alphabetic; color: var(--pale); transition: color 150ms ease-out }
+.photo-list h3 button::after { content: ''; position: absolute; inset: -16px 0 } /* the whole 49px line can be pressed */
+.photo-list [data-open] h3 button { color: var(--ink) }
+@media (hover: hover) and (pointer: fine) { .photo-list-item:not([data-open]) h3 button:hover { color: var(--pale-hover) } }
+
+/* The space: 0 to full height. The 4px at the sides keep the button's shadow from being cut. Closed text cannot be
+   reached with the Tab key (visibility), but only after the row has finished closing. */
+.photo-list-fold { display: grid; grid-template-rows: 0fr; margin-inline: -4px; visibility: hidden; transition: grid-template-rows 800ms var(--soft), visibility 0s 800ms }
+.photo-list-fold > div { min-height: 0; overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 12px), transparent); mask-image: linear-gradient(#000 calc(100% - 12px), transparent) }
+[data-open] > .photo-list-fold { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 800ms var(--soft), visibility 0s }
+
+/* The words: leave in 200ms, arrive in 350ms after a 100ms wait. */
+.photo-list-text { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 24px 4px 20px; opacity: 0; transform: translateY(-7px); transition: opacity 200ms ease-out, transform 200ms ease-out }
+[data-open] > .photo-list-fold .photo-list-text { opacity: 1; transform: none; transition: opacity 350ms var(--soft) 100ms, transform 350ms var(--soft) 100ms }
+.photo-list-text p { margin: 0; color: var(--quiet); letter-spacing: .15px; text-wrap: pretty; text-box: trim-both cap alphabetic }
+.photo-list-text a { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 99px; background: var(--surface); box-shadow: var(--raised); color: inherit; text-decoration: none }
+
+/* The old photo goes at once, the new one fades in over the pale ground. */
+.photo-list-photo { position: absolute; top: 0; right: 0; width: calc(50% - 6px); aspect-ratio: 1; overflow: hidden; border-radius: var(--corner); pointer-events: none }
+.photo-list-item:first-child .photo-list-photo { background: var(--placeholder) }
+.photo-list-photo img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0 }
+[data-open] > .photo-list-photo img { opacity: 1; transition: opacity 300ms ease-out }
+.photo-list [data-open] > .photo-list-photo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .075) }
+
+@media (max-width: 1023px) {
+  .photo-list { --side: 40px }
+  .photo-list-frame { padding-inline: 0 }
+  .photo-list h2 { margin-bottom: 56px; padding-inline: 20px }
+  /* Swipe row of cards. Every card shows everything. */
+  .photo-list-rows { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 0; padding: 0; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none }
+  .photo-list-rows::-webkit-scrollbar { display: none }
+  .photo-list-item { flex: none; width: min(97%, 608px); scroll-snap-align: center }
+  .photo-list-photo { position: relative; width: 100%; aspect-ratio: 5 / 4; margin-bottom: 24px; background: var(--placeholder) }
+  .photo-list-photo img { opacity: 1 }
+  .photo-list-photo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .075) }
+  .photo-list h3, .photo-list-fold { margin-inline: 20px }
+  .photo-list h3 button, .photo-list [data-open] h3 button { font: inherit; letter-spacing: .15px; color: var(--ink); cursor: default }
+  .photo-list h3 button::after { content: none }
+  .photo-list-fold, [data-open] > .photo-list-fold { display: block; visibility: visible }
+  .photo-list-fold > div { overflow: visible; -webkit-mask-image: none; mask-image: none }
+  .photo-list-text, [data-open] > .photo-list-fold .photo-list-text { opacity: 1; transform: none; transition: none; padding: 16px 0 8px }
+  .photo-list-text p { font-size: 14px; line-height: 21px; letter-spacing: .14px }
+}
+@media (max-width: 639px) {
+  .photo-list { --side: 20px; --corner: 12px }
+  .photo-list-frame { padding-block: 64px }
+  .photo-list h2 { max-width: 240px; padding: 0; font-size: 26px; line-height: 32px }
+  .photo-list-photo { aspect-ratio: 1 }
+  .photo-list h3, .photo-list-fold { margin-inline: 16px }
+}
+@media (prefers-reduced-motion: reduce) { .photo-list *, .photo-list-fold .photo-list-text, .photo-list [data-open] > .photo-list-photo img { transition: none !important } }

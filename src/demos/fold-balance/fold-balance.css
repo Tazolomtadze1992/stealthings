@@ -1,0 +1,56 @@
+.fold-balance {
+  --fold-balance-screen: #000;
+  --fold-balance-card: linear-gradient(#4b171a, #2e0e11);
+  --fold-balance-paper: #fff;
+  --fold-balance-back: #e7e5e2;      /* the grey the back of the flap fades to */
+  --fold-balance-ink: #1c1c1e;
+  --fold-balance-soft: #b9b9bd;
+  --fold-balance-round: 36px;        /* corner of the sheet */
+  position: relative; width: min(360px, 100%); height: 432px; overflow: hidden; border-radius: 44px 44px 0 0;
+  background: var(--fold-balance-screen); color: #fff; font-family: 'Inter', system-ui, sans-serif; user-select: none; -webkit-user-select: none;
+}
+.fold-balance-status { position: absolute; inset: 22px 30px auto 48px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 500; letter-spacing: 0.2px; }
+.fold-balance-head { position: absolute; inset: 66px 26px auto 24px; display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; }
+.fold-balance-chip { width: 26px; height: 22px; border-radius: 7px; background: #1e1e20; display: grid; place-content: center; gap: 2.5px; }
+.fold-balance-chip i { display: block; width: 12px; height: 2px; border-radius: 1px; background: #9a9a9e; }
+.fold-balance-chip i + i { width: 7px; }
+.fold-balance-acct { flex: 1; }
+.fold-balance-acct em { font-style: normal; color: #77777b; font-weight: 400; }
+.fold-balance-gear { color: #6a6a6e; }
+.fold-balance-card { position: absolute; inset: 114px 24px auto; height: 190px; border-radius: 13px; background: var(--fold-balance-card); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05); }
+.fold-balance-card svg { position: absolute; left: 20px; top: 12px; color: rgb(0 0 0 / 0.3); }
+.fold-balance-card span { position: absolute; right: 16px; top: 16px; font-size: 10.5px; color: rgb(255 255 255 / 0.3); }
+
+.fold-balance-sheet { position: absolute; inset: 180px 0 0; color: var(--fold-balance-ink); }
+.fold-balance-paper { position: absolute; inset: 0; background: var(--fold-balance-paper); border-radius: var(--fold-balance-round) var(--fold-balance-round) 0 0; overflow: hidden; padding: 22px 23px 0; }
+.fold-balance-paper p, .fold-balance-paper ul { margin: 0; padding: 0; list-style: none; }
+.fold-balance-label { font-size: 11.5px; color: var(--fold-balance-soft); line-height: 14px; }
+.fold-balance-total { margin-top: 5px !important; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.6px; }
+.fold-balance-total em { font-style: normal; font-weight: 400; color: #c9c9cd; }
+.fold-balance-day { margin-top: 14px !important; }
+.fold-balance-paper li { display: flex; align-items: center; gap: 14px; height: 56px; }
+.fold-balance-paper ul { margin-top: 7px; }
+.fold-balance-icon { width: 38px; height: 38px; border-radius: 50%; flex: none; position: relative; }
+.fold-balance-icon::after { content: ''; position: absolute; inset: 11px; border-radius: 50%; }
+.fold-balance-icon-a { background: #eadfd2; } .fold-balance-icon-a::after { border: 1.5px solid #c5b29c; }
+.fold-balance-icon-b { background: #fbd20a; } .fold-balance-icon-b::after { background: #e2301c; border-radius: 50% 50% 4px 4px; }
+.fold-balance-icon-c { background: #dfe9dc; } .fold-balance-icon-c::after { background: #7fa277; border-radius: 3px; }
+.fold-balance-name { flex: 1; font-size: 14px; font-weight: 500; line-height: 18px; letter-spacing: -0.1px; }
+.fold-balance-paper small { display: block; font-size: 11px; font-weight: 400; color: var(--fold-balance-soft); line-height: 15px; letter-spacing: 0; }
+.fold-balance-sum { position: relative; text-align: right; font-size: 12.5px; font-weight: 600; line-height: 18px; }
+.fold-balance-sum b, .fold-balance-sum i { display: block; font: inherit; transition: opacity 0.12s ease-out; }
+.fold-balance-sum i { position: absolute; right: 0; top: 0; opacity: 0; color: #c4c4c8; font-size: 11px; letter-spacing: -1.5px; }
+.fold-balance-sum[data-hidden='true'] b { opacity: 0; }
+.fold-balance-sum[data-hidden='true'] i { opacity: 1; }
+.fold-balance-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* The folded corner. The outer box only carries the shadow, because a clipped shape cannot have its own. */
+.fold-balance-shade { position: absolute; inset: 0; pointer-events: none; filter: drop-shadow(0 5px 9px rgb(40 30 20 / 0.16)); }
+.fold-balance-flap {
+  display: none; position: absolute; left: 0; top: 0; transform-origin: 0 0; clip-path: polygon(0 0, 100% 0, 0 100%);
+  border-top-left-radius: var(--fold-balance-round);
+  background: linear-gradient(var(--fold-balance-angle, 0deg), var(--fold-balance-paper) 50%, var(--fold-balance-paper) 62%, var(--fold-balance-back) 100%);
+}
+.fold-balance-grip { position: absolute; left: -6px; top: -14px; width: 96px; height: 76px; border: 0; padding: 0; background: none; border-radius: 28px; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; outline: none; }
+.fold-balance-grip:active { cursor: grabbing; }
+.fold-balance-grip:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2f6bff; }

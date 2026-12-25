@@ -1,0 +1,46 @@
+/* The look of every dark card. Change these to re-dress all of them. */
+.ck-bento-card, .ck-bento-stage {
+  --ck-page: #131316;
+  --ck-card: #212126;
+  --ck-raised: #2f3037;
+  --ck-grey-850: #27272d;
+  --ck-grey-700: #42434d;
+  --ck-grey-600: #5e5f6e;
+  --ck-grey-500: #747686;
+  --ck-title: #fff;
+  --ck-text: #9394a1;
+  --ck-light: #5de3ff;
+  --ck-light-rgb: 107 231 255;
+  --ck-radius: 16px;
+  --ck-font: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --ck-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* The site's own curves, written as points. out: fast start, long soft end. swing: slow, very fast in the middle, slow. */
+  --ck-out: linear(0, 0.1591, 0.2929, 0.4054, 0.5, 0.5796, 0.6464, 0.7027, 0.75, 0.7898, 0.8232, 0.8513, 0.875, 0.8949, 0.9116, 0.9257, 0.9375, 0.9474, 0.9558, 0.9628, 0.9688, 0.9737, 0.9779, 0.9814, 0.9844, 0.9869, 0.989, 0.9907, 0.9922, 0.9934, 0.9945, 0.9954, 0.9961, 0.9967, 0.9972, 0.9977, 0.998, 0.9984, 0.9986, 0.9988, 1);
+  --ck-out-calm: linear(0, 0.1591, 0.2929, 0.4054, 0.5, 0.5796, 0.6464, 0.7027, 0.75, 0.7898, 0.8232, 0.8513, 0.875, 0.8949, 0.9116, 0.9257, 0.9375, 0.9474, 0.9558, 0.9628, 0.9688, 0.9737, 0.9779, 0.9814, 0.9844, 0.9869, 0.989, 0.9907, 0.9922, 0.9934, 0.9945, 0.9954, 1);
+  --ck-swing: linear(0, 0.0026, 0.0034, 0.0045, 0.0059, 0.0078, 0.0103, 0.0136, 0.0179, 0.0237, 0.0313, 0.0412, 0.0544, 0.0718, 0.0947, 0.125, 0.1649, 0.2176, 0.2872, 0.3789, 0.5, 0.6211, 0.7128, 0.7824, 0.8351, 0.875, 0.9053, 0.9282, 0.9456, 0.9588, 0.9688, 0.9763, 0.9821, 0.9864, 0.9897, 0.9922, 0.9941, 0.9955, 0.9966, 0.9974, 1);
+  --ck-soft: cubic-bezier(0.25, 0.1, 0.35, 1);
+}
+
+.ck-bento-stage { width: 100%; max-width: calc(394.66px + 80px); padding: 40px; background: var(--ck-page); }
+.ck-bento-stage > .ck-bento-card { min-height: var(--ck-tall); }
+@media (max-width: 500px) { .ck-bento-stage { padding: 40px 24px; } }
+
+.ck-bento-card {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden;
+  border-radius: var(--ck-radius); background: var(--ck-card); font-family: var(--ck-font); text-align: left;
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.025), inset 0 0 0 1px rgb(255 255 255 / 0.025);
+}
+.ck-bento-card *, .ck-bento-card *::before, .ck-bento-card *::after { box-sizing: border-box; }
+.ck-bento-card svg { display: block; }
+.ck-bento-words { position: relative; z-index: 20; flex: none; order: 1; padding: 0 24px 24px; }
+.ck-bento-card[data-tall] .ck-bento-words { order: 0; padding: 24px 24px 0; }
+/* Inter runs a little wider than the site's font, the tighter spacing brings the line breaks back. */
+.ck-bento-words h3 { margin: 0; color: var(--ck-title); font: 500 13px/24px var(--ck-font); letter-spacing: -0.012em; }
+.ck-bento-words p { max-width: 376px; margin: 8px 0 0; color: var(--ck-text); font: 400 13px/20px var(--ck-font); letter-spacing: -0.004em; text-wrap: pretty; }
+.ck-bento-art { position: relative; z-index: 10; flex: auto; min-height: 164px; pointer-events: none; user-select: none; }
+.ck-bento-trail { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 1; transition: opacity 0.3s var(--ck-soft); }
+@media (prefers-reduced-motion: reduce) { .ck-bento-card *, .ck-bento-card *::before, .ck-bento-card *::after { transition-duration: 0.01s !important; transition-delay: 0s !important; } }
+/* In a gallery tile the dark background fills the tile and the card stands in the middle. */
+[inert] .ck-bento-stage { display: grid; place-items: center; max-width: none; height: 100%; padding: 0; }
+[inert] .ck-bento-stage > .ck-bento-card { width: 394.66px; height: var(--ck-tall); }

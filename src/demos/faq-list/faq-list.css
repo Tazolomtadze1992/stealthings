@@ -1,0 +1,50 @@
+.faq-list {
+  --ink: #000; --ink-soft: #777169; --icon: #a59f97; --dot: rgb(0 0 0 / .15); --edge: rgb(0 0 0 / .05); --surface: #fdfcfc;
+  --font: 'Inter', system-ui, sans-serif; --display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --land: cubic-bezier(.16, 1, .3, 1);
+  container-type: inline-size; width: 100%; background: var(--surface); color: var(--ink); font-family: var(--font);
+}
+.faq-list *, .faq-list *::before { box-sizing: border-box }
+
+/* The column between the two hairlines */
+.faq-list-frame { width: calc(100% - 40px); max-width: 1178px; margin-inline: auto; padding: 160px 8px 119.5px; border-inline: 1px solid var(--edge) }
+.faq-list h2 { margin: -6.5px 0 41.5px; padding-inline: 16px; font: 400 26px/32px var(--display); letter-spacing: .02em; text-wrap: balance }
+.faq-list-frame > div { margin-top: -20px; padding-inline: 16px }
+
+.faq-list-row { position: relative }
+.faq-list-row + .faq-list-row { padding-top: 2px }
+.faq-list-row + .faq-list-row::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: repeating-radial-gradient(circle, var(--dot) 0 1px, transparent 1px 6px) 0 0 / 6px 100% }
+.faq-list-row h3 { margin: 0; font: inherit }
+.faq-list-row button { display: flex; gap: 16px; width: 100%; padding: 0; border: 0; border-radius: 6px; background: none; color: inherit; cursor: pointer; text-align: left; font: 400 16px/24px var(--font); letter-spacing: .01em }
+.faq-list-row button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+.faq-list-row button span { flex: 1; padding: 14px 0 13.5px; text-wrap: pretty }
+
+/* The space: from nothing to as tall as the answer */
+.faq-list-space { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 800ms var(--land); -webkit-mask-image: linear-gradient(#000 calc(100% - 12px), transparent); mask-image: linear-gradient(#000 calc(100% - 12px), transparent) }
+.faq-list-space > div { min-height: 0; overflow: hidden }
+.faq-list-row[data-open=true] .faq-list-space { grid-template-rows: 1fr }
+
+/* The words: leave in 200ms, arrive in 500ms */
+.faq-list-space p { margin: 0; padding: 2px 0 25.5px; font: 400 16px/24px var(--font); letter-spacing: .01em; color: var(--ink-soft); opacity: 0; transform: translateY(-8px); transition: opacity 200ms ease-out, transform 200ms ease-out }
+.faq-list-row[data-open=true] p { opacity: 1; transform: none; transition: opacity 500ms var(--land), transform 500ms var(--land) }
+
+/* The arrow: the point moves 6.25 units up, each arm swings from 45 degrees down to 45 degrees up */
+.faq-list-row svg { flex: none; width: 20px; height: 20px; margin-top: 16px; overflow: visible; fill: none; stroke: var(--icon); stroke-width: 1.8; stroke-linecap: round; transition: stroke 150ms ease }
+.faq-list-row :is(g, path) { transform-box: view-box; transform-origin: 0 0; transition: transform 500ms var(--land) }
+.faq-list-row g { transform: translate(12px, 15.75px) }
+.faq-list-row path:first-child { transform: rotate(45deg) }
+.faq-list-row path:last-child { transform: rotate(-45deg) }
+.faq-list-row[data-open=true] g { transform: translate(12px, 9.5px) }
+.faq-list-row[data-open=true] path:first-child { transform: rotate(-45deg) }
+.faq-list-row[data-open=true] path:last-child { transform: rotate(45deg) }
+@media (hover: hover) and (pointer: fine) { .faq-list-row button:hover svg { stroke: var(--ink) } }
+
+@container (min-width: 700px) { .faq-list-frame { width: calc(100% - 80px); padding-inline: 12px } }
+@container (min-width: 1000px) {
+  .faq-list-frame { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; padding-block: 200px 160px }
+  .faq-list h2 { grid-column: span 4; margin-bottom: 0; padding-inline: 20px; font-size: 32px; line-height: 36px }
+  .faq-list-frame > div { grid-column: span 8; padding-inline: 20px }
+  .faq-list-row button { font-size: 17px; line-height: 25px }
+}
+@container (min-width: 1200px) { .faq-list-frame { width: calc(100% - 128px) } }
+@media (prefers-reduced-motion: reduce) { .faq-list-row :is(.faq-list-space, p, svg, g, path) { transition: none !important } }

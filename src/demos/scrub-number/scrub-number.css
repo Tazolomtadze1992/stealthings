@@ -1,0 +1,37 @@
+.scrub-number {
+  --scrub-number-back: #0a0a0a;
+  --scrub-number-row: #111111;
+  --scrub-number-lit: #181818;
+  --scrub-number-text: #f5f5f5;
+  --scrub-number-quiet: #9b9b9b;
+  --scrub-number-corner: 16px;
+  --scrub-number-font: 'Inter', system-ui, sans-serif;
+  display: grid; justify-content: center; align-content: center; gap: 8px; contain: inline-size;
+  grid-template-columns: minmax(0, 330px);
+  width: 100%; max-width: 960px; height: 420px; box-sizing: border-box; padding: 0 16px;
+  border-radius: 20px; background: var(--scrub-number-back); color: var(--scrub-number-text);
+  font: 400 14px/20px var(--scrub-number-font); letter-spacing: -0.005em;
+}
+.scrub-number-row { position: relative; height: 54px; overflow: hidden; border-radius: var(--scrub-number-corner); background: var(--scrub-number-row); cursor: ew-resize; outline: none; user-select: none; -webkit-user-select: none; touch-action: pan-y; transition: background 0.15s; }
+.scrub-number-row[data-drag='true'], .scrub-number-row[data-edit='true'] { background: var(--scrub-number-lit); }
+.scrub-number-row[data-edit='true'] { cursor: text; }
+.scrub-number-row:focus-visible { box-shadow: inset 0 0 0 1.5px #6d6d6d; }
+
+.scrub-number-line { display: flex; align-items: center; justify-content: space-between; height: 100%; padding: 0 31px 0 19px; pointer-events: none; transition: transform 0.16s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.scrub-number-row[data-drag='true'] .scrub-number-line { transform: translateY(-8px); }
+.scrub-number-label { color: var(--scrub-number-quiet); }
+.scrub-number-value { position: relative; display: flex; align-items: baseline; color: var(--scrub-number-quiet); font-variant-numeric: tabular-nums; }
+.scrub-number-value b, .scrub-number-value input { color: var(--scrub-number-text); font-weight: 500; font-size: 15px; letter-spacing: -0.02em; }
+.scrub-number-value > span { margin-left: 1px; }
+.scrub-number-value input { box-sizing: content-box; padding: 0; border: 0; background: none; font-family: inherit; line-height: 20px; text-align: right; outline: none; pointer-events: auto; caret-color: #fff; }
+.scrub-number-value input::selection { background: #4a4a4a; }
+.scrub-number-value svg { position: absolute; top: 6px; width: 5px; height: 8px; fill: none; stroke: #6a6a6a; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity 0.15s; }
+.scrub-number-value svg:first-child { left: -14px; }
+.scrub-number-value svg:last-child { right: -14px; }
+.scrub-number-row[data-hover='true'][data-drag='false'] svg, .scrub-number-row:focus-visible svg { opacity: 1; }
+
+/* Every tick is a 17px line that is scaled to the height it needs, standing on the same floor. */
+.scrub-number-ruler { position: absolute; inset: 0; opacity: 0; transition: opacity 0.15s; mask: linear-gradient(90deg, transparent 8px, #000 40px, #000 calc(100% - 40px), transparent calc(100% - 8px)); }
+.scrub-number-row[data-hover='true'] .scrub-number-ruler, .scrub-number-row[data-drag='true'] .scrub-number-ruler, .scrub-number-row:focus-visible .scrub-number-ruler { opacity: 1; }
+.scrub-number-ruler i { position: absolute; bottom: 4px; width: 1px; height: 17px; background: #fff; transform-origin: 50% 100%; transition: transform 0.12s ease-out, opacity 0.12s ease-out; }
+@media (prefers-reduced-motion: reduce) { .scrub-number-line, .scrub-number-ruler i { transition: none; } }

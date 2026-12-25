@@ -1,0 +1,272 @@
+/* Toaster. Values are Lorenzo's; class names are mine. */
+.toaster-stage {
+  --ease-in: cubic-bezier(0.17, 0.67, 0.1, 0.99); /* his name; it is really a soft ease-out */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  height: min(78vh, 600px);
+  max-height: 100%;
+  max-width: 720px;
+  padding: 62px 8px 24px;
+  border-radius: 28px;
+}
+.toaster-stage[data-theme='dark'] { background: #080808; }
+.toaster-stage-switch { position: absolute; top: 12px; right: 12px; z-index: 2; }
+/* His stage: a white sheet that clips. Toasts come up from behind its bottom edge, 33px below the pile. */
+.toaster-sheet {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  max-width: 406px;
+  min-height: 0;
+  padding-bottom: 33px;
+  border-radius: 60px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.04);
+  overflow: clip;
+}
+[data-theme='dark'] .toaster-sheet { background: #0c0c0c; box-shadow: 0 0 0 1px #1b1b1b; }
+
+.toaster {
+  --height: 84px;
+  --width: 340px;
+  --gap: 10px;
+  --border-radius: 30px;
+  /* per colour: 1 = wash, 3/4 = rim gradient, 5/6 = icon tile */
+  --yellow-1: #fff8ee; --yellow-3: #fff2da; --yellow-4: #ffebc9; --yellow-5: #fff7eb; --yellow-6: #ffe9c8;
+  --red-1: #fff3f3; --red-3: #ffe5e5; --red-4: #ffe1e1; --red-5: #fff1f1; --red-6: #ffd8d8;
+  --green-1: #f0fff6; --green-3: #dafae5; --green-4: #c9f5d8; --green-5: #ebfff4; --green-6: #cff6e3;
+  --face: #fff;
+  --ink: #2f2f2f;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--width);
+  max-width: calc(100% - 24px);
+  height: var(--height);
+  pointer-events: none;
+}
+.toaster:has([data-pressed='true']) { cursor: grabbing; }
+[data-theme='dark'] .toaster {
+  --face: #0c0c0c;
+  --ink: #c4c4c4;
+  --yellow-1: #1b1d18; --yellow-3: #292b22; --yellow-4: #36382b; --yellow-5: #20221c; --yellow-6: #4b4d3a;
+  --red-1: #1b1717; --red-3: #292121; --red-4: #372a2a; --red-5: #1f1a1a; --red-6: #4e3a3a;
+  --green-1: #171b18; --green-3: #222a25; --green-4: #2f3933; --green-5: #1c221e; --green-6: #435249;
+}
+
+.toaster-item {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 1000px; /* each toast has its own vanishing point, so z reads as scale */
+  pointer-events: auto;
+  touch-action: none;
+  will-change: transform;
+}
+/* the rim runs from the stronger tint to the weaker one; dark mode uses the darker pair */
+.toaster-item { --rim-top: var(--t4); --rim-bottom: var(--t3); }
+[data-theme='dark'] .toaster-item { --rim-top: var(--t3); --rim-bottom: var(--t1); }
+.toaster-item[data-theme='yellow'] { --t1: var(--yellow-1); --t3: var(--yellow-3); --t4: var(--yellow-4); --t5: var(--yellow-5); --t6: var(--yellow-6); }
+.toaster-item[data-theme='red'] { --t1: var(--red-1); --t3: var(--red-3); --t4: var(--red-4); --t5: var(--red-5); --t6: var(--red-6); }
+.toaster-item[data-theme='green'] { --t1: var(--green-1); --t3: var(--green-3); --t4: var(--green-4); --t5: var(--green-5); --t6: var(--green-6); }
+
+.toaster-fly {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+}
+/* Invisible hit areas: one fills the gap above each toast, one reaches a full row below it.
+   Without them the pointer falls through the 10px gaps and the stack collapses mid-hover. */
+.toaster-fly::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--gap);
+  transform: translateY(calc(-1 * var(--gap)));
+}
+.toaster-fly::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--height) + var(--gap));
+  transform: translateY(calc(var(--height) + var(--gap)));
+}
+
+.toaster-card {
+  --padding: 17px;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--padding);
+  padding: var(--padding);
+  border-radius: calc(var(--border-radius) - 1px);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.4s var(--ease-in);
+}
+[data-pressed='true'] .toaster-card { transform: scale(0.975); }
+/* rim: a 1px tinted gradient showing around the white face */
+.toaster-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: var(--border-radius);
+  background: linear-gradient(180deg, var(--rim-top) 0%, var(--rim-top) 60%, var(--rim-bottom) 100%);
+}
+/* face: white at both ends, the colour wash at 40% */
+.toaster-card::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border: 1.5px solid var(--face);
+  border-radius: calc(var(--border-radius) - 1px);
+  background: linear-gradient(90deg, var(--face) 0%, var(--t1) 40%, var(--face) 100%);
+}
+[data-theme='dark'] .toaster-card::after { background: linear-gradient(45deg, var(--face) 0%, var(--t1) 40%, var(--face) 100%); }
+
+.toaster-icon {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: calc(var(--border-radius) - var(--padding));
+  background: linear-gradient(110deg, var(--t5) 0%, var(--t6) 100%);
+  color: #2f2f2f;
+}
+[data-theme='dark'] .toaster-icon { background: linear-gradient(290deg, var(--t5) 0%, var(--t6) 100%); color: #e1e1e1; }
+.toaster-icon::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 25px;
+  height: 25px;
+  border-radius: 7px;
+  background: var(--face);
+  transform: translate(-50%, -50%);
+}
+.toaster-icon svg { position: relative; width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1; }
+[data-theme='yellow'] .toaster-icon svg { width: 20px; height: 20px; }
+
+.toaster-text { flex: 1; min-width: 0; color: var(--ink); }
+.toaster-title { font-size: 13px; font-weight: 600; line-height: 1; }
+.toaster-description { margin-top: 3px; font-size: 13px; font-weight: 500; line-height: 1.25; opacity: 0.8; }
+
+/* Close button: slides in from the right while its cross un-twists. */
+.toaster-close {
+  position: absolute;
+  top: calc(12px + var(--border-radius) * 0.05);
+  right: calc(12px + var(--border-radius) * 0.05);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(33px - var(--border-radius) * 0.25);
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #c2c2c2;
+  cursor: pointer;
+  opacity: 0;
+  overflow: clip;
+  outline: none;
+  transition: opacity 0.2s var(--ease-in);
+}
+.toaster-close::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: calc(var(--border-radius) - var(--padding));
+  background: #fafafa;
+  filter: blur(10px);
+  transform: translate(75%) scale(0.25);
+  transform-origin: 0;
+  transition: transform 0.4s var(--ease-in), filter 0.4s var(--ease-in);
+}
+[data-theme='dark'] .toaster-close::before { background: #1b1b1b; }
+.toaster-close svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  transform: translate(90%) rotate(90deg) scale(0.4);
+  transition: transform 0.5s var(--ease-in);
+}
+.toaster-close path { transform-box: view-box; transform-origin: 50%; transition: transform 0.4s 50ms var(--ease-in); }
+.toaster-close path:first-child { transform: rotate(-45deg); }
+.toaster-close path:last-child { transform: rotate(45deg); }
+
+.toaster-close:focus-visible { opacity: 1; overflow: visible; outline: 1px solid #b0b0b0; outline-offset: 2px; border-radius: 13px; }
+.toaster-close:focus-visible svg { transform: none; }
+.toaster-close:focus-visible path { transform: none; }
+.toaster-close:focus-visible::before { filter: blur(0); transform: none; }
+@media (hover: hover) {
+  .toaster-card:hover .toaster-close { opacity: 1; overflow: visible; }
+  .toaster-card:hover [data-theme='dark'] .toaster-close::before { background: #1b1b1b; }
+.toaster-close svg { transform: none; }
+  .toaster-card:hover .toaster-close path { transform: none; }
+  .toaster-card:hover .toaster-close::before { filter: blur(0); transform: none; }
+}
+/* pressing the card squeezes the cross */
+.toaster-card:active .toaster-close path { transition: transform 0.2s 0s var(--ease-in); }
+.toaster-card:active .toaster-close path:first-child { transform: rotate(-10deg) !important; }
+.toaster-card:active .toaster-close path:last-child { transform: rotate(10deg) !important; }
+
+/* The two triggers under the stack (his live in the gallery's bottom bar). */
+.toaster-triggers { display: flex; flex: none; gap: 10px; }
+.toaster-trigger {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 15px;
+  border: 1px solid #e1e1e1;
+  border-radius: 9px;
+  background: none;
+  color: #989898;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+}
+.toaster-trigger span:first-child { padding-right: 2px; }
+.toaster-trigger:focus-visible { outline: 1px solid #6a7282; outline-offset: 1px; }
+.toaster-trigger:active, .toaster-trigger[data-pressed='true'] { background: #f1f1f1; }
+@media (hover: hover) {
+  .toaster-trigger:hover { border-color: #ccc; color: #676767; }
+}
+
+[data-theme='dark'] .toaster-trigger { border-color: #272727; color: #676767; }
+[data-theme='dark'] .toaster-trigger:active, [data-theme='dark'] .toaster-trigger[data-pressed='true'] { background: #212121; }
+@media (hover: hover) {
+  [data-theme='dark'] .toaster-trigger:hover { border-color: #333; color: #989898; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toaster-card, .toaster-close, .toaster-close *, .toaster-close::before { transition-duration: 0.01s !important; transition-delay: 0s !important; }
+}

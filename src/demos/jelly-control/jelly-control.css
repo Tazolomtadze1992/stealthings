@@ -1,0 +1,21 @@
+/* The real buttons: invisible, but they keep a focus ring. */
+.jelly-control-hit {
+  border: 0;
+  padding-block: 0;
+  background: transparent;
+  color: transparent;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color 0.15s ease-out;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.jelly-control-hit:focus-visible {
+  outline-color: #0a0a0a;
+}
+
+/* Tab labels fade out over 8px at both ends of the bar (it matters when the row is wider than the screen). */
+.jelly-control-clip {
+  -webkit-mask: linear-gradient(to right, transparent 0, transparent 0.5rem, black 1rem, black calc(100% - 1rem), transparent calc(100% - 0.5rem), transparent 100%) no-repeat 0 0 / 100% 100%;
+  mask: linear-gradient(to right, transparent 0, transparent 0.5rem, black 1rem, black calc(100% - 1rem), transparent calc(100% - 0.5rem), transparent 100%) no-repeat 0 0 / 100% 100%;
+}

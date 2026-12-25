@@ -1,0 +1,58 @@
+.night-switch {
+  --ns-w: 270px; /* the track */
+  --ns-h: 140px;
+  --ns-gap: 6.5px; /* between track and knob */
+  --ns-knob: 127px;
+  --ns-round: 42px;
+  --ns-knob-round: 36px;
+
+  /* Set by the script, 60 times a second while it moves. */
+  --day: 0; /* 0 night, 1 day */
+  --x: 0px;
+  --sx: 1;
+  --sy: 1;
+  --glow: 95 120 255;
+  --core: 236 242 255;
+
+  position: relative; isolation: isolate; display: grid; place-items: center; overflow: hidden; width: 100%; max-width: 658px; height: 493px;
+  background: linear-gradient(155deg, #1b1c20, #17181a 45%, #0f0f10);
+}
+/* Every surface is painted twice, once for night and once for day, and the day one fades in on top. */
+.night-switch-day { position: absolute; inset: 0; border-radius: inherit; opacity: var(--day); pointer-events: none; }
+.night-switch > .night-switch-day { z-index: -1; background: linear-gradient(155deg, #dad9d7, #e2e0dc 45%, #d0cfcd); }
+
+.night-switch-track {
+  position: relative; width: var(--ns-w); height: var(--ns-h); margin: 0; padding: 0; border: 0; border-radius: var(--ns-round); outline: none; cursor: pointer;
+  background: linear-gradient(90deg, #020204, #060607); touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none;
+  box-shadow: inset 0 5px 10px #000, inset 0 0 4px #000, 0 1px 0 #ffffff12, 0 -1px 1px #00000080;
+}
+.night-switch-track > .night-switch-day {
+  background: linear-gradient(180deg, #dddcd9, #ebeae7);
+  box-shadow: inset 0 4px 6px #00000024, inset 0 0 3px #0000001f, 0 9px 14px #0000002e, 0 1px 1px #ffffff80, 0 -3px 8px #0000000d;
+}
+/* Half way both layers are see-through, so the dip gets its own shade there. */
+.night-switch-track::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 6px 9px #00000047, inset 0 0 3px #00000040, 0 9px 14px #00000030; pointer-events: none; }
+.night-switch-track:focus-visible::before { content: ''; position: absolute; inset: -9px; border: 2px solid rgb(var(--glow)); border-radius: calc(var(--ns-round) + 9px); }
+
+.night-switch-knob {
+  position: absolute; z-index: 1; top: var(--ns-gap); left: var(--ns-gap); width: var(--ns-knob); height: var(--ns-knob); border-radius: var(--ns-knob-round);
+  transform: translateX(var(--x)) scale(var(--sx), var(--sy)); will-change: transform;
+}
+.night-switch-face {
+  position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: linear-gradient(180deg, #3e3e43, #2b2b30);
+}
+.night-switch-face > .night-switch-day { opacity: min(1, var(--day) * 1.25); background: linear-gradient(180deg, #f3f2ef, #f8f6f3); } /* the knob is ahead of the wall */
+.night-switch-shade { position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 8px 14px #0006, 0 1px 4px #0005; opacity: calc(1 - var(--day) * 0.62); }
+.night-switch-rim { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 1.5px 1px rgb(255 255 255 / calc(0.22 + var(--day) * 0.7)), inset 0 0 0 1px rgb(255 255 255 / calc(0.1 + var(--day) * 0.3)); }
+.night-switch-icon { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px; }
+
+/* The light. One path around the knob, drawn several times: sharp, soft and very soft. */
+.night-switch-light { position: absolute; inset: -110px; width: calc(var(--ns-knob) + 220px); height: calc(var(--ns-knob) + 220px); overflow: visible; pointer-events: none; }
+.night-switch-light path { fill: none; stroke-linecap: round; stroke: rgb(var(--glow)); }
+.night-switch-far { stroke-width: 90; opacity: 0.42; filter: blur(38px); }
+.night-switch-near { stroke-width: 13; opacity: 1; filter: blur(7px); }
+.night-switch-light .night-switch-line { stroke: rgb(var(--core)); stroke-width: 2.4; filter: drop-shadow(0 0 2px rgb(var(--glow))); }
+.night-switch-face .night-switch-light path { stroke-linecap: butt; }
+.night-switch-deep { stroke-width: 96; opacity: 0.4; filter: blur(20px); }
+.night-switch-in { stroke-width: 42; opacity: 0.9; filter: blur(11px); }
+.night-switch-light .night-switch-edge { stroke: rgb(var(--core)); stroke-width: 5; filter: blur(0.7px); }

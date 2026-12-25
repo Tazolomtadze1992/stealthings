@@ -1,0 +1,13 @@
+/* How far a drum has turned. Registered as a number so the browser can move it smoothly. */
+@property --ck-plans-turn { syntax: '<number>'; inherits: true; initial-value: 0; }
+.ck-plans-roll {
+  --ease: linear(0, 0.005, 0.019, 0.039, 0.066, 0.096, 0.129, 0.165, 0.202, 0.24, 0.278, 0.316, 0.354, 0.39, 0.426, 0.461, 0.494, 0.526, 0.557, 0.586, 0.614, 0.64, 0.665, 0.689, 0.711, 0.731, 0.751, 0.769, 0.786, 0.802, 0.817, 0.831, 0.844, 0.856, 0.867, 0.877, 0.887, 0.896, 0.904, 0.919, 0.931, 0.942, 0.951, 0.959, 0.965, 0.971, 0.976, 0.98, 0.984, 0.987, 0.99, 0.993, 0.996, 1);
+  display: inline-flex; padding: 0.25em 0; line-height: 1; font-variant-numeric: tabular-nums;
+  -webkit-mask-image: linear-gradient(transparent, #000 0.25em calc(100% - 0.25em), transparent); mask-image: linear-gradient(transparent, #000 0.25em calc(100% - 0.25em), transparent);
+}
+.ck-plans-drum { --ck-plans-turn: var(--c); position: relative; transition: --ck-plans-turn 0.9s var(--ease); }
+.ck-plans-drum :is(i, b) { font: inherit; }
+.ck-plans-drum i { visibility: hidden; }
+/* Each digit works out its own place: straight ahead, or a step and a half above or below and out of sight. */
+.ck-plans-drum b { position: absolute; left: 0; top: 0; transform: translateY(clamp(-150%, (mod(var(--n) - var(--ck-plans-turn) + 5, 10) - 5) * 150%, 150%)); }
+@media (prefers-reduced-motion: reduce) { .ck-plans-drum { transition: none; } }

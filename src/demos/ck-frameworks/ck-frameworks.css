@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&display=swap');
+
+/* Change these to re-dress the whole piece. */
+.ck-frameworks {
+  --ground: #131316;
+  --page: #f7f7f8;     /* the light page above and below */
+  --line: #2f3037;
+  --line-lit: #42434d;
+  --soft: #9394a1;
+  --first: #5de3ff;
+  --second: #9785ff;
+  --display: 'Inter Tight', 'Inter', sans-serif;
+  --body: 'Inter', sans-serif;
+  container-type: inline-size; position: relative; isolation: isolate; box-sizing: border-box; width: 100%; padding: 128px 0 172px; overflow: clip; background: var(--ground); color: #fff; font-family: var(--body); text-align: center;
+}
+.ck-frameworks :is(h2, p) { margin: 0; }
+.ck-frameworks a { color: inherit; text-decoration: none; }
+/* The light page bites into the dark one, above and below. The two ends are drawn, the middle is a plain bar. */
+.ck-frameworks-notch { --x: max(-14px, calc(50% - 610px)); position: absolute; top: 0; left: var(--x); right: var(--x); height: 44px; }
+.ck-frameworks-notch::before, .ck-frameworks-notch::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: calc(50% + 1px); background: var(--page); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 44'%3E%3Cpath d='M0 0h6.7a8 8 0 0 1 5.650 2.340l39.300 39.320A8 8 0 0 0 57.300 44H64V0Z'/%3E%3C/svg%3E") left / 64px 44px no-repeat, linear-gradient(#000 0 0) 62.500px 0 no-repeat; }
+.ck-frameworks-notch::after { left: auto; right: 0; transform: scaleX(-1); }
+.ck-frameworks-notch.is-low { top: auto; bottom: -0.5px; transform: scaleY(-1); }
+
+.ck-frameworks-page { display: grid; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
+.ck-frameworks-side { min-width: 0; }
+.ck-frameworks-side + .ck-frameworks-side { margin-top: 96px; }
+.ck-frameworks h2 { font: 500 13px/24px var(--body); color: var(--first); }
+.ck-frameworks-side[data-side='1'] h2 { color: var(--second); }
+.ck-frameworks-title { max-width: 448px; margin: 16px auto 0 !important; font: 600 32px/40px var(--display); letter-spacing: 0.01em; text-wrap: balance; }
+.ck-frameworks-text { max-width: 448px; margin: 16px auto 24px !important; font-size: 15px; line-height: 24px; letter-spacing: -0.012em; color: var(--soft); }
+.ck-frameworks-more { --go: 300ms cubic-bezier(0.4, 0.36, 0, 1); display: inline-flex; align-items: center; overflow: hidden; font-size: 13px; font-weight: 500; line-height: 24px; letter-spacing: -0.01em; border-radius: 4px; vertical-align: top; }
+.ck-frameworks-more svg { width: 10px; height: 10px; margin-left: 8px; opacity: 0.6; transition: transform var(--go), opacity var(--go); }
+.ck-frameworks-more svg + svg { margin-left: -10px; opacity: 0; transform: translateX(-8px); }
+
+.ck-frameworks-grid { position: relative; display: flex; flex-wrap: wrap; margin: 64px -3px 0 0; padding: 1px 0 0 1px; }
+.ck-frameworks-cell { position: relative; z-index: 0; box-sizing: border-box; display: flex; align-items: center; width: calc(50% - 2px); min-height: 138px; margin: 0 1px 1px 0; box-shadow: 0 0 0 1px var(--line); background: var(--ground); transition: box-shadow 150ms 150ms, z-index 150ms 150ms; }
+.ck-frameworks-cell[data-lit='true'] { z-index: 1; box-shadow: 0 0 0 1px var(--line-lit); transition: box-shadow 300ms, z-index 300ms; }
+.ck-frameworks :is(.ck-frameworks-cell, .ck-frameworks-more):focus-visible { outline: 2px solid #fff; outline-offset: 2px; z-index: 2; }
+.ck-frameworks-dots, .ck-frameworks-dots canvas, .ck-frameworks-shade { position: absolute; inset: 0; }
+.ck-frameworks-dots { inset: 1px 0 0 1px; }
+.ck-frameworks-dots canvas { width: 100%; height: 100%; }
+.ck-frameworks-shade { background: radial-gradient(42.89% 50% at 50% 50%, rgb(19 19 22 / 0.8) 8.57%, rgb(19 19 22 / 0) 100%), linear-gradient(to top in oklab, var(--ground), rgb(0 0 0 / 0) 84%); }
+.ck-frameworks-in { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; }
+.ck-frameworks-logo { position: relative; width: 104px; height: 42px; transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1); }
+.ck-frameworks-logo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: opacity 500ms cubic-bezier(0.4, 0, 0.2, 1); }
+.ck-frameworks-logo svg + svg { opacity: 0; }
+.ck-frameworks-name { margin-top: 8px; font-size: 13px; font-weight: 500; line-height: 24px; letter-spacing: -0.01em; transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1); }
+.ck-frameworks-cell[data-lit='true'] .ck-frameworks-logo svg { opacity: 0; }
+.ck-frameworks-cell[data-lit='true'] .ck-frameworks-logo svg + svg { opacity: 1; }
+@media (hover: hover) {
+  .ck-frameworks-more:hover svg { opacity: 0; transform: translateX(24px); }
+  .ck-frameworks-more:hover svg + svg { opacity: 1; transform: none; }
+  .ck-frameworks-cell .ck-frameworks-logo { transform: translateY(16px); }
+  .ck-frameworks-cell .ck-frameworks-name { opacity: 0; }
+  .ck-frameworks-cell[data-lit='true'] .ck-frameworks-logo { transform: none; }
+  .ck-frameworks-cell[data-lit='true'] .ck-frameworks-name { opacity: 1; transition-delay: 75ms; }
+}
+
+/* Dotted guide lines: one pixel on, three off, fading over their last 80px. */
+.ck-frameworks-rules { position: absolute; inset: 0 3px 0 0; pointer-events: none; }
+.ck-frameworks-rules i { position: absolute; top: -80px; bottom: -80px; width: 1px; opacity: 0.1; background: linear-gradient(#fff 25%, transparent 0) 0 0 / 1px 4px; mask-image: linear-gradient(transparent, #fff 80px, #fff calc(100% - 80px), transparent); }
+.ck-frameworks-rules i:nth-child(1) { left: 0; } .ck-frameworks-rules i:nth-child(2) { right: 0; } .ck-frameworks-rules i:nth-child(3) { left: 50%; } .ck-frameworks-rules i:nth-child(4) { display: none; }
+
+@container (min-width: 640px) {
+  .ck-frameworks-cell { width: calc(33.3333% - 2px); }
+  .ck-frameworks-rules i:nth-child(3) { left: 33.3333%; } .ck-frameworks-rules i:nth-child(4) { display: block; left: 66.6667%; margin-left: -1px; }
+}
+@container (min-width: 1024px) {
+  .ck-frameworks-page { grid-template-columns: 1fr 1fr; gap: 0 32px; }
+  .ck-frameworks-side { display: flex; flex-direction: column; } .ck-frameworks-side + .ck-frameworks-side { margin-top: 0; }
+  .ck-frameworks-grid { flex: 1; } .ck-frameworks-cell { height: auto; }
+  .ck-frameworks-side[data-side='1'] .ck-frameworks-shade { background: radial-gradient(57.49% 50% at 50% 50%, rgb(19 19 22 / 0.8) 34.41%, rgb(19 19 22 / 0) 100%), linear-gradient(to top in oklab, var(--ground), rgb(0 0 0 / 0) 84%); }
+}
+@container (min-width: 1248px) { .ck-frameworks-page { gap: 0 64px; max-width: 1248px; } }
+@media (prefers-reduced-motion: reduce) { .ck-frameworks * { transition-duration: 0ms !important; transition-delay: 0ms !important; } }

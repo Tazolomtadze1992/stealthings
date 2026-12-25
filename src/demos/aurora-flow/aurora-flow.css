@@ -1,0 +1,81 @@
+/* Aurora Flow: the frame around the canvas (his values) and this demo's layout. */
+@property --aurora-flow-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+.aurora-flow-wrap { container-type: inline-size; width: 100%; }
+.aurora-flow-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px 8px;
+  border-radius: 28px;
+}
+.aurora-flow-stage[data-theme='dark'] { background: #080808; }
+
+/* The border is a second background painted under the border box: a conic gradient whose start angle
+   is a registered custom property, so it can be animated. */
+.aurora-flow-frame {
+  --frame-top: #fff;
+  --frame-bottom: #edfaff;
+  --rim-1: #bde4ff;
+  --rim-2: #d9f4fd;
+  --rim-3: #f2fafd;
+  --frame-inner: #fff;
+  position: relative;
+  flex: none;
+  width: 500px;
+  max-width: 100%;
+  aspect-ratio: 500 / 350;
+  border: 1px solid transparent;
+  border-radius: 25px;
+  background:
+    linear-gradient(to top, var(--frame-bottom), var(--frame-top)) padding-box,
+    conic-gradient(from var(--aurora-flow-angle), var(--rim-1), var(--rim-2), var(--rim-3), var(--rim-1)) border-box;
+  filter: saturate(var(--aurora-flow-saturation, 0.85));
+  animation: aurora-flow-border 2s linear infinite;
+}
+[data-theme='dark'] .aurora-flow-frame { --frame-top: #161b22; --frame-bottom: #0d1117; --rim-1: #182e4b; --rim-2: #14202d; --rim-3: #13161a; --frame-inner: #000; }
+.aurora-flow-frame::before { content: ''; position: absolute; inset: 0; border: 1.5px solid var(--frame-inner); border-radius: 24px; }
+.aurora-flow-canvas { position: absolute; inset: 0; overflow: hidden; border-radius: 24px; }
+.aurora-flow-canvas canvas { display: block; width: 100%; height: 100%; }
+[data-active='false'] .aurora-flow-frame { animation-play-state: paused; }
+@keyframes aurora-flow-border { to { --aurora-flow-angle: 360deg; } }
+
+.aurora-flow-panel { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 350px; max-width: 100%; }
+.aurora-flow-switch { align-self: flex-end; }
+.aurora-flow-dials { display: grid; gap: 8px; width: 100%; }
+.aurora-flow-trigger {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 15px;
+  border: 1px solid #e1e1e1;
+  border-radius: 9px;
+  background: none;
+  color: #989898;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+}
+.aurora-flow-trigger span:first-child { padding-right: 2px; }
+.aurora-flow-trigger:focus-visible { outline: 1px solid #6a7282; outline-offset: 1px; }
+.aurora-flow-trigger:active { background: #f1f1f1; }
+[data-theme='dark'] .aurora-flow-trigger { border-color: #272727; color: #676767; }
+[data-theme='dark'] .aurora-flow-trigger:active { background: #212121; }
+@media (hover: hover) {
+  .aurora-flow-trigger:hover { border-color: #ccc; color: #676767; }
+  [data-theme='dark'] .aurora-flow-trigger:hover { border-color: #333; color: #989898; }
+}
+
+/* room for both: picture left, dials right */
+@container (min-width: 940px) {
+  .aurora-flow-stage { flex-direction: row; gap: 24px; padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora-flow-frame { animation: none; }
+}

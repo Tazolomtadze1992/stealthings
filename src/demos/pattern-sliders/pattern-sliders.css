@@ -1,0 +1,19 @@
+.pattern-sliders {
+  --ps-back: #101010;
+  --ps-fill: #3970ff;
+  --ps-label: #6f6f6f;
+  --ps-font: 'Inter', system-ui, sans-serif;
+
+  display: grid; place-items: center; box-sizing: border-box; width: 100%; max-width: 524px; height: 510px;
+  background: var(--ps-back); font-family: var(--ps-font);
+}
+.pattern-sliders-list { display: grid; gap: 42px; width: 280px; }
+.pattern-sliders-label { display: block; margin-bottom: 14px; color: var(--ps-label); font-size: 13px; line-height: 16px; user-select: none; }
+
+.pattern-sliders-track { position: relative; width: 280px; height: 24px; outline: none; cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.pattern-sliders-track::before { content: ''; position: absolute; inset: -10px -8px; } /* easier to hit */
+.pattern-sliders-track:active { cursor: grabbing; }
+.pattern-sliders-track:focus-visible { box-shadow: 0 0 0 4px var(--ps-back), 0 0 0 5.5px var(--ps-fill); }
+.pattern-sliders-track canvas { display: block; width: 280px; height: 24px; pointer-events: none; transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.pattern-sliders-track[data-held] canvas { transition: none; }
+@media (prefers-reduced-motion: reduce) { .pattern-sliders-track canvas { transition: none; } }

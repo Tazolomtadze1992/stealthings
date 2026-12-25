@@ -1,0 +1,57 @@
+.stat-card {
+  --ink: #000;                     /* number, icons, button text */
+  --on-photo: #fdfcfc;             /* heading on the picture */
+  --on-photo-quiet: rgb(255 255 255 / .8);
+  --quiet: #777169;                /* sentence on a card */
+  --surface: #fff;                 /* cards, arrows, button */
+  --ground: #8fa3b0;               /* under the picture while it loads */
+  --corner: 16px;
+  --display: "Inter Tight", "Inter", sans-serif;
+  --display-fit: .038em;           /* opens Inter Tight up to the width of their font, so lines break in the same places. 0 for your own font */
+  --text: "Inter", sans-serif;
+  --raised: 0 0 0 .5px rgb(0 0 0 / .125), 0 1px 1px rgb(0 0 0 / .04), 0 2px 4px rgb(0 0 0 / .04);
+  --side: 64px;                    /* page margin */
+  box-sizing: border-box; width: 100%; padding: 160px var(--side) 64px; border-radius: 20px 20px 0 0; background: var(--ground) center / cover; color: var(--on-photo); font: 400 14px/21px var(--text);
+}
+.stat-card *, .stat-card *::before, .stat-card *::after { box-sizing: border-box }
+.stat-card :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+
+/* `text-box` cuts the empty room above capitals and below the baseline, as the original does. */
+.stat-card-inner { display: flex; flex-direction: column; max-width: 1178px; min-height: 548px; margin: 0 auto }
+.stat-card h2 { margin: 0; font: 400 44px/48px var(--display); letter-spacing: calc(-.02em + var(--display-fit)); text-wrap: balance; text-box: trim-both cap alphabetic }
+.stat-card-row { flex: 1; display: flex; justify-content: space-between; align-items: flex-end; margin-top: 48px }
+.stat-card-lead { width: calc(50% - 26px); display: flex; flex-direction: column; align-items: flex-start; gap: 32px }
+.stat-card-lead p { margin: 0; font: 400 24px/32px var(--display); letter-spacing: var(--display-fit); color: var(--on-photo-quiet); text-wrap: pretty; text-box: trim-both cap alphabetic }
+.stat-card-lead a { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 99px; background: var(--surface); box-shadow: var(--raised); color: var(--ink); font: 400 16px/24px var(--text); text-decoration: none }
+
+.stat-card-side { width: calc(33.333% - 4px); display: flex; flex-direction: column; align-items: center; gap: 16px }
+.stat-card-arrows { display: flex; gap: 10px }
+.stat-card-arrows button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 99px; cursor: pointer; color: var(--ink); background: var(--surface); box-shadow: var(--raised) }
+
+/* 200px card plus the 18px that peek out below it. Cards grow and shrink from their top edge. */
+.stat-card-pile { position: relative; isolation: isolate; width: 100%; height: 218px; border-radius: var(--corner) }
+.stat-card-card { position: absolute; inset: 0 0 auto; height: 200px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; border-radius: var(--corner); background: var(--surface); box-shadow: var(--raised); color: var(--ink); transform-origin: top; will-change: transform, opacity }
+.stat-card-card strong { font: 400 44px/48px var(--display); letter-spacing: -.02em; white-space: nowrap; text-box: trim-both cap alphabetic }
+.stat-card-card p { margin: 0; color: var(--quiet); letter-spacing: .14px; text-wrap: pretty; text-box: trim-both cap alphabetic }
+
+@media (max-width: 1023px) {
+  .stat-card { --side: 40px; padding-top: 144px }
+  .stat-card-inner { min-height: 564px }
+  .stat-card-row { flex-direction: column; align-items: flex-start; gap: 48px }
+  .stat-card-lead { width: 100%; max-width: 586px }
+  .stat-card-side { width: calc(50% - 6px); margin: auto 0 0 auto }
+}
+@media (max-width: 639px) {
+  .stat-card { --side: 20px; padding: 128px 20px 20px }
+  .stat-card-inner { min-height: 0 }
+  .stat-card h2 { max-width: 260px; font-size: 36px; line-height: 42px }
+  .stat-card-lead { max-width: 311px }
+  .stat-card-lead p { font-size: 22px; line-height: 28px }
+  .stat-card-arrows { display: none }
+  /* Swipe row to both edges of the screen. The 8px above and below leave room for the shadow. */
+  .stat-card-side { width: 100%; margin: 0 }
+  .stat-card-pile { width: auto; align-self: stretch; height: auto; contain: inline-size; margin: -8px -20px; padding: 8px 20px; display: flex; gap: 8px; border-radius: 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; overscroll-behavior-x: contain; scrollbar-width: none }
+  .stat-card-pile::-webkit-scrollbar { display: none }
+  .stat-card-card { position: static; flex: none; width: min(calc(100% - 20px), 326px); scroll-snap-align: start }
+  .stat-card-card strong { font-size: 36px; line-height: 42px }
+}

@@ -1,0 +1,13 @@
+.ag-proof-logos {
+  --one-grey: #5e5f6b; --hair: #f7f7f8; --middle: rgb(38 38 43 / 0.1);
+  position: relative; height: 412px; overflow: hidden;
+  mask-image: linear-gradient(transparent 0, #000 12px, #000 50%, rgb(0 0 0 / 0.3) 78%, transparent 96%);
+}
+.ag-proof-logos::after { content: ''; position: absolute; inset: 0 auto 0 50%; width: 1px; background: var(--middle); pointer-events: none; }
+.ag-proof-col { position: absolute; inset: 0 50% 0 0; }
+.ag-proof-col + .ag-proof-col { inset: 0 0 0 50%; }
+.ag-proof-track { position: absolute; inset: 0 0 auto; margin: 0; padding: 0; list-style: none; }
+.ag-proof-track.is-down { top: calc(var(--set) * -1); } /* it moves down, so a set waits above */
+.ag-proof-track li { display: flex; align-items: center; justify-content: center; height: 88px; margin-bottom: -1px; box-sizing: border-box; border-block: 1px solid var(--hair); color: var(--one-grey); transition: color 0.24s ease; }
+.ag-proof-track svg { display: block; overflow: visible; max-width: 70%; }
+@media (hover: hover) { .ag-proof-track li:hover { color: var(--own); } }

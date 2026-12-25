@@ -1,0 +1,97 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@600&display=swap");
+
+/* Change these to re-dress the whole piece. */
+.ck-fees {
+  --ck-fees-display: "Inter Tight", "Inter", sans-serif;
+  --ck-fees-body: "Inter", sans-serif;
+  --ck-fees-page: #0a0a0b;
+  --ck-fees-ink: #fff;
+  --ck-fees-grey: #9394a1;
+  --ck-fees-note: #131316;
+  --ck-fees-violet: 132 106 255;
+  --ck-fees-ice: 196 239 255;
+  --ck-fees-dots: repeating-linear-gradient(to right, #fff 0 1px, transparent 1px 4px);
+  container-type: inline-size; position: relative; width: 100%; padding: 96px 24px 128px; overflow: clip; background: var(--ck-fees-page); color: var(--ck-fees-ink); font-family: var(--ck-fees-body);
+}
+.ck-fees :is(h2, p) { margin: 0; }
+.ck-fees h2 { max-width: 448px; margin: 0 auto; font: 600 24px/32px var(--ck-fees-display); letter-spacing: -0.02em; text-align: center; text-wrap: balance; }
+.ck-fees-lead { margin-top: 12px !important; color: var(--ck-fees-grey); font-size: 15px; line-height: 20px; letter-spacing: -0.012em; text-align: center; text-wrap: balance; }
+.ck-fees a { color: inherit; }
+.ck-fees-lead a { text-decoration: underline; text-underline-offset: 3px; transition: color 0.15s; }
+.ck-fees-foot { max-width: 220px; margin: 32px auto 0 !important; color: var(--ck-fees-grey); font-size: 13.500px; line-height: 20px; letter-spacing: -0.01em; text-align: center; text-wrap: balance; }
+.ck-fees-logo { display: flex; align-items: center; justify-content: center; gap: 7px; height: 24px; line-height: 24px; font-family: var(--ck-fees-display); }
+.ck-fees-logo svg { width: 20px; height: 20px; }
+.ck-fees-logo svg:not([fill]) { fill: currentColor; }
+
+/* ---- one value ---- */
+.ck-fees :is(td, .ck-fees-values [data-fee]) > div { color: var(--ck-fees-grey); font-weight: 400; font-size: 14px; line-height: 16px; letter-spacing: 0; white-space: nowrap; }
+.ck-fees :is(td, .ck-fees-values [data-fee]) > strong { display: block; margin-top: 14px; font-weight: 400; font-size: 16px; line-height: 20px; letter-spacing: -0.01em; }
+.ck-fees .ck-fees-table [data-fee="all"] td > div, .ck-fees .ck-fees-values [data-fee="all"] > div { color: var(--ck-fees-ink); }
+.ck-fees :is(td, [data-fee]) > div > a, .ck-fees-tip > button { display: inline-flex; align-items: center; gap: 4px; height: 16px; color: inherit; font: inherit; letter-spacing: inherit; text-decoration: none; cursor: pointer; }
+.ck-fees-table :is(a, button) svg, .ck-fees-values svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.200; stroke-linecap: round; transition: color 0.15s; }
+.ck-fees-tip > button[aria-expanded="true"] svg { color: var(--ck-fees-ink); }
+@media (hover: hover) { .ck-fees-lead a:hover { color: #b7b8c2; } .ck-fees :is(td, [data-fee]) > div > a:hover svg, .ck-fees-tip > button:hover svg { color: var(--ck-fees-ink); } }
+.ck-fees :is(a, button):focus-visible { outline: 2px solid #9785ff; outline-offset: 3px; border-radius: 3px; }
+.ck-fees-tip { position: relative; }
+.ck-fees-note { position: absolute; bottom: calc(100% + 4px); left: 50%; z-index: 5; width: max-content; max-width: 205px; padding: 10px 12px; border-radius: 8px; background: var(--ck-fees-note); box-shadow: 0 10px 20px rgb(0 0 0 / 0.2), inset 0 0 0 1px #212126; color: var(--ck-fees-grey); font-size: 11px; line-height: 16px; letter-spacing: 0; white-space: normal; text-align: center; text-wrap: balance; translate: -50%; transform: scale(0.95); transform-origin: 50% 100%; opacity: 0; visibility: hidden; transition: opacity 0.1s, transform 0.1s, visibility 0s 0.1s; }
+.ck-fees-note[data-open] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.ck-fees-note a { color: #fff; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---- the light ---- */
+.ck-fees-band { position: absolute; z-index: -1; padding: 0; pointer-events: none; }
+.ck-fees-band i { position: absolute; inset: 0; border-radius: 12px; }
+.ck-fees-band i:nth-child(1) { filter: blur(12px); }
+.ck-fees-band::before, .ck-fees-band::after { content: ""; position: absolute; opacity: 0.3; }
+
+/* ---- narrow ---- */
+.ck-fees-table { display: none; }
+.ck-fees-narrow { max-width: 432px; margin: 48px auto 0; }
+.ck-fees-narrow [role="tablist"] { display: flex; width: max-content; margin: 0 auto; box-shadow: inset 0 -1px rgb(255 255 255 / 0.12); }
+.ck-fees-narrow [role="tab"] { position: relative; padding: 12px 12px; color: var(--ck-fees-grey); font: 500 13px/20px var(--ck-fees-body); letter-spacing: -0.01em; cursor: pointer; }
+.ck-fees-narrow [role="tab"][aria-selected="true"] { color: #fff; }
+.ck-fees-narrow [role="tab"][aria-selected="true"]::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: #fff; }
+.ck-fees-rows { position: relative; isolation: isolate; display: flex; justify-content: space-between; margin-top: 56px; }
+.ck-fees-names > div { position: relative; display: flex; align-items: center; height: 96px; }
+.ck-fees-rows::after { content: ""; position: absolute; inset: 0 -24px -1px; z-index: 1; background: var(--ck-fees-dots) 0 0 / 100% 1px no-repeat, var(--ck-fees-dots) 0 96px / 100% 1px no-repeat, var(--ck-fees-dots) 0 192px / 100% 1px no-repeat, var(--ck-fees-dots) 0 288px / 100% 1px no-repeat, var(--ck-fees-dots) 0 384px / 100% 1px no-repeat; opacity: 0.15; pointer-events: none; -webkit-mask: linear-gradient(90deg, transparent, #000 20% 80%, transparent); mask: linear-gradient(90deg, transparent, #000 20% 80%, transparent); }
+.ck-fees-values { position: relative; width: min(100% - 112px, 232px); margin: -38px 0 -24px; padding: 38px 0 24px; overflow: clip visible; }
+.ck-fees-values > div { position: relative; width: 100%; }
+.ck-fees-values [data-fee] { height: 96px; padding: 24px 0; text-align: center; }
+.ck-fees-values [data-fee] > div { font-size: 13px; }
+.ck-fees .ck-fees-values [data-fee="all"] > strong { font-weight: 600; }
+.ck-fees-values .ck-fees-band { inset: -38px 0 -24px; -webkit-mask: linear-gradient(transparent, #fff 14% 69%, transparent); mask: linear-gradient(transparent, #fff 14% 69%, transparent); }
+.ck-fees-values .ck-fees-band i:nth-child(1) { background: linear-gradient(rgb(124 98 248 / 0.12), rgb(var(--ck-fees-ice) / 0.12) 37%, rgb(var(--ck-fees-ice) / 0.06)); }
+.ck-fees-values .ck-fees-band i:nth-child(2) { border-radius: 0; background: radial-gradient(646.31% 96.59% at 50% -2.04%, rgb(var(--ck-fees-violet) / 0.4) 26.62%, rgb(var(--ck-fees-ice) / 0.36) 53.43%, rgb(var(--ck-fees-ice) / 0.2) 68.53%, rgb(255 255 255 / 0.08) 100%); }
+.ck-fees-values .ck-fees-band::before, .ck-fees-values .ck-fees-band::after { top: 0; bottom: 0; width: 1px; background: linear-gradient(#7c62f8, #c4efff 37%, rgb(196 239 255 / 0.5)); }
+.ck-fees-values .ck-fees-band::before { left: 0; } .ck-fees-values .ck-fees-band::after { right: 0; }
+.ck-fees-hear { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---- wide ---- */
+@container (min-width: 720px) {
+  .ck-fees h2 { font-size: 30px; line-height: 36px; }
+  .ck-fees-narrow { display: none; }
+  .ck-fees-note { max-width: 256px; }
+  .ck-fees-table { position: relative; isolation: isolate; display: block; width: 100%; max-width: 864px; margin: 80px auto 0; padding-bottom: 80px; }
+  .ck-fees-table :is(thead, tbody) { display: block; }
+  .ck-fees-table tr { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
+  .ck-fees-table :is(th, td) { display: block; padding: 0; }
+  .ck-fees-table th { padding-bottom: 28px; }
+  .ck-fees-table td { padding: 32px 0; }
+  .ck-fees .ck-fees-table [data-fee="all"] td > strong { font-weight: 600; font-size: 18px; }
+  /* Lines between the columns, then under the names, then under the first row. */
+  .ck-fees-table::before { content: ""; position: absolute; inset: -64px 0 0; background: repeating-linear-gradient(#fff 0 1px, transparent 1px 4px) 25% 0 / 1px 100% no-repeat, repeating-linear-gradient(#fff 0 1px, transparent 1px 4px) 50% 0 / 1px 100% no-repeat, repeating-linear-gradient(#fff 0 1px, transparent 1px 4px) 75% 0 / 1px 100% no-repeat; opacity: 0.15; pointer-events: none; -webkit-mask: linear-gradient(transparent, #000 20% 80%, transparent); mask: linear-gradient(transparent, #000 20% 80%, transparent); }
+  .ck-fees-table tbody tr::before { content: ""; position: absolute; top: 0; left: 50%; width: min(1008px, 100cqw); height: 1px; opacity: 0.15; translate: -50%; }
+  .ck-fees-table tbody tr:nth-child(1)::before { background: linear-gradient(90deg, transparent, #fff 35% 65%, transparent); }
+  .ck-fees-table tbody tr:nth-child(2)::before { background: var(--ck-fees-dots); -webkit-mask: linear-gradient(90deg, transparent, #000 35% 65%, transparent); mask: linear-gradient(90deg, transparent, #000 35% 65%, transparent); }
+  .ck-fees-table .ck-fees-band { display: block; bottom: 80px; left: 50%; width: min(1008px, 100cqw); height: 114px; translate: -50%; -webkit-mask: linear-gradient(90deg, transparent, #fff 13% 88%, transparent) 0 0 / 100% 180%; mask: linear-gradient(90deg, transparent, #fff 13% 88%, transparent); mask-clip: no-clip; }
+  .ck-fees-table .ck-fees-band i:nth-child(1) { top: 10px; bottom: -10px; background: linear-gradient(91deg, rgb(124 98 248 / 0.12) 0.4%, rgb(var(--ck-fees-ice) / 0.12) 37.44%, rgb(var(--ck-fees-ice) / 0.06) 99.37%); }
+  .ck-fees-table .ck-fees-band i:nth-child(2) { background: radial-gradient(92.53% 4472.72% at 13.02% 44.5%, rgb(var(--ck-fees-violet) / 0.4) 6.75%, rgb(var(--ck-fees-ice) / 0.36) 36.67%, rgb(var(--ck-fees-ice) / 0.2) 59.13%, rgb(255 255 255 / 0.08) 100%); box-shadow: inset 0 4px 4px rgb(0 0 0 / 0.15); }
+  .ck-fees-table .ck-fees-band::before, .ck-fees-table .ck-fees-band::after { left: 0; right: 0; height: 1px; background: linear-gradient(90deg, #7c62f8, #c4efff 37%, rgb(196 239 255 / 0.5)); }
+  .ck-fees-table .ck-fees-band::before { top: 0; opacity: 0.5; } .ck-fees-table .ck-fees-band::after { bottom: 0; }
+  .ck-fees-foot { max-width: none; margin-top: -32px !important; position: relative; }
+}
+@media (prefers-reduced-motion: reduce) { .ck-fees-note { transition: none; } }
+
+/* In the small gallery tile the words above are left out. */
+:is([inert] .ck-fees, .ck-fees[data-tile]) { align-self: start; padding-top: 0; }
+:is([inert] .ck-fees, .ck-fees[data-tile]) > :is(h2, .ck-fees-lead) { display: none; }
+:is([inert] .ck-fees, .ck-fees[data-tile]) .ck-fees-table { margin-top: 48px; }

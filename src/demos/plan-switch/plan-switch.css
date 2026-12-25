@@ -1,0 +1,65 @@
+.plan-switch {
+  --ink: #000;
+  --muted: rgb(87 83 79);
+  --soft: rgb(0 0 0 / .6);
+  --old: rgb(100 99 99);
+  --line: rgb(234 233 233);
+  --card: rgb(253 252 252);
+  --card-main: rgb(245 243 241);
+  --button: #fff;
+  --badge: rgb(225 245 224);
+  --badge-ink: rgb(48 125 24);
+  --shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 1px 2px rgb(0 0 0 / .04), 0 2px 4px rgb(0 0 0 / .04);
+  --corner: 40px;
+  --pad: 56px;
+  --display: "Inter Tight", "Inter", sans-serif;
+  --text: "Inter", sans-serif;
+
+  container-type: inline-size; width: 100%; max-width: 1280px; color: var(--ink); font: 400 16px/24px var(--text);
+}
+.plan-switch-inner { padding: 0 46px; }
+.plan-switch :is(h2, h3, p, ul, hr) { margin: 0; padding: 0; font-weight: 400; }
+.plan-switch button { border: 0; border-radius: 999px; color: inherit; font: inherit; cursor: pointer; }
+.plan-switch button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.plan-switch hr { width: 100%; height: 1px; border: 0; background: var(--line); }
+.plan-switch svg { display: block; }
+
+.plan-switch-eyebrow { display: flex; justify-content: center; align-items: center; gap: 10px; color: var(--soft); font-weight: 500; letter-spacing: .01em; }
+.plan-switch .plan-switch-eyebrow { font-weight: 500; }
+.plan-switch-eyebrow i { padding: 8px; border: 1px solid rgb(0 0 0 / .16); border-radius: 10px; }
+.plan-switch h2 { max-width: 360px; margin: 16px auto 24px; font: 400 36px/42px var(--display); letter-spacing: .02em; text-align: center; }
+
+.plan-switch-pill { display: flex; width: max-content; margin: 0 auto 64px; border: 1px solid var(--line); border-radius: 999px; }
+.plan-switch-pill button { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; background: rgb(255 255 255 / 0); color: var(--muted); transition: color 300ms, background-color 300ms, box-shadow 300ms; transition-timing-function: cubic-bezier(.31, .325, 0, .92); }
+.plan-switch-pill [aria-checked='true'] { background: var(--button); color: var(--ink); box-shadow: var(--shadow); }
+.plan-switch-badge { padding: 4px 12px; border-radius: 999px; background: var(--badge); color: var(--badge-ink); font: 500 14px/20px var(--text); white-space: nowrap; }
+
+.plan-switch-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.plan-switch article { display: flex; flex-direction: column; box-sizing: border-box; padding: var(--pad); border: 1px solid var(--line); border-radius: var(--corner); background: var(--card); }
+.plan-switch article[data-main] { border: 0; background: var(--card-main); }
+.plan-switch-name { display: flex; justify-content: space-between; align-items: center; height: 28px; }
+.plan-switch h3 { font: 400 22px/28px var(--display); letter-spacing: .03em; }
+.plan-switch-price { display: flex; align-items: flex-end; gap: 12px; min-height: 36px; margin: 24px 0 28px !important; }
+.plan-switch-price strong { font: 400 36px/36px var(--display); letter-spacing: .02em; }
+.plan-switch-price s { color: var(--old); font: 400 28px/28px var(--display); letter-spacing: .02em; }
+.plan-switch-price span { padding-bottom: 4px; color: var(--muted); }
+.plan-switch .plan-switch-plus { margin-top: 28px; color: var(--soft); font-size: 14px; line-height: 20px; }
+
+.plan-switch ul { display: grid; gap: 24px; margin: 28px 0; list-style: none; font: 400 18px/23.4px var(--display); letter-spacing: .042em; }
+.plan-switch li { display: flex; align-items: flex-start; gap: 16px; }
+.plan-switch li i { flex: none; margin-top: 2px; }
+.plan-switch small { display: block; margin-top: 2px; color: var(--soft); font-size: 14px; line-height: 19.6px; }
+.plan-switch ul[data-round] { gap: 16px; margin-top: 16px; }
+.plan-switch ul[data-round] i { padding: 7px; border-radius: 50%; background: var(--button); box-shadow: var(--shadow); }
+
+.plan-switch article hr:last-of-type { margin-top: auto; }
+.plan-switch article > button { flex: none; height: 52px; margin-top: 28px; background: var(--button); box-shadow: var(--shadow); letter-spacing: .01em; }
+.plan-switch article[data-main] > button { background: var(--ink); color: var(--button); box-shadow: none; }
+
+@container (max-width: 1023px) { .plan-switch-inner { padding: 0 16px; } .plan-switch { --pad: 32px; } .plan-switch article { --pad: 32px; } }
+@container (max-width: 767px) {
+  .plan-switch h2 { max-width: 300px; margin-bottom: 24px; font-size: 30px; line-height: 36px; }
+  .plan-switch-cards { grid-template-columns: minmax(0, 1fr); }
+  .plan-switch article[data-main] .plan-switch-price { min-height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) { .plan-switch-pill button { transition: none; } }

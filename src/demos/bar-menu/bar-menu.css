@@ -1,0 +1,110 @@
+.bar-menu {
+  --blue: #0d3b96; --ink-blue: #0c388d; --gray: #f6f6f6; --ink: #252320;
+  --corner: 8px; --corner-bar: 4px; --cut: 12px; --font: 'Inter', sans-serif;
+  --out: cubic-bezier(0.19, 1, 0.22, 1); /* very fast start, long soft end */
+  --both: cubic-bezier(0.4, 0, 0.2, 1);
+  --rise: cubic-bezier(0.65, 0, 0, 1);
+  --smooth: cubic-bezier(0.14, 0.9, 0.34, 0.94);
+  width: 100%; max-width: 1280px; container-type: inline-size; font-family: var(--font); letter-spacing: -0.01em;
+}
+.bar-menu-page { position: relative; height: 800px; overflow: hidden; background: #fff; color: var(--ink); }
+.bar-menu a { color: inherit; text-decoration: none; }
+.bar-menu ul { list-style: none; margin: 0; }
+
+/* The page behind */
+.bar-menu-top { position: absolute; inset: 46px 40px auto; display: flex; justify-content: space-between; font-size: 14.6px; line-height: 26px; }
+.bar-menu-mark { width: 36px; fill: var(--ink-blue); }
+.bar-menu-intro { position: absolute; top: 276px; left: 70.5%; font-size: 14.6px; line-height: 21.8px; white-space: nowrap; }
+.bar-menu-intro::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 10px; background: var(--ink-blue); }
+.bar-menu-name { position: absolute; inset: 344px 40px auto; }
+.bar-menu-name svg { display: block; width: 100%; overflow: visible; }
+.bar-menu-name text { font: 500 480px var(--font); fill: var(--ink-blue); stroke: var(--ink-blue); stroke-width: 3; }
+.bar-menu-foot { position: absolute; inset: 714px 40px auto; display: flex; justify-content: space-between; font-size: 14.6px; line-height: 21.8px; }
+.bar-menu-photo { position: absolute; left: 40px; top: 759px; width: calc(100% - 80px); height: 600px; max-width: none; object-fit: cover; background: #8b8a82; }
+
+/* The bar */
+.bar-menu-nav {
+  position: absolute; z-index: 1; top: 26px; left: 50%; width: 420px; margin-left: -210px; overflow: hidden;
+  background: var(--gray); clip-path: inset(var(--cut) round var(--corner-bar));
+  transition: background-color 1s var(--out), clip-path 1s var(--out);
+}
+.bar-menu-nav[data-open] { background: var(--blue); clip-path: inset(0 round var(--corner)); }
+.bar-menu-button { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 21px 29px; cursor: pointer; outline: none; color: var(--ink); font-size: 14.6px; line-height: 21.8px; transition: color 1s var(--out); }
+.bar-menu-button .bar-menu-mark { display: none; }
+[data-open] > .bar-menu-button { color: #fff; }
+.bar-menu-button:focus-visible .bar-menu-word, .bar-menu-button:focus-visible .bar-menu-mark { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 2px; }
+
+/* Two lines: meet in the middle, then cross. On the way back the other way round. */
+.bar-menu-lines { display: grid; gap: 7px; }
+.bar-menu-lines i { display: block; width: 60px; height: 1px; transition: transform 0.1s ease-in 0.1s; }
+.bar-menu-lines i::before { content: ''; display: block; height: 1px; background: currentColor; transition: transform 0.1s ease-out; }
+[data-open] .bar-menu-lines i { transform: translateY(4px); transition: transform 0.1s ease-out; }
+[data-open] .bar-menu-lines i + i { transform: translateY(-4px); }
+[data-open] .bar-menu-lines i::before { transform: rotate(12deg); transition: transform 0.1s ease-in 0.1s; }
+[data-open] .bar-menu-lines i + i::before { transform: rotate(-12deg); }
+
+/* The menu */
+.bar-menu-drop { display: grid; grid-template-rows: 0fr; color: #fff; transition: grid-template-rows 0.5s var(--both); }
+[data-open] > .bar-menu-drop { grid-template-rows: 1fr; }
+.bar-menu-drop > div { overflow: hidden; min-height: 0; }
+.bar-menu-links { padding: 0 29px; font-size: 17.4px; line-height: 17.4px; }
+.bar-menu-contact { padding: 29px 29px 43px; font-size: 14.6px; line-height: 21.8px; }
+.bar-menu-drop li { position: relative; transform: translateY(80px); transition: transform 0.6s var(--rise) var(--late); }
+[data-open] .bar-menu-drop li { transform: none; }
+.bar-menu-links li + li::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: #fff; opacity: 0.1; transform: scaleX(0); transform-origin: 0; transition: transform 0.6s var(--rise) var(--late); }
+[data-open] .bar-menu-links li + li::before { transform: none; }
+.bar-menu-links a { position: relative; display: block; padding: 27px 0 29px; outline: none; }
+.bar-menu-links a span { display: block; transition: transform 1s var(--smooth); }
+.bar-menu-links a::before { content: ''; position: absolute; left: 0; top: calc(50% - 1px); width: 7px; height: 7px; background: #fff; transform-origin: 0; transform: translateY(-50%) rotate(-45deg) scale(0); transition: transform 0.4s ease; }
+.bar-menu-links a:is(:focus-visible, [data-show]) span, [data-open] .bar-menu-links a[aria-current] span { transform: translateX(22px); }
+.bar-menu-links a:is(:focus-visible, [data-show])::before, [data-open] .bar-menu-links a[aria-current]::before { transform: translateY(-50%); transition: transform 1s var(--smooth); }
+[data-open] .bar-menu-links a[aria-current]::before, [data-open] .bar-menu-links a[aria-current] span { transition-delay: 0.2s; }
+.bar-menu-links a:focus-visible span { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+
+/* Phone number and mail: the arrow leaves on the right and comes back on the left */
+.bar-menu-contact li + li { margin-top: 14.6px; }
+.bar-menu-contact a { position: relative; display: inline-flex; align-items: center; outline: none; }
+.bar-menu-contact span { transition: transform 1s var(--smooth); }
+.bar-menu-contact svg { width: 20px; margin-left: 1px; transition: transform 0.5s ease; transform-origin: 100% 0; }
+.bar-menu-contact svg:first-child { position: absolute; left: 0; top: 1px; margin: 0; transform-origin: 0 100%; transform: translateX(-5px) rotate(-45deg) scale(0); }
+.bar-menu-contact a:focus-visible { outline: 1px solid #fff; outline-offset: 4px; border-radius: 2px; }
+
+@media (hover: hover) {
+  .bar-menu-nav:hover { background: var(--blue); clip-path: inset(var(--cut) 0 round var(--corner)); }
+  .bar-menu-nav[data-open]:hover { clip-path: inset(0 round var(--corner)); }
+  .bar-menu-nav:hover .bar-menu-button { color: #fff; }
+  .bar-menu-links a:hover span { transform: translateX(22px); }
+  .bar-menu-links a:hover::before { transform: translateY(-50%); transition: transform 1s var(--smooth); }
+  .bar-menu-contact a:hover span { transform: translateX(20px); }
+  .bar-menu-contact a:hover svg:first-child { transform: none; transition: transform 1s var(--smooth); }
+  .bar-menu-contact a:hover svg:last-child { transform: translateX(10px) rotate(45deg) scale(0); transition: transform 0.5s var(--smooth); }
+}
+
+@container (max-width: 767px) {
+  .bar-menu-page { height: 760px; }
+  .bar-menu-top, .bar-menu-intro { display: none; }
+  .bar-menu-name { inset: 435px 14px auto; }
+  .bar-menu-foot { inset: 552px 14px auto; font-size: 14px; }
+  .bar-menu-photo { left: 14px; top: 595px; width: calc(100% - 28px); }
+  .bar-menu-nav { top: 16px; left: 14px; right: 14px; width: auto; margin: 0; }
+  .bar-menu-nav:not([data-open]) { background: transparent; clip-path: inset(0 round var(--corner)); }
+  .bar-menu-nav { transition: background-color 0.6s var(--out) 0.3s; }
+  .bar-menu-nav[data-open] { transition-delay: 0s; }
+  .bar-menu-button { padding: 18.5px 0; color: #000 !important; transition: padding 0.6s var(--out); }
+  [data-open] > .bar-menu-button { padding-inline: 21px; color: #fff !important; }
+  .bar-menu-button .bar-menu-mark { display: block; width: 24px; }
+  .bar-menu-button .bar-menu-mark path { transition: fill 0.08s; }
+  [data-open] > .bar-menu-button .bar-menu-mark path { fill: #e6e5dd; }
+  .bar-menu-button .bar-menu-mark path:nth-child(2n) { transition-delay: 0.06s; }
+  .bar-menu-button .bar-menu-mark path:nth-child(3n) { transition-delay: 0.12s; }
+  .bar-menu-button .bar-menu-mark path:nth-child(5n) { transition-delay: 0.18s; }
+  .bar-menu-word { display: none; }
+  .bar-menu-links, .bar-menu-contact { padding-inline: 21px; }
+  .bar-menu-links { font-size: 15.8px; line-height: 15.8px; }
+  .bar-menu-links a { padding: 20px 0 22px; }
+  .bar-menu-contact { padding-block: 28px 28px; font-size: 14px; line-height: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar-menu *, .bar-menu *::before { transition-duration: 0.01s !important; transition-delay: 0s !important; }
+  .bar-menu-nav { transition: background-color 0.15s !important; }
+}

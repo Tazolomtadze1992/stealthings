@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&display=swap');
+
+/* Change these to re-dress the whole piece. */
+.ck-start {
+  --page: #f7f7f8;
+  --card: #f7f7f8;
+  --ink: #131316;
+  --soft: #5e5f6e;
+  --corner: 16px;
+  --display: 'Inter Tight', 'Inter', sans-serif;
+  --body: 'Inter', sans-serif;
+  container-type: inline-size; position: relative; isolation: isolate; box-sizing: border-box; width: 100%; padding: 128px 0; overflow: clip; background: var(--page); color: var(--ink); font-family: var(--body);
+}
+.ck-start-card {
+  position: relative; box-sizing: border-box; width: 100%; background: radial-gradient(88% 100% at top, #fff, rgb(255 255 255 / 0)) var(--card);
+  box-shadow: 0 10px 32px rgb(34 42 53 / 0.12), 0 1px 1px rgb(0 0 0 / 0.05), 0 0 0 1px rgb(34 42 53 / 0.05), 0 4px 6px rgb(34 42 53 / 0.08), 0 24px 108px rgb(47 48 55 / 0.1);
+}
+.ck-start-lines { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; mask-image: radial-gradient(542px 542px at calc(100% - 143px) 0, #fff 3%, transparent 70%); }
+.ck-start-circuit { position: absolute; top: 0; right: 0; width: 542px; height: 374px; overflow: visible; }
+
+/* The logo's frame: 516 x 682, hanging 140px over the card's top edge. It may not become its own layer, or the light stops mixing with the page. */
+.ck-start-logo { position: absolute; top: -140px; right: calc(50% - 258px); width: 516px; height: 682px; pointer-events: none; }
+.ck-start-shade, .ck-start-white { position: absolute; inset: 0; mask-image: radial-gradient(502.5px 288.5px at 50% 216px, #fff 27%, transparent 93%); }
+.ck-start-shade { mix-blend-mode: multiply; }
+.ck-start-mark { position: absolute; top: 96px; left: 56px; width: 410px; height: 410px; overflow: visible; }
+.ck-start-mark.is-shade { filter: drop-shadow(0 0 0.5px rgb(0 0 0 / 0.4)) drop-shadow(0 2px 3px rgb(0 0 0 / 0.12)) drop-shadow(0 6px 14px rgb(0 0 0 / 0.13)) drop-shadow(0 30px 40px rgb(0 0 0 / 0.08)); }
+.ck-start-glow { position: absolute; top: -144px; left: -355px; z-index: 10; width: 1463px; height: 1112px; max-width: none; mix-blend-mode: overlay; }
+
+.ck-start-words { position: relative; padding: 80px 24px 56px; }
+.ck-start h2 { max-width: 320px; margin: 0; font: 600 32px/36px var(--display); letter-spacing: 0.01em; text-wrap: balance; }
+.ck-start p { max-width: 416px; margin: 16px 0 24px; font-size: 15px; line-height: 24px; letter-spacing: -0.012em; color: var(--soft); }
+.ck-start strong { font-weight: 500; }
+.ck-start .ck-agent { z-index: 11; }
+
+@container (min-width: 640px) {
+  .ck-start-card { width: calc(100% - 48px); max-width: 1200px; margin: 0 auto; border-radius: var(--corner); }
+  .ck-start-words { padding: 80px 40px; }
+  .ck-start-logo { right: -133px; }
+}
+@container (min-width: 1024px) {
+  .ck-start-card { width: calc(100% - 64px); }
+  .ck-start-words { padding: 80px 72px; }
+  .ck-start-logo { right: -77px; }
+  .ck-start strong { color: var(--ink); }
+}
+@container (min-width: 1280px) { .ck-start-logo { right: 12px; } }

@@ -1,0 +1,39 @@
+.insight-cards {
+  --page: #2a2a2c;
+  --card: #1d1d1f;
+  --cream: #e6decd;
+  --hot: #fb6a35;
+  --hot-side: #ee5a28;
+  --corner: 12px;
+  --fade: 0.4s ease;
+  --font: "Inter", system-ui, sans-serif;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 1120px;
+  min-height: 540px;
+  padding: 48px 20px;
+  background: var(--page);
+  font-family: var(--font);
+}
+.insight-cards-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.insight-cards-spot { width: 300px; max-width: 100%; aspect-ratio: 300 / 370; perspective: 900px; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.insight-cards-card { --paper: var(--card); --ink: var(--cream); position: relative; width: 100%; height: 100%; border-radius: var(--corner); background: var(--paper); color: var(--ink); outline: none; transition: background-color var(--fade), color var(--fade); }
+.insight-cards-card:is([data-on="true"], :focus-visible) { --paper: var(--cream); --ink: #1b1b1d; }
+.insight-cards-card:focus-visible { box-shadow: 0 0 0 3px var(--page), 0 0 0 5px var(--hot); }
+.insight-cards-card h3 { position: absolute; left: 36px; top: 34px; font-size: 22px; line-height: 26px; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; }
+.insight-cards-card svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linejoin: round; }
+
+.insight-cards-more { stroke: currentColor; stroke-width: 3; stroke-linecap: round; opacity: 0.4; }
+.insight-cards-corner { stroke: currentColor; stroke-width: 1.5; opacity: 0.75; }
+.insight-cards-line, .insight-cards-solid > * { stroke: currentColor; stroke-width: 1.1; stroke-opacity: 0.72; }
+/* Solid parts are painted in the card's own colour, so they hide the lines behind them */
+.insight-cards-solid > * { fill: var(--paper); transition: fill var(--fade); }
+.insight-cards .insight-cards-dash { stroke-dasharray: 9 4; }
+.insight-cards .insight-cards-faint { stroke-opacity: 0.28; stroke-dasharray: 5 5; fill: none; }
+.insight-cards .insight-cards-lamp { fill: var(--hot); stroke: var(--hot); stroke-opacity: 1; }
+/* The old bar keeps its colour until the dot lands on the new one */
+.insight-cards .insight-cards-top { transition: fill 0.15s ease 0.22s, stroke 0.15s ease 0.22s; }
+.insight-cards [data-on="true"] > .insight-cards-top { fill: var(--hot); stroke: var(--hot); stroke-opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) { .insight-cards .insight-cards-top { transition: none; } }

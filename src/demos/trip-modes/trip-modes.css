@@ -1,0 +1,79 @@
+.trip-modes {
+  --back: #f0f0ee;
+  --card: #fff;
+  --text: #1c1c1c;
+  --soft: #8e8e8c;
+  --track: #f2f2f0;
+  --hover: #e8e8e6;
+  --blue: #3a74ea;
+  --tag: #e6effe;
+  --dot: #cbcbc9;
+  --corner: 22px;
+  --font: Inter, sans-serif;
+  --number: -apple-system, 'SF Pro Display', 'Helvetica Neue', Inter, sans-serif;
+
+  width: 100%; max-width: 900px; contain: inline-size; display: grid; place-items: center; padding: 80px 16px; box-sizing: border-box;
+  background: var(--back); color: var(--text); font: 400 13px/18px var(--font);
+}
+.trip-modes *, .trip-modes *::before { box-sizing: border-box; }
+.trip-modes b { font-weight: 600; }
+.trip-modes-card { position: relative; width: 100%; max-width: 360px; height: 269px; padding: 0 20px; border-radius: var(--corner); background: var(--card); box-shadow: 0 14px 34px rgb(0 0 0 / 0.06), 0 2px 6px rgb(0 0 0 / 0.025); }
+
+.trip-modes header { display: grid; grid-template-columns: 1fr auto; row-gap: 1px; padding-top: 21px; color: var(--soft); }
+.trip-modes header b { font-size: 15px; color: var(--text); letter-spacing: -0.1px; }
+.trip-modes header small { font-size: 13px; }
+
+/* Tabs: one white pill moves behind four plain buttons */
+.trip-modes-tabs { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); height: 41px; margin-top: 15px; padding: 3px; border-radius: 12px; background: var(--track); }
+.trip-modes-pill { position: absolute; inset: 3px auto 3px 3px; width: calc((100% - 6px) / 4); border-radius: 9px; background: var(--card); box-shadow: 0 1px 5px rgb(0 0 0 / 0.09), 0 0 1px rgb(0 0 0 / 0.1); transform: translateX(calc(var(--at) * 100%)); transition: transform 0.26s cubic-bezier(0.3, 0.45, 0.3, 1); }
+.trip-modes-tabs button { position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; border: 0; padding: 0; border-radius: 9px; background: none; font: 500 13px/18px var(--font); color: var(--soft); cursor: pointer; transition: color 0.15s, background 0.15s; touch-action: manipulation; }
+.trip-modes-tabs button[aria-checked='true'] { color: var(--text); }
+.trip-modes-tabs button:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+@media (hover: hover) { .trip-modes-tabs button[aria-checked='false']:hover { background: var(--hover); } }
+.trip-modes-tabs svg { width: 15px; height: 15px; flex: none; overflow: visible; }
+
+/* The answer: everything stands at a fixed place */
+.trip-modes-answer { position: relative; height: 79px; }
+.trip-modes-answer > * { position: absolute; }
+.trip-modes-min { left: 0; bottom: 3px; display: flex; font: 300 54px/56px var(--number); font-variant-numeric: tabular-nums; letter-spacing: -2.5px; }
+.trip-modes-unit { left: 66px; bottom: 10px; font-size: 15px; line-height: 18px; color: var(--soft); }
+.trip-modes-tag { left: 107px; bottom: 6px; height: 18px; padding: 0 5px; border-radius: 5px; background: var(--tag); color: var(--blue); font: 600 11px/18px var(--font); letter-spacing: 0.1px; }
+.trip-modes-arrive { right: 0; bottom: 5px; font-size: 12px; line-height: 18px; text-align: right; color: var(--soft); }
+.trip-modes-arrive b { display: block; margin-top: 1px; font-size: 15px; line-height: 20px; color: var(--text); font-variant-numeric: tabular-nums; white-space: pre; }
+.trip-modes-slot { position: relative; display: inline-block; }
+.trip-modes-slot > span { display: inline-block; }
+.trip-modes-slot > :not(.trip-modes-hold) { position: absolute; inset: 0; }
+.trip-modes-hold { visibility: hidden; }
+
+/* The route: grey dots, a blue line on top, and a thin white edge that keeps the two apart */
+.trip-modes-route { position: relative; height: 12px; margin-top: 14px; --gap: min(4px, (var(--b) - var(--a)) * 40px); --left: calc(var(--a) * 100%); --right: calc((1 - var(--b)) * 100%); }
+.trip-modes-route i { position: absolute; top: 50%; border-radius: 50%; }
+.trip-modes-origin { left: 0; width: 11px; height: 11px; margin-top: -5.5px; border: 2px solid var(--text); }
+.trip-modes-dest { right: 0; width: 10px; height: 10px; margin-top: -5px; background: #111; }
+.trip-modes-dest.is-pulse { animation: trip-modes-pulse 0.24s 0.22s ease-in-out; }
+@keyframes trip-modes-pulse { 45% { transform: scale(1.4); } }
+.trip-modes-dots, .trip-modes-gap, .trip-modes-solid { position: absolute; left: 16px; right: 16px; top: 50%; height: 4px; margin-top: -2px; }
+.trip-modes-dots { background: var(--dot); mask: radial-gradient(circle, #000 1.2px, transparent 1.5px) 0 50% / 6px 4px round; transition: background 0.25s; }
+.trip-modes-route[data-mode='walk'] .trip-modes-dots { background: var(--blue); }
+.trip-modes-gap { background: var(--card); clip-path: inset(0 calc(var(--right) - var(--gap)) 0 calc(var(--left) - var(--gap))); }
+.trip-modes-solid { background: var(--blue); clip-path: inset(0 var(--right) 0 var(--left) round 2px); }
+
+.trip-modes footer { position: relative; height: 18px; margin-top: 15px; }
+.trip-modes-way, .trip-modes-note { position: absolute; top: 0; white-space: nowrap; }
+.trip-modes-way { left: 0; } .trip-modes-note { right: 0; color: var(--soft); }
+.trip-modes footer span span { position: absolute; top: 0; left: 0; } .trip-modes-note > span { left: auto !important; right: 0; }
+.trip-modes-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+
+/* One small move per icon, played when it is picked */
+[aria-checked='true'] .trip-modes-car { animation: trip-modes-car 0.45s ease-out; transform-origin: 50% 80%; }
+@keyframes trip-modes-car { 25% { transform: translateX(1.4px) rotate(-3deg); } 60% { transform: translate(-0.3px, 0.5px) rotate(1deg); } }
+[aria-checked='true'] .trip-modes-train { animation: trip-modes-train 0.42s ease-out; }
+@keyframes trip-modes-train { 20% { transform: translate(0.5px, -0.8px); } 45% { transform: translate(-0.5px, 0.3px); } 70% { transform: translate(0.3px, -0.3px); } }
+[aria-checked='true'] .trip-modes-cycle { animation: trip-modes-cycle 0.5s cubic-bezier(0.3, 0.6, 0.4, 1); transform-origin: 23% 82%; }
+@keyframes trip-modes-cycle { 35% { transform: rotate(-16deg) translateX(0.5px); } 75% { transform: rotate(2deg); } }
+.trip-modes-leg, .trip-modes-arm { transform-origin: 8.1px 9.5px; transition: transform 0.2s; }
+[aria-checked='true'] .trip-modes-leg { transform: scaleX(0.25); animation: trip-modes-step 0.7s linear; }
+[aria-checked='true'] .trip-modes-arm { transform: scaleX(0.4); animation: trip-modes-step 0.7s linear; }
+@keyframes trip-modes-step { 0% { transform: scaleX(1); } 25% { transform: scaleX(-0.9); } 50% { transform: scaleX(1); } 75% { transform: scaleX(-0.7); } }
+
+@media (prefers-reduced-motion: reduce) { .trip-modes *, .trip-modes *::before { transition-duration: 0.01ms !important; animation: none !important; } }

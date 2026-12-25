@@ -1,0 +1,51 @@
+.date-scrubber {
+  --date-scrubber-back: #000;
+  --date-scrubber-text: #f2f2f2;
+  --date-scrubber-quiet: #858585;
+  --date-scrubber-accent: #ff9505;
+  --date-scrubber-font: 'Inter', system-ui, sans-serif;
+  --date-scrubber-ease: cubic-bezier(0.22, 0.9, 0.3, 1);
+  position: relative; width: 100%; max-width: 1180px; height: 460px; overflow: hidden; contain: inline-size;
+  border-radius: 20px; background: var(--date-scrubber-back); color: var(--date-scrubber-text);
+  font: 400 13px/18px var(--date-scrubber-font);
+}
+.date-scrubber-photos { position: absolute; inset: 44px 0 auto; display: flex; gap: 44px; height: 270px; padding: 0 50%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+.date-scrubber-photos::-webkit-scrollbar { display: none; }
+.date-scrubber-photos:focus-visible { outline: 1px solid #555; outline-offset: -1px; }
+.date-scrubber-photos figure { position: relative; flex: none; height: 246px; margin: 0; text-align: center; white-space: nowrap; }
+.date-scrubber-photos time { position: absolute; inset: 0 0 auto; color: var(--date-scrubber-quiet); font-size: 12px; }
+.date-scrubber-photos img { position: absolute; bottom: 61px; left: 50%; max-width: none; object-fit: cover; translate: -50%; border-radius: 2px; background: #151515; user-select: none; }
+.date-scrubber-photos figcaption { position: absolute; top: 207px; left: 50%; translate: -50%; }
+.date-scrubber-photos b, .date-scrubber-photos span { display: block; }
+.date-scrubber-photos b { font-size: 13px; font-weight: 500; }
+.date-scrubber-photos span { color: var(--date-scrubber-quiet); font-size: 12px; }
+
+/* The line is 1px of geometry; the area you can touch around it is 56px high. */
+.date-scrubber-line { position: absolute; bottom: 56px; left: 50%; height: 1px; translate: -50%; cursor: default; outline: none; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.date-scrubber-line::before { content: ''; position: absolute; inset: -32px -12px -24px; border-radius: 8px; }
+.date-scrubber-line:focus-visible::before { inset: -42px -14px -24px; box-shadow: 0 0 0 1px #4a4a4a; }
+.date-scrubber-tick, .date-scrubber-mark { position: absolute; top: 0; left: 0; width: 0; height: 0; pointer-events: none; }
+.date-scrubber-tick { transition: transform 0.24s var(--date-scrubber-ease); }
+.date-scrubber-tick i { position: absolute; top: -5px; left: -1px; width: 2px; height: 10px; border-radius: 1px; background: #fff; transition: transform 0.14s ease-out, opacity 0.14s ease-out; }
+.date-scrubber-tick b { position: absolute; top: 0; left: 0; color: #bcbcbc; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; transition: transform 0.2s var(--date-scrubber-ease), opacity 0.16s ease-out, color 0.15s; }
+.date-scrubber-tick b[data-far='0'] { color: var(--date-scrubber-accent); }
+.date-scrubber-tick b[data-far='2'] { color: #686868; }
+.date-scrubber-tick[data-first='true'] b:not([data-far='0']) { color: #464646; }
+.date-scrubber[data-open='true'] .date-scrubber-tick b[data-far='2'] { transition-delay: 0.06s; }
+
+/* The orange bar is two halves that meet in the middle. When the line opens they part and get shorter. */
+.date-scrubber-mark { transition: transform 0.09s ease-out; }
+.date-scrubber[data-marked='false'] .date-scrubber-mark { transition: transform 0s 0.15s; } /* fade first, then move */
+.date-scrubber[data-open='true'] .date-scrubber-mark { transition: transform 0.2s var(--date-scrubber-ease); }
+.date-scrubber-mark i { position: absolute; left: -1.5px; width: 3px; height: 12.5px; background: var(--date-scrubber-accent); opacity: 0; transition: transform 0.2s var(--date-scrubber-ease), height 0.2s var(--date-scrubber-ease), border-radius 0.2s, opacity 0.15s ease-out; }
+.date-scrubber-mark i:first-child { bottom: 0; border-radius: 1.5px 1.5px 0 0; transform: translateY(8px); }
+.date-scrubber-mark i:nth-child(2) { top: 0; border-radius: 0 0 1.5px 1.5px; transform: translateY(-8px); }
+.date-scrubber[data-marked='true'] .date-scrubber-mark i { opacity: 1; transform: none; }
+.date-scrubber[data-open='true'] .date-scrubber-mark i { height: 8px; border-radius: 1.5px; }
+.date-scrubber[data-open='true'] .date-scrubber-mark i:first-child { transform: translateY(-13px); }
+.date-scrubber[data-open='true'] .date-scrubber-mark i:nth-child(2) { transform: translateY(13px); }
+.date-scrubber-mark em { position: absolute; left: 0; display: flex; translate: -50% -50%; font-size: 14px; font-style: normal; white-space: nowrap; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity 0.15s ease-out; }
+.date-scrubber[data-marked='true'][data-open='false'] .date-scrubber-mark em { opacity: 1; }
+.date-scrubber-cell { position: relative; display: inline-block; }
+.date-scrubber-cell > span { display: inline-block; }
+@media (prefers-reduced-motion: reduce) { .date-scrubber * { transition-duration: 0.01s !important; transition-delay: 0s !important; } }

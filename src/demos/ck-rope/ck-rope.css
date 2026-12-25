@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&display=swap');
+.ck-rope {
+  --ground: #f7f7f8; --shine: #fff; --rule: rgb(19 19 22 / 0.12); --ink: #131316; --text: #5e5f6e; --quiet: #747686;
+  --button: #fafafb; --drop: 0 11px 28px -10px rgb(0 0 0 / 0.15), 0 4px 14px -10px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.04), 0 0 0 0.5px rgb(19 19 22 / 0.1), inset 0 -4px 16px #fff;
+  --string: 0 0 1px 1px rgb(0 0 0 / 0.04), 0 12px 76px rgb(0 0 0 / 0.04), 0 0 2.5px rgb(0 0 0 / 0.1), 0 2px 20px rgb(0 0 0 / 0.11);
+  --display: 'Inter Tight', 'Inter', system-ui, sans-serif; --font: 'Inter', system-ui, sans-serif;
+  container-type: inline-size; width: 100%; font-family: var(--font); color: var(--text);
+}
+.ck-rope-section { position: relative; isolation: isolate; overflow: hidden; padding: 88px max(24px, (100cqw - 1200px) / 2) 64px; border-top: 0.5px solid var(--rule); background: radial-gradient(74% 220px at 50% 0, var(--shine), transparent) var(--ground); }
+.ck-rope ul { margin: 0; padding: 0; list-style: none; }
+.ck-rope header { text-align: center; }
+.ck-rope h2 { max-width: 576px; margin: 0 auto; font: 600 20px/26px var(--display); letter-spacing: -0.1px; color: var(--ink); text-wrap: balance; }
+.ck-rope header p { max-width: 448px; margin: 12px auto 0; font-size: 15px; line-height: 24px; letter-spacing: -0.15px; color: var(--quiet); text-wrap: balance; }
+.ck-rope strong { font-weight: 500; color: var(--ink); }
+
+.ck-rope-hang { position: relative; margin-top: 80px; }
+.ck-rope-string { position: absolute; bottom: -56px; left: 50%; z-index: -1; width: 1056px; height: 600px; margin-left: -528px; mask-image: linear-gradient(transparent 50%, #000 90%); }
+.ck-rope-string span { position: absolute; inset: 1px 1px 80px; border-radius: 50%; box-shadow: var(--string); }
+.ck-rope-hang ul { display: flex; justify-content: center; align-items: center; gap: 24px; }
+.ck-rope-hang li { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 58px; background: var(--button); box-shadow: var(--drop); }
+.ck-rope-hang li.is-open { gap: 8px; width: auto; height: 44px; padding: 0 16px 0 10px; box-sizing: border-box; font-size: 15px; font-weight: 500; letter-spacing: -0.2px; color: var(--ink); white-space: nowrap; }
+.ck-rope-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.ck-rope-facts { display: grid; gap: 32px; margin-top: 80px !important; font-size: 13px; line-height: 20px; letter-spacing: -0.05px; }
+.ck-rope h3 { display: flex; align-items: center; gap: 10px; margin: 0; font: 500 13px/20px var(--font); letter-spacing: -0.1px; color: var(--ink); }
+.ck-rope-facts p { margin: 8px 0 0 26px; text-wrap: pretty; }
+.ck-rope a { color: inherit; text-decoration: underline; text-decoration-color: #b7b8c2; text-underline-offset: 3px; border-radius: 2px; transition: text-decoration-color 0.15s cubic-bezier(0.4, 0, 0.2, 1); }
+.ck-rope a:hover { text-decoration-color: currentColor; } .ck-rope a:focus-visible { outline: 2px solid #6c47ff; outline-offset: 2px; }
+
+@container (width >= 640px) { .ck-rope-string { height: 400px; } .ck-rope-facts { grid-template-columns: 1fr 1fr; } .ck-rope-section { padding-bottom: 80px; } }
+@container (width >= 768px) { .ck-rope h2 { font-size: 32px; line-height: 36px; letter-spacing: 0; } }
+@container (width >= 1024px) { .ck-rope-section { padding-top: 104px; } .ck-rope-facts { grid-template-columns: repeat(4, 1fr); } }

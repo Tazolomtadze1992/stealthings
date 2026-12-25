@@ -1,0 +1,87 @@
+/* Change the look here. */
+.ag-cards-solo, .ag-cards-fit {
+  --ag-ground: #1b1b1e;      /* the section */
+  --ag-panel: #26262b;       /* the panel */
+  --ag-line: #3a3a40;        /* quiet card edges */
+  --ag-icon: #42424a;        /* quiet icons */
+  --ag-soft: #b8b9c1;        /* text */
+  --ag-mute: #92939e;        /* quiet text */
+  --ag-edge: #6c757d;        /* edge of the lit card */
+  --ag-face: radial-gradient(456.68px 204px at 150px 204px, #444a50 0%, #585f67 50%, #6c757d 100%);
+  --ag-draw: #7b848e;        /* the house's lines */
+  --ag-round: 16px;          /* card corners */
+  --ag-font: 'Inter', system-ui, sans-serif;
+  --ag-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --ag-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ---- the drawing board: always 1216 x 600 inside, as wide as its parent outside ---- */
+.ag-cards-fit { position: relative; width: 100%; aspect-ratio: 1216 / 600; overflow: hidden; container-type: inline-size; pointer-events: none; }
+/* tan(atan2(a, b)) turns two lengths into a plain number: a / b */
+.ag-cards-stage { position: absolute; left: 50%; top: 50%; width: 1216px; height: 600px; margin: -300px 0 0 -608px; transform: scale(tan(atan2(100cqw, 1216px))); }
+@media (max-width: 767px) { .ag-cards-fit { aspect-ratio: 4 / 3; } .ag-cards-stage { transform: scale(var(--small)); } }
+
+/* ---- one picture alone: panel and feature ---- */
+.ag-cards-solo { box-sizing: border-box; width: 100%; padding: 24px 24px 40px; border-radius: 6px; background: var(--ag-ground); font-family: var(--ag-font); }
+.ag-cards-panel, .ag-cards-item { max-width: 1216px; margin-inline: auto; }
+.ag-cards-panel { border-radius: 6px; background: var(--ag-panel); overflow: hidden; }
+.ag-cards-item { margin-top: 32px; }
+.ag-cards-item > div { position: relative; max-width: 264px; }
+.ag-cards-item > div > svg:first-child { display: block; width: 24px; height: 24px; }
+.ag-cards-item p { margin: 16px 0 0; font-size: 14px; line-height: 24px; letter-spacing: -0.14px; color: var(--ag-soft); }
+.ag-cards-item strong { font-weight: 500; color: #fff; }
+.ag-cards-ring { position: absolute; right: 0; top: 4px; width: 16px; height: 16px; }
+.ag-cards-ring circle { fill: none; stroke: rgb(255 255 255 / 0.16); stroke-width: 1.5; }
+.ag-cards-ring circle + circle { stroke: #fff; stroke-dasharray: 1; transform: rotate(-90deg); transform-origin: 8px 8px; animation: ag-cards-clock linear both; }
+@keyframes ag-cards-clock { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ---- the wall ---- */
+.ag-cards-wall { position: absolute; inset: 0; -webkit-mask-image: radial-gradient(684px 352px at 50% 50%, #000 45.45%, transparent 99%); mask-image: radial-gradient(684px 352px at 50% 50%, #000 45.45%, transparent 99%); }
+.ag-cards-col { position: absolute; display: flex; flex-direction: column; gap: 40px; width: 300px; }
+.ag-cards-card { position: relative; flex: none; box-sizing: border-box; width: 300px; height: 199px; border: 0.75px solid var(--ag-line); border-radius: var(--ag-round); background: rgb(58 58 64 / 0.3); overflow: hidden; transition: border-color 400ms var(--ag-out); }
+.ag-cards-col.is-reel .ag-cards-card { z-index: 1; }
+.ag-cards-card.is-entering { animation: ag-cards-in 450ms var(--ag-out) var(--d) backwards; }
+@keyframes ag-cards-in { from { opacity: 0; transform: scale(0.96); filter: blur(6px); } }
+
+.ag-cards-mark { position: absolute; left: 11.25px; top: 11.25px; fill: none; stroke: var(--ag-line); stroke-width: 1; overflow: visible; }
+.ag-cards-waves { position: absolute; left: 263.4px; top: 15.5px; fill: none; stroke: var(--ag-icon); stroke-width: 2; overflow: visible; }
+.ag-cards-mark.is-lit { fill: #fff; stroke: none; }
+.ag-cards-waves.is-lit { stroke: #fff; }
+
+/* the light: face, house, white icons. They are on every card of the middle column and only show in the middle */
+.ag-cards-face { position: absolute; inset: 0; background: var(--ag-face); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.1), inset 0 -1px 0 rgb(255 255 255 / 0.1); }
+.ag-cards-house { position: absolute; left: 0; top: 0; fill: none; stroke: var(--ag-draw); stroke-width: 1; -webkit-mask-image: linear-gradient(to bottom, #000 107px, transparent 194px); mask-image: linear-gradient(to bottom, #000 107px, transparent 194px); }
+.ag-cards-house .is-soft { stroke-width: 0.6; fill: rgb(123 132 142 / 0.12); }
+.ag-cards-light { opacity: 0; transition: opacity 400ms var(--ag-out); }
+.ag-cards-light .is-lit, .ag-cards-light .ag-cards-house { opacity: 0; transition: opacity 250ms var(--ag-out); }
+.is-centre .ag-cards-light, .is-centre .ag-cards-light .is-lit, .is-centre .ag-cards-light .ag-cards-house { opacity: 1; }
+.ag-cards-card.is-centre { border-color: var(--ag-edge); }
+.is-centre .ag-cards-house path { animation: ag-cards-line 380ms var(--ag-out) calc(var(--r) * 420ms) backwards; }
+@keyframes ag-cards-line { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+
+.ag-cards-glow { position: absolute; left: 0; top: 478px; width: 300px; height: 199px; border-radius: var(--ag-round); box-shadow: 0 2px 5px rgb(0 0 0 / 0.2), 0 0 68px 5px rgb(104 113 121 / 0.3); opacity: 0; transition: opacity 400ms var(--ag-out); }
+.ag-cards-pick { position: absolute; left: 454px; top: 197px; width: 308px; height: 207px; overflow: visible; opacity: 0; filter: drop-shadow(0 0 3px rgb(255 255 255 / 0.45)); transition: opacity 200ms var(--ag-out); }
+.ag-cards-pick rect { fill: none; stroke: rgb(255 255 255 / 0.6); stroke-width: 1; }
+.is-picked .ag-cards-glow, .is-picked .ag-cards-pick { opacity: 1; }
+/* once round, from the middle of the top edge; white while it runs, softer once it has closed */
+.is-picked .ag-cards-pick rect { animation: ag-cards-round 550ms cubic-bezier(0.65, 0, 0.35, 1) backwards; }
+@keyframes ag-cards-round { from { stroke-dasharray: 0 1; stroke-dashoffset: -0.135; stroke: #fff; } 80% { stroke: #fff; } to { stroke-dasharray: 1 0; stroke-dashoffset: -0.135; stroke: rgb(255 255 255 / 0.6); } }
+
+/* ---- the name ---- */
+.ag-cards-name { position: absolute; left: 15.25px; top: 158.25px; margin: 0; font-family: var(--ag-font); font-weight: 500; font-size: 15px; line-height: 24px; letter-spacing: -0.2px; white-space: pre; color: #fff; transition: color 400ms ease; }
+.is-dim .ag-cards-name, .is-centre:not(.is-named) .ag-cards-name { color: var(--ag-mute); }
+.ag-cards-name span { position: relative; display: inline-block; }
+.ag-cards-name b { font-weight: inherit; }
+.ag-cards-name i { display: none; position: absolute; inset: 0; text-align: center; font: 500 13px/24px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+.ag-cards-name [data-as='block'] b, .ag-cards-name [data-as='sign'] b { visibility: hidden; }
+.ag-cards-name [data-as='block'] i, .ag-cards-name [data-as='sign'] i { display: block; }
+.ag-cards-name [data-as='sign'] i { color: var(--ag-soft); text-shadow: 0 0 4px rgb(255 255 255 / 0.3); }
+.ag-cards-name [data-as='glow'] { text-shadow: 0 0 calc(var(--g) * 5px) rgb(255 255 255 / calc(var(--g) * 0.4)); }
+.ag-cards-dept { position: absolute; left: 15.25px; top: 138.25px; margin: 0; font-family: var(--ag-font); font-size: 12px; line-height: 18px; color: var(--ag-soft); opacity: 0; transform: translateY(14px); filter: blur(4px); transition: 250ms var(--ag-out); transition-property: opacity, transform, filter; }
+.is-named .ag-cards-dept { opacity: 1; transform: none; filter: none; transition-duration: 450ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ag-cards-wall { animation: ag-cards-fade 300ms ease; }
+  @keyframes ag-cards-fade { from { opacity: 0; } }
+}
+.ag-cards-wall.is-still *, .ag-keys-card * { animation: none !important; transition: none !important; }

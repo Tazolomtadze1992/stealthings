@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono&display=swap');
+.ck-pill {
+  --fill: rgb(255 255 255 / 0.85); --ink: #42434d; --go: #2f3037; --go-ink: #fff; --focus: #6c47ff;
+  --drop: 0 8px 16px rgb(0 0 0 / 0.06), 0 2px 4px -1px rgb(0 0 0 / 0.08), 0 1px 1px -0.5px rgb(0 0 0 / 0.16);
+  --bubble: 30px; --step: 19.8px;
+  position: relative; max-width: 100%; height: 44px; font-family: 'Inter', system-ui, sans-serif;
+}
+.ck-pill button { position: relative; isolation: isolate; display: flex; align-items: center; width: 100%; height: 44px; padding: 0 7px 0 0; border: 0; border-radius: 22px; background: var(--fill); box-shadow: var(--drop); backdrop-filter: blur(12px); cursor: pointer; text-align: left; touch-action: manipulation; }
+.ck-pill button:focus { outline: none; } .ck-pill button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* The rim: a one pixel ring with a sideways light, cut out of a gradient. */
+.ck-pill button::after { content: ''; position: absolute; inset: 0; z-index: -1; padding: 1px; border-radius: inherit; background: linear-gradient(90deg, #dedede, #f1f1f1 50%, #f1f1f1 80%, #dedede); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.ck-pill-text { display: flex; flex: 1; min-width: 0; height: 44px; padding-left: 42px; border-radius: 22px 0 0 22px; }
+.ck-pill-text > span { display: flex; align-items: center; flex: 1; min-width: 0; padding: 0 12px 0 6px; overflow-x: scroll; scrollbar-width: none; font: 400 13px/20px 'Geist Mono', ui-monospace, monospace; color: var(--ink); white-space: nowrap; mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); }
+.ck-pill-text > span::-webkit-scrollbar { display: none; }
+.ck-pill-marks { position: absolute; left: 9px; top: 7px; display: grid; pointer-events: none; }
+.ck-pill-slot { grid-area: 1 / 1; width: var(--bubble); height: var(--bubble); }
+.ck-pill-mark { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(#fff, #ededed); box-shadow: inset 0 0.5px rgb(255 255 255 / 0.7), 0 0 0 0.5px rgb(0 0 0 / 0.22), 0 1px 2px -1px rgb(0 0 0 / 0.45), var(--drop); }
+.ck-pill-mark.is-dark { background: linear-gradient(#262626, #000); box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.2), 0 0 0 0.5px rgb(0 0 0 / 0.9), 0 1px 2px -1px rgb(0 0 0 / 0.6), var(--drop); }
+.ck-pill-go { position: relative; flex: none; display: flex; justify-content: flex-end; align-items: center; height: var(--bubble); border-radius: 99px; overflow: hidden; background: var(--go); color: var(--go-ink); }
+.ck-pill-label { flex: none; padding: 4px 16px; font: 400 13px/20px 'Inter', system-ui, sans-serif; letter-spacing: -0.02px; white-space: nowrap; transform-origin: right; }
+.ck-pill-icon { position: absolute; inset: 0 0 0 auto; display: grid; place-items: center; width: 30px; transform-origin: right; }
+.ck-pill-tick { transition: stroke-dashoffset 0.2s cubic-bezier(0.23, 1, 0.32, 1); }
+.ck-pill-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .ck-pill, .ck-pill * { transition: none !important; } }

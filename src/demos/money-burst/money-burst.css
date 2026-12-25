@@ -1,0 +1,51 @@
+/* Money burst: the sentence, and the three CSS animations that make the stamp. His timings. */
+.money-burst {
+  width: 100%;
+  max-width: 896px;
+  padding: 0 20px;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 36px;
+  line-height: 42px;
+  letter-spacing: -0.01em;
+  text-indent: 32px;
+  text-wrap: balance;
+  color: #000;
+}
+@media (max-width: 639px) { .money-burst { font-size: 28px; line-height: 34px; } }
+
+.money-burst-word {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  cursor: pointer;
+  border-radius: 4px;
+  outline: none;
+  transform-origin: bottom;
+  animation: money-burst-stamp 1.2s both;
+}
+.money-burst-word:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+.money-burst-shake { display: block; animation: money-burst-shake 0.45s 0.88s both; }
+
+/* 0 to 0.24s: sink away. Then it is suddenly huge, blurred and tilted above the line, and falls back
+   (accelerating, like something dropped) until 0.88s. Opacity trails behind, so it sharpens as it lands. */
+@keyframes money-burst-stamp {
+  0% { opacity: 1; transform: none; filter: blur(0); animation-timing-function: ease; }
+  20% { opacity: 0; transform: translateY(0.04em) scale(0.97); filter: blur(0.06rem); }
+  21% { opacity: 0; transform: translateY(-0.6em) rotate(-8deg) scale(2.6); filter: blur(0.2rem); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+  42% { opacity: 0.25; }
+  62% { opacity: 0.7; }
+  73.33% { opacity: 0.9; transform: none; filter: blur(0); }
+  83.33%, to { opacity: 1; transform: none; filter: blur(0); }
+}
+/* The page takes the hit: five offsets, each smaller, down-left first. */
+@keyframes money-burst-shake {
+  0%, to { transform: none; }
+  15% { transform: translate(-0.3rem, 0.35rem); }
+  30% { transform: translate(0.25rem, -0.2rem); }
+  45% { transform: translate(-0.15rem, 0.15rem); }
+  60% { transform: translate(0.1rem, -0.05rem); }
+  80% { transform: translate(-0.05rem); }
+}
+[data-stamp='wait'] :is(.money-burst-word, .money-burst-shake) { animation: none; }
+@media (prefers-reduced-motion: reduce) { .money-burst-word, .money-burst-shake { animation: none; } }

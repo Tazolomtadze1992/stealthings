@@ -1,0 +1,35 @@
+/* The two looks of the board. Change these to re-dress it. */
+.ck-board.is-light {
+  --line: rgb(140 140 148 / 0.122); --line-thick: rgb(145 145 160 / 0.2); --hatch: rgb(140 140 148 / 0.1); --shine: rgb(255 255 255 / 0.4);
+  --face-a: #fff; --face-b: #f5f6f7; --well: #eeeef0; --dent: #e8e9ed; --dent-top: #dfdfe5; --star: #b7b8c2; --mark: #b4b4be; --slot: #e0e0e3; --pin: #b9bac6;
+  --node: #e6e7ea; --node-edge: #d2d3d7; --node-low: #c3c4c8; --ring: rgb(112 118 133 / 0.12); --shade: rgb(130 134 148 / 0.28); --cone: rgb(214 214 219 / 0.35); --rim: rgb(140 140 150 / 0.5);
+  --edge: 0 0 1px rgb(50 50 75 / 0.25); --close: 0 1.500px 1px rgb(30 34 60 / 0.16); --far: 0 6px 12px rgb(56 50 130 / 0.1);
+}
+.ck-board.is-dark {
+  --line: rgb(255 255 255 / 0.05); --line-thick: rgb(255 255 255 / 0.09); --hatch: rgb(255 255 255 / 0.04); --shine: rgb(0 0 0 / 0.4);
+  --face-a: #34353e; --face-b: #26262c; --well: #1d1d22; --dent: #1f1f25; --dent-top: #17171b; --star: #15151a; --mark: #5e5f6e; --slot: #1a1a1f; --pin: #3a3b45;
+  --node: #42434d; --node-edge: #2f3037; --node-low: #1a1a1f; --ring: rgb(255 255 255 / 0.05); --shade: rgb(0 0 0 / 0.4); --cone: rgb(255 255 255 / 0.06); --rim: rgb(255 255 255 / 0.16);
+  --edge: 0 0 1px rgb(255 255 255 / 0.3); --close: 0 1.500px 1px rgb(0 0 0 / 0.5); --far: 0 6px 12px rgb(0 0 0 / 0.35);
+}
+.ck-board { position: absolute; left: 50%; width: 0; height: 887px; pointer-events: none; }
+.ck-board-half { position: absolute; top: 0; right: 0; width: 969px; height: 887px; }
+.ck-board-half.is-mirrored { transform: scaleX(-1); transform-origin: right; }
+.ck-board-half > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ck-board-thin { stroke: var(--line); stroke-width: 2; }
+.ck-board-thick { stroke: var(--line-thick); stroke-width: 4; }
+.ck-board-hatch { stroke: var(--hatch); stroke-width: 1.9; }
+.ck-board-shine { stroke: var(--shine); stroke-width: 2; }
+.ck-board-face-a { stop-color: var(--face-a); } .ck-board-face-b { stop-color: var(--face-b); }
+.ck-board-well { fill: var(--well); }
+.ck-board-shade { fill: var(--shade); stop-color: var(--shade); }
+.ck-board-node { fill: var(--node); stroke: var(--node-edge); } .ck-board-node-low { stroke: var(--node-low); stroke-width: 1.2; }
+.ck-board-pin { fill: var(--pin); }
+.ck-board-mark { stroke: var(--mark); stroke-width: 1.6; opacity: 0.4; } .ck-board-mark-fill { fill: var(--mark); }
+.ck-board-dent { fill: var(--dent); stroke: var(--dent-top); stroke-width: 0.6; }
+.ck-board-star { stroke: var(--star); stroke-linecap: round; }
+.ck-board-frame { stroke: var(--dent-top); stroke-width: 2; }
+.ck-board-ring { fill: var(--ring); }
+.ck-board-round { fill: var(--face-a); } .ck-board-cone { fill: var(--cone); } .ck-board-rim { stroke: var(--rim); }
+.ck-board-slot { stroke: var(--slot); stroke-width: 4; stroke-linecap: round; }
+.ck-board-flat { filter: drop-shadow(var(--edge)) drop-shadow(var(--close)); }
+.ck-board-raised.is-solid { filter: drop-shadow(var(--edge)) drop-shadow(var(--close)) drop-shadow(var(--far)); }

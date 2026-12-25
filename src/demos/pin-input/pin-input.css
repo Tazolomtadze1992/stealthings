@@ -1,0 +1,212 @@
+/* PIN input. Every animation here is plain CSS driven by data-status / data-alert / data-active.
+   Values are Lorenzo's; class names are mine. */
+.pin-input {
+  --pin-radius: var(--pin-input-radius, 10px);
+  --pin-fg: #0a0a0a;
+  --pin-bg: #fff;
+  --pin-back: #f2f2f2; /* the face each slot turns to while loading */
+  --pin-muted: #8f8f8f;
+  --pin-text: #171717;
+  --pin-line: rgb(0 0 0 / 0.08);
+  --pin-spinner: #666;
+  --pin-blue: #0072f5;
+  --pin-red: #e5484d;
+  --perspective: 1000px;
+  --item-width: 2.75rem;
+  --item-height: 3.75rem;
+  --offset-z: calc(var(--item-height) / 2); /* half a slot: the slots are prisms turning around their own centre line */
+  --offset-x: 2.1875rem;
+  --ease-in: cubic-bezier(0.17, 0.67, 0.1, 0.99);
+  --ease-in-out: cubic-bezier(0.73, 0, 0, 1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 4px 4px;
+}
+[data-theme='dark'] .pin-input {
+  --pin-fg: #fff;
+  --pin-bg: #0a0a0a;
+  --pin-back: #1a1a1a;
+  --pin-text: #ededed;
+  --pin-line: rgb(255 255 255 / 0.14);
+  --pin-spinner: #a1a1a1;
+}
+
+/* ---- the three messages ---- */
+.pin-input-loading, .pin-input-success, .pin-input-fail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--pin-fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  opacity: 0;
+}
+.pin-input svg { flex-shrink: 0; width: 1rem; height: 1rem; }
+.pin-input-success svg, .pin-input-fail svg { margin-top: -1px; }
+
+/* "Authenticating…" waits behind the slots and rises above them: one line + 20px, 1.5s */
+.pin-input-loading { position: absolute; margin-left: -0.3125rem; transform: scale(0.95); }
+[data-status='loading'] .pin-input-loading, [data-status='success'] .pin-input-loading, [data-status='fail'] .pin-input-loading { transform: translateY(calc(-1lh - 1.25rem)); }
+[data-status='loading'] .pin-input-loading { opacity: 1; }
+
+/* the result sits exactly where the slots were */
+.pin-input-success, .pin-input-fail { position: absolute; inset: 0; pointer-events: none; }
+.pin-input-success { transform: translateX(var(--offset-x)) translateZ(var(--offset-z)); }
+[data-status='success'] .pin-input-success { opacity: 1; pointer-events: auto; transform: none; }
+[data-status='fail'] .pin-input-fail { opacity: 1; pointer-events: auto; }
+/* "Authenticated" is revealed by a gradient sweeping through the letters */
+.pin-input-success span {
+  background: linear-gradient(to right, var(--pin-fg) 30%, var(--pin-bg), var(--pin-fg) 65%);
+  background-position: 100% 0;
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transform: translate(1.25rem);
+}
+[data-status='success'] .pin-input-success span { background-position: 0 0; transform: none; }
+
+/* ---- slots ---- */
+.pin-input-body { position: relative; perspective: var(--perspective); }
+.pin-input-field { position: relative; }
+/* on a result the whole row swings away to the left while the message arrives from the right */
+[data-status='success'] .pin-input-field, [data-status='fail'] .pin-input-field {
+  transform: translateX(calc(-1 * var(--offset-x))) rotateY(20deg) translateZ(var(--offset-z));
+  opacity: 0;
+}
+.pin-input-slots { display: flex; border-radius: var(--pin-radius); box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); perspective: var(--perspective); user-select: none; -webkit-user-select: none; }
+
+.pin-input-slot {
+  position: relative;
+  width: var(--item-width);
+  height: var(--item-height);
+  transform-style: preserve-3d;
+  transform-origin: 50% 50% calc(-1 * var(--offset-z));
+}
+.pin-input-slot[data-active='true'] { z-index: 1; }
+/* Loading: every slot is a quarter turn. Neighbours turn in opposite directions (odd up, even down). */
+.pin-input:not([data-status='idle']) .pin-input-slot[data-parity='even'] { transform: rotateX(-90deg); }
+.pin-input:not([data-status='idle']) .pin-input-slot[data-parity='odd'] { transform: rotateX(90deg); }
+
+.pin-input-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--pin-line);
+  border-right: 0;
+  background: var(--pin-bg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-origin: 50% 50% calc(-1 * var(--offset-z));
+}
+/* the second face is pre-turned to the side the slot will show next, and is grey */
+.pin-input-face:last-child { background: var(--pin-back); }
+.pin-input-slot[data-parity='even'] .pin-input-face:last-child { transform: rotateX(90deg); }
+.pin-input-slot[data-parity='odd'] .pin-input-face:last-child { transform: rotateX(-90deg); }
+.pin-input-slot:first-child .pin-input-face, .pin-input-slot:first-child .pin-input-face::before { border-top-left-radius: var(--pin-radius); border-bottom-left-radius: var(--pin-radius); }
+.pin-input-slot:last-child .pin-input-face { border-right: 1px solid var(--pin-line); }
+.pin-input-slot:last-child .pin-input-face, .pin-input-slot:last-child .pin-input-face::before { border-top-right-radius: var(--pin-radius); border-bottom-right-radius: var(--pin-radius); }
+/* focus ring of the active slot: blue, red for the 250ms of an alert */
+.pin-input-face::before { content: ''; position: absolute; inset: -1px; border: 2px solid var(--pin-blue); opacity: 0; }
+.pin-input-slot[data-active='true'] .pin-input-face::before { opacity: 1; }
+[data-alert='true'] .pin-input-face::before { border-color: var(--pin-red); }
+
+.pin-input-char {
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+  color: var(--pin-text);
+  font-size: 1rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transition: opacity 0.1s;
+}
+.pin-input-face:last-child .pin-input-char { color: var(--pin-muted); }
+[data-status='success'] .pin-input-char, [data-status='fail'] .pin-input-char { opacity: 0; }
+/* caret in the active empty slot */
+[data-active='true'] .pin-input-char[data-empty='true']::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 1lh;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  animation: pin-input-blink 1s step-end infinite;
+}
+
+/* The real input lies invisible over the slots. It owns focus, the keyboard and paste. */
+.pin-input-native {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: transparent;
+  opacity: 0;
+  outline: none;
+  user-select: none;
+}
+.pin-input:not([data-status='idle']) .pin-input-native { pointer-events: none; }
+.pin-input-sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); opacity: 0; }
+
+/* ---- motion, only when the visitor has not asked for less ---- */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .pin-input-loading { transition: transform 1.5s var(--ease-in), opacity 0.2s var(--ease-in); }
+  [data-status='loading'] .pin-input-loading { transition: transform 1.5s var(--ease-in), opacity 0.3s; }
+  .pin-input-success { transition: transform 1s var(--ease-in), opacity 0.2s var(--ease-in); }
+  [data-status='success'] .pin-input-success { transition: transform 1s var(--ease-in), opacity 1s var(--ease-in); }
+  .pin-input-success span { transition: transform 1s var(--ease-in), background-position 1s var(--ease-in); }
+  .pin-input-fail { transition: opacity 0.2s var(--ease-in); }
+  [data-status='fail'] .pin-input-fail { transition: opacity 1s var(--ease-in); animation: pin-input-shake 0.25s; }
+  [data-alert='true'] .pin-input-body { animation: pin-input-shake 0.25s infinite; }
+  .pin-input-field { transition: transform 1s 0.15s var(--ease-in), opacity 0.4s 0.15s var(--ease-in); }
+  [data-status='success'] .pin-input-field, [data-status='fail'] .pin-input-field { transition: transform 1s var(--ease-in), opacity 0.4s var(--ease-in); }
+  .pin-input-slot { transition: transform 1s var(--ease-in-out); }
+}
+/* back to idle: the slots snap round unseen (the row is still faded out) instead of turning back */
+[data-status='idle'] .pin-input-slot { transition: none !important; }
+
+@keyframes pin-input-blink { 0%, to { opacity: 1; } 50% { opacity: 0; } }
+@keyframes pin-input-shake {
+  10%, 90% { transform: translate(-1px); }
+  20%, 80% { transform: translate(2px); }
+  30%, 50%, 70% { transform: translate(-3px); }
+  40%, 60% { transform: translate(2px); }
+}
+
+/* ---- the demo page around it ---- */
+.pin-input-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 720px;
+  padding: 64px 8px 24px;
+  border-radius: 28px;
+}
+.pin-input-stage[data-theme='dark'] { background: #080808; }
+.pin-input-stage-switch { position: absolute; top: 12px; right: 12px; }
+.pin-input-sheet {
+  max-width: 100%;
+  padding: 33px min(33px, 4%);
+  border: 1px solid #ececec;
+  border-radius: 35px;
+  background: #fefefe;
+  box-shadow: inset 0 0 0 1.5px #fff;
+  overflow: clip;
+}
+[data-theme='dark'] .pin-input-sheet { border-color: #1b1b1b; background: #0c0c0c; box-shadow: inset 0 0 0 1.5px #050505; }

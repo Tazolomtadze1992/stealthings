@@ -1,0 +1,83 @@
+/* Change these to re-dress the whole section. */
+.ag-tools, .ag-tools-card {
+  --ag-tools-display: "Inter Tight", "Inter", sans-serif;
+  --ag-tools-body: "Inter", sans-serif;
+  --ag-tools-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ag-tools-ink: #26262b;
+  --ag-tools-soft: #4d4e57;
+  --ag-tools-grey-400: #92939e;
+  --ag-tools-grey-300: #b8b9c1;
+  --ag-tools-grey-200: #d9d9de;
+  --ag-tools-grey-100: #eeeef0;
+  --ag-tools-grey-50: #f7f7f8;
+  --ag-tools-blue: #285df5;
+  --ag-tools-blue-500: #3275ff;
+  --ag-tools-blue-400: #599bff;
+  --ag-tools-round: 6px;
+}
+
+/* The section. The thin upright lines stand 88px in from a 1440 page. */
+.ag-tools { container-type: inline-size; width: 100%; background: #fff; color: var(--ag-tools-ink); font-family: var(--ag-tools-body); }
+.ag-tools-page {
+  --rule: 88px; --gutter: 112px;
+  position: relative; max-width: 1440px; margin: 0 auto;
+}
+.ag-tools-page::before, .ag-tools-page::after { content: ''; position: absolute; inset-block: 0; width: 1px; background: rgb(58 58 64 / 0.1); pointer-events: none; }
+.ag-tools-page::before { left: var(--rule); }
+.ag-tools-page::after { right: var(--rule); }
+
+.ag-tools-head { position: relative; padding: 228px var(--gutter) 80px; text-align: center; }
+.ag-tools-squares { position: absolute; inset: 0 var(--rule); overflow: hidden; pointer-events: none; }
+.ag-tools-squares svg { position: absolute; top: 0; left: calc(50% - 720px); overflow: visible; }
+.ag-tools-square { fill: none; stroke: var(--ag-tools-grey-200); stroke-dasharray: 3 4; stroke-linecap: square; }
+.ag-tools-head h2 {
+  position: relative; max-width: 728px; margin: 0 auto; font: 500 56px/56px var(--ag-tools-display); letter-spacing: -0.015em; text-wrap: balance;
+  /* the page loads this font only in its regular weight, this makes up for the medium one */
+}
+.ag-tools-head p { position: relative; max-width: 719px; margin: 24px auto 0; color: var(--ag-tools-soft); font-size: 17px; line-height: 26px; letter-spacing: -0.015em; text-wrap: balance; }
+
+/* Circles that now and then draw themselves in a square. A solid stroke in a mask runs round and uncovers the dashes. */
+.ag-tools-ring { fill: none; stroke: var(--ag-tools-grey-200); stroke-dasharray: 3 4; transform-box: fill-box; transform-origin: center; animation: ag-tools-turn var(--life) linear both; }
+.ag-tools-reveal { fill: none; stroke: #fff; stroke-width: 4; stroke-dasharray: 1 1; animation: ag-tools-in 0.7s cubic-bezier(0.65, 0, 0.35, 1) both, ag-tools-out 0.7s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--life) - 0.7s) forwards; }
+@keyframes ag-tools-turn { to { transform: rotate(var(--turn)); } }
+@keyframes ag-tools-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ag-tools-out { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1; } }
+
+.ag-tools-grid { display: grid; grid-template-columns: 448fr 296fr 448fr; gap: 12px; margin: 0 var(--rule); padding: 0 24px 160px; }
+.ag-tools-grid > .ag-tools-card-wide { grid-column: span 2; }
+
+/* One card */
+.ag-tools-card {
+  position: relative; isolation: isolate; display: block; min-width: 0; height: 400px; overflow: hidden; border-radius: var(--ag-tools-round); background: var(--ag-tools-grey-50);
+  color: var(--ag-tools-soft); font-family: var(--ag-tools-body); text-align: left; text-decoration: none; cursor: pointer;
+  box-shadow: 0 9px 16px -6px rgb(39 39 42 / 0.03), 0 3px 4.5px -3px rgb(39 39 42 / 0.12), 0 0 0 0.75px rgb(39 39 42 / 0.14); transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (hover: hover) { .ag-tools-card:hover { box-shadow: 0 9px 16px -6px rgb(39 39 42 / 0.03), 0 3px 4.5px -3px rgb(39 39 42 / 0.12), 0 0 0 1.5px rgb(39 39 42 / 0.24); } }
+.ag-tools-card:focus-visible { outline: 2px solid var(--ag-tools-blue); outline-offset: 2px; }
+.ag-tools-art { position: absolute; inset: 0; user-select: none; pointer-events: none; }
+.ag-tools-art :is(span, i, b) { font-style: normal; }
+.ag-tools-text { position: absolute; z-index: 10; inset: auto 24px 24px; max-width: 400px; font-size: 14px; line-height: 24px; letter-spacing: -0.14px; }
+.ag-tools-card-wide .ag-tools-text { max-width: 476px; }
+.ag-tools-text b { color: var(--ag-tools-ink); font-weight: 500; }
+
+@container (max-width: 1295px) { .ag-tools-squares { display: none; } }
+@container (max-width: 1279px) { .ag-tools-page { --rule: 16px; --gutter: 32px; } }
+@container (max-width: 1023px) {
+  .ag-tools-page { --gutter: 64px; }
+  .ag-tools-grid { grid-template-columns: 1fr 1fr; padding-bottom: 80px; }
+  .ag-tools-grid > .ag-tools-card-wide { grid-column: auto; }
+}
+@container (max-width: 767px) {
+  .ag-tools-page { --rule: 8px; --gutter: 24px; }
+  .ag-tools-head { padding-block: 40px 48px; }
+  .ag-tools-head h2 { font-size: clamp(34px, calc(26px + 3cqw), 44px); line-height: 1.08; }
+  .ag-tools-head p { margin-top: 16px; font-size: 16px; line-height: 24px; }
+  .ag-tools-grid { grid-template-columns: minmax(0, 1fr); padding: 0 16px 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .ag-tools-ring, .ag-tools-reveal { animation: none; } }
+
+/* The gallery tile (it is inert there) shows the four cards only. */
+:is([inert] .ag-tools, .ag-tools[data-tile]) { display: grid; align-content: center; height: 100%; }
+:is([inert] .ag-tools, .ag-tools[data-tile]) .ag-tools-page { box-sizing: border-box; width: 100%; }
+:is([inert] .ag-tools, .ag-tools[data-tile]) .ag-tools-head { display: none; }
+:is([inert] .ag-tools, .ag-tools[data-tile]) .ag-tools-grid { padding-block: 0; }

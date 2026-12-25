@@ -1,0 +1,75 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap");
+/* Re-dress it here. */
+.ck-keys-page, .ck-keys-card {
+  --ck-page: #131316;
+  --ck-card: #212126;
+  --ck-raised: #2f3037;
+  --ck-title: #fff;
+  --ck-text: #9394a1;
+  --ck-light: #5de3ff;
+  --ck-radius: 16px;
+  --ck-font: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --ck-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.ck-keys-page { width: 100%; max-width: calc(797.33px + 80px); padding: 40px; background: var(--ck-page); }
+@media (max-width: 500px) { .ck-keys-page { padding: 40px 24px; } }
+
+.ck-keys-card {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 280px; overflow: hidden;
+  border-radius: var(--ck-radius); background: var(--ck-card); font-family: var(--ck-font); text-align: left;
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.025), inset 0 0 0 1px rgb(255 255 255 / 0.025);
+}
+.ck-keys-words { position: relative; z-index: 20; flex: none; padding: 24px; }
+.ck-keys-words h3 { margin: 0; font-size: 13px; line-height: 24px; font-weight: 500; letter-spacing: -0.012em; color: var(--ck-title); }
+.ck-keys-words p { max-width: 376px; margin: 8px 0 0; font-size: 13px; line-height: 20px; letter-spacing: -0.004em; text-wrap: pretty; color: var(--ck-text); }
+.ck-keys-art { position: relative; z-index: 10; flex: auto; min-height: 160px; pointer-events: none; user-select: none; }
+.ck-keys-art *, .ck-keys-art *::before, .ck-keys-art *::after { box-sizing: border-box; }
+.ck-keys-art { z-index: 20; }
+
+/* The drawing has one fixed width and hangs from the middle, so a narrow card shows its centre. */
+.ck-keys-stage { position: absolute; bottom: 0; left: 50%; width: 808px; height: 140px; margin-left: -396px; }
+.ck-keys-wires { position: absolute; top: 28px; left: 184px; width: 410px; height: 91px; }
+.ck-keys-wires svg, .ck-keys-wires canvas { position: absolute; inset: 0; display: block; fill: none; stroke: #fff; stroke-opacity: 0.05; }
+.ck-keys-box { position: absolute; z-index: 10; top: 35px; left: 50%; display: flex; align-items: center; gap: 12px; padding: 10px 12px; translate: -50%; border-radius: 6px; background: linear-gradient(to bottom right, rgb(255 255 255 / 0.05), transparent 65%), var(--ck-raised); box-shadow: 0 0 0 4px rgb(19 19 22 / 0.5); }
+.ck-keys-box span { font: 11px/16px var(--ck-mono); white-space: nowrap; color: #747686; transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+.ck-keys-card.is-on .ck-keys-box span { color: #fff; }
+.ck-keys-spin { flex: none; height: 16px; }
+.ck-keys-rack { position: absolute; z-index: 3; right: 24px; bottom: 0; height: 139px; padding: 2px; border-radius: 6px; background: rgb(19 19 22 / 0.5); mask: linear-gradient(#000 60%, rgb(0 0 0 / 0.6) 75%, rgb(0 0 0 / 0.2) 90%, transparent); }
+.ck-keys-rack svg { display: block; }
+.ck-keys-led { opacity: 0; fill: var(--ck-light); }
+
+.ck-keys-desk { position: absolute; z-index: 100; bottom: 0; left: 41.6px; scale: 1.3; transform-origin: bottom left; }
+.ck-keys-laptop { position: relative; isolation: isolate; width: 116px; perspective: 1000px; }
+.ck-keys-lid { position: absolute; z-index: 20; bottom: calc(100% - 1px); left: 50%; display: flex; align-items: center; justify-content: center; width: 104px; height: 68px; border: 1px solid #5e5f6e; border-radius: 4px 4px 0 0; box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.75); transform-origin: bottom; transform-style: preserve-3d; perspective: 60px; }
+.ck-keys-lid::before { content: ""; position: absolute; z-index: 10; inset: -1px; border-radius: inherit; background: linear-gradient(rgb(0 0 0 / 0.4) 1px, rgb(0 0 0 / 0.8)); transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1); }
+.is-on .ck-keys-lid::before { opacity: 0; transition-duration: 0.5s; }
+/* The thickness of the lid: a 2px strip standing at a right angle on its top edge. */
+.ck-keys-lid::after { content: ""; position: absolute; z-index: -10; inset: 0 -1px auto; height: 2px; border-radius: 99px 99px 0 0; background: #747686; transform: rotateX(90deg) translateY(-1px); }
+.ck-keys-spill { position: absolute; inset: 2px 0 auto; height: 20px; background: linear-gradient(rgb(255 255 255 / 0.15), transparent); filter: blur(4px); transform-origin: top; }
+.ck-keys-glare { position: absolute; z-index: 30; inset: 0; overflow: hidden; border-radius: inherit; opacity: 0; transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+.ck-keys-glare::before { content: ""; position: absolute; width: 125%; height: 125%; background: linear-gradient(to left, rgb(255 255 255 / 0.08), transparent); transform: translate(-40px, -50%) rotate(-45deg); }
+.is-on .ck-keys-glare { opacity: 1; transition-duration: 1s; }
+.ck-keys-screen { position: relative; width: 86px; height: 52px; overflow: hidden; border-radius: 3px; }
+.ck-keys-screen svg { display: block; margin: 7px auto 0; scale: 0.7; fill: var(--ck-card); filter: drop-shadow(0 1px rgb(255 255 255 / 0.06)); }
+.ck-keys-bar { position: absolute; bottom: 10px; left: 28px; width: 30px; height: 6px; overflow: hidden; border-radius: 2px; background: #131316; box-shadow: 0 1px rgb(255 255 255 / 0.06), inset 0 2px 5px rgb(0 0 0 / 0.15); }
+.ck-keys-bar i { position: absolute; top: 2px; left: 2px; height: 2px; border-radius: 9px; background: var(--ck-light); box-shadow: 0 0 9px rgb(107 231 255 / 0.3); }
+.ck-keys-base { position: relative; z-index: 10; width: 116px; height: 6px; border-radius: 2px 2px 6px 6px; background: linear-gradient(#5e5f6e 65%, #42434d); box-shadow: inset 0 1px rgb(255 255 255 / 0.1); }
+.ck-keys-base::before { content: ""; position: absolute; top: 0; left: 48px; width: 20px; height: 2px; border-radius: 0 0 9px 9px; background: #42434d; box-shadow: inset 2px 0 1px -2px rgb(0 0 0 / 0.5), inset -2px 0 1px -2px rgb(0 0 0 / 0.5), 0 1px rgb(255 255 255 / 0.1); }
+
+@media (max-width: 1023px) {
+  .ck-keys-wires { left: 164px; }
+  .ck-keys-desk { left: 124.8px; }
+  .ck-keys-rack { right: 44px; }
+}
+@media (max-width: 767px) {
+  .ck-keys-box { gap: 8px; padding: 8px 12px; }
+  .ck-keys-box span { font-size: 10px; }
+}
+@media (max-width: 639px) {
+  .ck-keys-desk { left: 145.6px; }
+  .ck-keys-rack { right: 56px; }
+}
+
+/* In a gallery tile the page colour fills the whole frame. */
+[inert] .ck-keys-page { display: grid; place-items: center; max-width: none; height: 100%; padding: 0; }
+[inert] .ck-keys-page > .ck-keys-card { width: 797.33px; height: 280px; }

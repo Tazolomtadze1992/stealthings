@@ -1,0 +1,33 @@
+/* Colours, corners and fonts sit at the top of ../ck-bento/shell.css. */
+.ck-social { position: absolute; inset: 0; }
+.ck-social-back { position: absolute; inset: 0; overflow: hidden; -webkit-mask-image: linear-gradient(#fff 60%, transparent); mask-image: linear-gradient(#fff 60%, transparent); }
+.ck-social-wires { position: relative; width: 98px; height: 192px; margin: 0 auto; }
+.ck-social-wires path { stroke: rgb(255 255 255 / 0.06); }
+.ck-social-side { position: absolute; top: 24px; right: calc(50% + 76px); width: 248px; height: 248px; --ck-panel: 0.02; }
+.ck-social-side[data-back] { right: auto; left: calc(50% + 76px); scale: -1 1; }
+.ck-social-panel { position: absolute; right: 18px; top: 18px; width: 219px; height: 216px; scale: -1 1; }
+.ck-social-logos { opacity: 0.7; transition: opacity 0.3s var(--ck-soft); }
+.ck-social-logos > span {
+  position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(rgb(255 255 255 / 0.05), transparent 67%), var(--ck-raised);
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); transition: transform 1.2s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.ck-social-logos > span[data-jump] { transition: none; }
+/* The rim is white on one side and light blue on the other. */
+.ck-social-logos > span::before, .ck-social-logos > span::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05); -webkit-mask-image: linear-gradient(to right, #fff, transparent); mask-image: linear-gradient(to right, #fff, transparent); }
+.ck-social-logos > span::after { box-shadow: inset 0 0 0 1px rgb(100 229 255 / 0.08); -webkit-mask-image: linear-gradient(to left, #fff, transparent); mask-image: linear-gradient(to left, #fff, transparent); }
+.ck-social-logos svg { width: 21.5px; height: 21.5px; fill: #fff; }
+.ck-social-side[data-back] .ck-social-logos svg { scale: -1 1; }
+
+.ck-social-tile {
+  position: absolute; left: 50%; top: 60px; display: grid; place-items: center; width: 64px; height: 64px; margin-left: -32px; overflow: hidden; border-radius: 4px;
+  background: linear-gradient(to bottom right, rgb(255 255 255 / 0.05), transparent 64%), var(--ck-raised); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.05), 0 2px 13px rgb(0 0 0 / 0.2), 0 1px 2px rgb(0 0 0 / 0.2), 0 0 0 3px rgb(19 19 22 / 0.5);
+}
+.ck-social-light { position: absolute; inset: 0; background: radial-gradient(111.72% 100% at 50% 0%, rgb(118 237 255 / 0.2), rgb(118 237 255 / 0) 53.91%); opacity: 0; transition: opacity 0.3s var(--ck-soft); }
+.ck-social-sheen { position: absolute; inset: -16px; background: linear-gradient(to bottom right, rgb(255 255 255 / 0) 35%, rgb(255 255 255 / 0.25), rgb(255 255 255 / 0) 65%); mix-blend-mode: overlay; transform: translate(-64px, -64px); transition: transform 0.3s var(--ck-soft); }
+.ck-social-cloud { position: relative; width: 34px; overflow: visible; }
+.ck-social-off { filter: drop-shadow(0 1px 0 rgb(255 255 255 / 0.06)); }
+.ck-social-lit { opacity: 0; filter: drop-shadow(0 0 0.5px rgb(0 0 0 / 0.45)) drop-shadow(0 0 5px rgb(var(--ck-light-rgb) / 0.45)); transition: opacity 0.3s var(--ck-soft); }
+.ck-social-rim { fill: none; stroke: rgb(255 255 255 / 0.2); }
+
+[data-on] .ck-social-logos, [data-on] .ck-social-light, [data-on] .ck-social-lit { opacity: 1; }
+[data-on] .ck-social-sheen { transform: none; transition: transform 0.5s cubic-bezier(0, 0.4, 0.2, 1); }

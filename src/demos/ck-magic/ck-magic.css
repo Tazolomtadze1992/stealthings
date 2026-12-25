@@ -1,0 +1,64 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap");
+/* Re-dress it here. */
+.ck-magic-page, .ck-magic-card {
+  --ck-page: #131316;
+  --ck-card: #212126;
+  --ck-raised: #2f3037;
+  --ck-title: #fff;
+  --ck-text: #9394a1;
+  --ck-light: #5de3ff;
+  --ck-radius: 16px;
+  --ck-font: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --ck-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.ck-magic-page { width: 100%; max-width: calc(394.66px + 80px); padding: 40px; background: var(--ck-page); }
+@media (max-width: 500px) { .ck-magic-page { padding: 40px 24px; } }
+
+.ck-magic-card {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 528px; overflow: hidden;
+  border-radius: var(--ck-radius); background: var(--ck-card); font-family: var(--ck-font); text-align: left;
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.025), inset 0 0 0 1px rgb(255 255 255 / 0.025);
+}
+.ck-magic-words { position: relative; z-index: 20; flex: none; padding: 24px 24px 0; }
+.ck-magic-words h3 { margin: 0; font-size: 13px; line-height: 24px; font-weight: 500; letter-spacing: -0.012em; color: var(--ck-title); }
+.ck-magic-words p { max-width: 376px; margin: 8px 0 0; font-size: 13px; line-height: 20px; letter-spacing: -0.004em; text-wrap: pretty; color: var(--ck-text); }
+.ck-magic-art { position: relative; z-index: 10; flex: auto; min-height: 164px; pointer-events: none; user-select: none; }
+.ck-magic-art *, .ck-magic-art *::before, .ck-magic-art *::after { box-sizing: border-box; }
+
+.ck-magic-art { isolation: isolate; }
+.ck-magic-middle { display: flex; flex-direction: column; align-items: center; justify-content: center; position: absolute; inset: 0; }
+/* The text is laid out once round the link: one half grows up from it, one half down, so the link always sits in the grid of signs. */
+.ck-magic-field { position: relative; display: flex; justify-content: center; width: 100%; font: 10px/14px var(--ck-mono); letter-spacing: 0.1em; text-align: center; word-break: break-all; }
+.ck-magic-signs { position: absolute; inset: auto 0 1px; overflow: hidden; color: #37373c; }
+.ck-magic-signs > div { margin-bottom: -14px; }
+.ck-magic-signs.is-low { inset: 100% 0 auto; }
+.ck-magic-signs.is-low > div { margin: 0; }
+.ck-magic-sweep { color: transparent; background: linear-gradient(to right, rgb(55 55 60) calc(50% - 40px), rgb(100 100 103) 50%, rgb(55 55 60) calc(50% + 40px)) calc(-100% - 80px) 0 / calc(200% + 80px) 100%; background-clip: text; -webkit-background-clip: text; }
+.ck-magic-hole { position: absolute; z-index: 20; top: 50%; left: 50%; width: 600px; height: 800px; margin: -340px 0 0 -300px; background: radial-gradient(172px 152px, rgb(33 33 38 / 0), rgb(33 33 38)); }
+.ck-magic-link { position: relative; z-index: 20; padding: 1px 4px; white-space: nowrap; color: #9394a1; background: rgb(147 148 161 / 0.1); box-shadow: inset 0 0 1px rgb(255 255 255 / 0.15); backdrop-filter: blur(1px); }
+.ck-magic-over { position: absolute; z-index: 20; top: 0; left: 50%; padding: 1px 4px; translate: -50%; white-space: nowrap; }
+.ck-magic-over > span { visibility: hidden; }
+.ck-magic-read { position: absolute; inset: 0; padding: 1px 4px; color: var(--ck-light); background: #28353d; box-shadow: inset 0 0 3px rgb(93 227 255 / 0.3); }
+.ck-magic-beam { position: absolute; inset: 0; }
+.ck-magic-beam > div { position: absolute; top: -8px; bottom: -8px; right: -0.5px; }
+.ck-magic-flare { overflow: hidden; }
+.ck-magic-flare > :first-child { width: 28px; height: 32px; background: radial-gradient(100% 45.31% at right, rgb(93 227 255 / 0.6), rgb(93 227 255 / 0)); }
+.ck-magic-flare i { position: absolute; right: 4px; width: 1px; height: 1px; border-radius: 50%; background: var(--ck-light); filter: blur(0.5px); }
+.ck-magic-beam > .ck-magic-line { width: 1px; background: linear-gradient(rgb(93 227 255 / 0), rgb(93 227 255 / 0.8) 15%, rgb(93 227 255) 50%, rgb(93 227 255 / 0.8) 85%, rgb(93 227 255 / 0)); filter: blur(0.25px); }
+
+.ck-magic-wheel { position: relative; z-index: 20; display: flex; width: 100%; margin-top: 36px; }
+.ck-magic-hill { position: absolute; inset: 32px -10% auto; aspect-ratio: 2; border-radius: 50%; }
+.ck-magic-hill.is-glass { background: radial-gradient(98.23% 104.12% at 50% -4.12%, rgb(255 255 255 / 0.05) 6.12%, rgb(255 255 255 / 0) 55.4%); backdrop-filter: blur(3px); }
+.ck-magic-hill.is-edge { border-top: 1px solid rgb(255 255 255 / 0.05); mask: linear-gradient(to right, transparent, #fff, transparent); }
+.ck-magic-person { display: flex; flex: none; flex-direction: column; align-items: center; width: 100%; transform-origin: 50% 400%; }
+.ck-magic-tile { position: relative; width: 80px; height: 96px; border-radius: 4px; background: linear-gradient(to bottom right, rgb(255 255 255 / 0.05), transparent 64%), var(--ck-raised); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.05), 0 2px 13px rgb(0 0 0 / 0.2), 0 1px 2px rgb(0 0 0 / 0.2), 0 0 0 3px rgb(19 19 22 / 0.5); }
+.ck-magic-tile svg { position: absolute; inset: 0; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ck-magic-tile svg.is-lit { stroke: var(--ck-light); filter: drop-shadow(0 0 4px rgb(107 231 255 / 0.6)); }
+.ck-magic-name { position: relative; display: flex; align-items: center; margin-top: 24px; font-size: 11px; line-height: 18px; font-weight: 600; color: var(--ck-title); }
+.ck-magic-mail { margin-top: 2px; font: 11px/18px var(--ck-mono); color: rgb(255 255 255 / 0.5); }
+.ck-magic-tick { position: absolute; top: 50%; right: 0; margin: -6px -9px 0 0; border-radius: 50%; background: var(--ck-light); }
+.ck-magic-tick svg { display: block; width: 12px; height: 12px; fill: none; stroke: #131316; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+
+/* In a gallery tile the page colour fills the whole frame. */
+[inert] .ck-magic-page { display: grid; place-items: center; max-width: none; height: 100%; padding: 0; }
+[inert] .ck-magic-page > .ck-magic-card { width: 394.66px; height: 528px; }

@@ -1,0 +1,26 @@
+.logo-mask {
+  --lm-top: #ff5f05;
+  --lm-ink: #0d0d0c;
+  --lm-end: #fff;
+  --white: 1; /* set by the script: how far down the gradient reaches white */
+
+  position: relative; width: 100%; max-width: 1200px; height: clamp(380px, 56.25vw, 675px); overflow-x: hidden; overflow-y: scroll; scrollbar-width: none; outline: none;
+}
+.logo-mask::-webkit-scrollbar { display: none; }
+.logo-mask:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--lm-ink); }
+
+.logo-mask-room { height: 760%; } /* how long you have to scroll */
+.logo-mask-stage {
+  position: sticky; top: 0; height: calc(100% / 7.6); overflow: hidden;
+  background: linear-gradient(180deg, var(--lm-top), #f8853e calc(32% * var(--white)), #f5a878 calc(57% * var(--white)), #eecdb8 calc(82% * var(--white)), var(--lm-end) calc(98% * var(--white)));
+}
+
+.logo-mask-mark { position: absolute; left: 0; top: 50%; width: var(--lm-size); aspect-ratio: 1; margin-top: calc(var(--lm-size) / -2); will-change: transform; overflow: visible; }
+.logo-mask-ink { fill: var(--lm-ink); }
+
+.logo-mask-window { position: absolute; inset: 0; background: var(--lm-ink); }
+.logo-mask-window img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform, opacity; }
+
+/* Reduced motion: the mark stays where it is, and the full picture fades in over everything. */
+.logo-mask-plain { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.25s; }
+.logo-mask-plain[data-on] { opacity: 1; }

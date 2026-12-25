@@ -1,0 +1,68 @@
+/* One card, many doors */
+.ag-doors, .ag-doors-scene {
+  --ag-doors-back: #1b1b1e;
+  --ag-doors-panel: #26262b;
+  --ag-doors-card: radial-gradient(730px 204px at 150px 204px, #008d9c 0%, #1181b5 25%, #2276ce 50%, #435fff 100%);
+  --ag-doors-glow: rgb(81 114 248 / 0.2);
+  --ag-doors-corner: 16px;
+  --ag-doors-body: 'Inter', sans-serif;
+}
+/* ---- The stage: 1216 by 600, shrunk to the width it is given ---- */
+.ag-doors-scene { position: relative; width: 100%; aspect-ratio: 1216 / 600; container-type: inline-size; pointer-events: none; }
+/* tan(atan2(a, b)) is a trick to get a / b as a plain number out of two lengths. */
+.ag-doors-stage { position: absolute; left: 50%; top: 50%; width: 1216px; height: 600px; margin: -300px 0 0 -608px; scale: tan(atan2(100cqw, 1216px)); }
+/* Phones: the panel is 4 to 3 and shows the middle of the stage, as on the site. */
+@media (max-width: 767px) { .ag-doors-scene { aspect-ratio: 4 / 3; } .ag-doors-stage { scale: .45; } }
+.ag-doors-stage * { box-sizing: border-box; margin: 0; padding: 0; }
+.ag-doors-stage :is(i, b, span, p, div, svg, ol, li, em, img) { max-width: none; }
+.ag-doors-card { position: absolute; left: 252px; top: 201px; width: 300px; height: 199px; overflow: hidden; border-radius: var(--ag-doors-corner); background: var(--ag-doors-card); box-shadow: 0 2px 5px rgb(0 0 0 / 0.2), 0 0 84px 7px var(--ag-doors-glow); font-family: var(--ag-doors-body); color: #fff; }
+.ag-doors-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0.5px 0.5px rgb(255 255 255 / 0.4), inset 0 -0.5px 0 rgb(255 255 255 / 0.2); }
+.ag-doors-card > * { position: absolute; white-space: nowrap; font-weight: 500; }
+.ag-doors-rings { left: 0; top: 0; }
+.ag-doors-mark { left: 16px; top: 16px; }
+.ag-doors-place { left: 19px; top: 67px; width: 49px; text-align: center; font-size: 10px; line-height: 18px; letter-spacing: 0; }
+.ag-doors-line { left: 16px; top: 88px; width: 55px; height: 2px; background: #fff; }
+.ag-doors-tap { left: 264.15px; top: 16.29px; overflow: visible; rotate: 180deg; }
+.ag-doors-name { left: 16px; top: 141px; font-size: 17px; line-height: 24px; letter-spacing: -0.45px; }
+.ag-doors-address { left: 16px; top: 165px; font-size: 10px; line-height: 18px; letter-spacing: -0.12px; }
+.ag-doors-divider { position: absolute; left: 607.5px; top: 124px; width: 1px; height: 353px; background: rgb(255 255 255 / 0.1); }
+/* The window the list is seen through: clearest in the middle, gone at both ends. */
+.ag-doors-window { position: absolute; left: 631px; top: 140px; width: 189px; height: 320px; overflow: hidden; mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 0.1) 15.66%, rgb(0 0 0 / 0.75) 35%, #000 50.27%, rgb(0 0 0 / 0.75) 65%, rgb(0 0 0 / 0.1) 84.89%, transparent 100%); }
+.ag-doors-dot { position: absolute; left: 17px; top: 158px; width: 4px; height: 4px; border-radius: 50%; background: #fff; }
+.ag-doors-list { position: absolute; left: 33px; top: 20px; display: flex; flex-direction: column; gap: 8px; list-style: none; font: 400 14px/24px var(--ag-doors-body); letter-spacing: -0.2px; color: #fff; }
+.ag-doors-list li { white-space: nowrap; opacity: 0.5; transition: opacity 350ms cubic-bezier(0.23, 1, 0.32, 1); }
+.ag-doors-list li[data-on] { opacity: 1; }
+
+/* ---- The panel and the feature line ---- */
+.ag-doors { box-sizing: border-box; width: 100%; padding: 24px max(24px, calc((100% - 1216px) / 2)) 40px; border-radius: 6px; background: var(--ag-doors-back); color: #fff; }
+.ag-doors-panel { position: relative; aspect-ratio: 1216 / 600; overflow: hidden; border-radius: 6px; background: var(--ag-doors-panel); }
+/* The new picture fades and comes into focus over the last one. */
+.ag-doors-layer { position: absolute; inset: 0; background: var(--ag-doors-panel); animation: ag-doors-in 300ms cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+@keyframes ag-doors-in { from { opacity: 0; filter: blur(2px); } }
+.ag-doors-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 264px)); gap: 48px; margin: 40px 0 0; padding: 0; list-style: none; }
+.ag-doors-item { position: relative; opacity: 0.5; transition: opacity 200ms ease, transform 300ms cubic-bezier(0.23, 1, 0.32, 1); }
+.ag-doors-item[data-open] { opacity: 1; transform: translateY(-8px); }
+.ag-doors-item p { margin: 16px 0 0; font: 400 14px/24px var(--ag-doors-body); letter-spacing: -0.14px; color: #b8b9c1; }
+.ag-doors-item button { display: inline; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: 500; letter-spacing: inherit; color: #fff; cursor: pointer; outline: none; }
+.ag-doors-item button::after { content: ''; position: absolute; inset: 0; }
+.ag-doors-item:has(button:focus-visible) { outline: 2px solid #fff; outline-offset: 6px; border-radius: 4px; }
+.ag-doors-icon { display: block; width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.ag-doors-ring { position: absolute; top: 4px; right: 0; width: 16px; height: 16px; opacity: 0; transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1); fill: none; stroke: #fff; stroke-width: 1.5; }
+.ag-doors-ring circle:first-child { stroke: rgb(255 255 255 / 0.16); }
+.ag-doors-ring circle + circle { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ag-doors-ring path { stroke-width: 1.1; stroke-linecap: round; opacity: 0; transform: scale(0.7); transform-origin: center; transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1), transform 260ms cubic-bezier(0.23, 1, 0.32, 1); }
+.ag-doors-item[data-open] .ag-doors-ring { opacity: 1; }
+.ag-doors-items[data-held] .ag-doors-item[data-open] .ag-doors-ring path { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) { .ag-doors-item:not([data-open]):hover { opacity: 0.85; } }
+@media (max-width: 1023px) { .ag-doors-items { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 767px) {
+  .ag-doors-panel { aspect-ratio: 4 / 3; }
+  .ag-doors-items { grid-template-columns: 1fr; gap: 40px; }
+  .ag-doors-item[data-open] { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ag-doors-ring { display: none; }
+  .ag-doors-item { transition: opacity 200ms ease; }
+  .ag-doors-layer { animation: ag-doors-plain 200ms ease backwards; }
+  @keyframes ag-doors-plain { from { opacity: 0; } }
+}

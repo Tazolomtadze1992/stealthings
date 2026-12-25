@@ -1,0 +1,19 @@
+.ag-tools-matcher { position: absolute; inset: 0; }
+.ag-tools-wall { position: absolute; inset: 24px 24px auto; height: 300px; overflow: hidden; -webkit-mask-image: radial-gradient(54% 54% at 50% 50%, #000, transparent); mask-image: radial-gradient(54% 54% at 50% 50%, #000, transparent); }
+.ag-tools-wall > span { display: block; color: var(--ag-tools-grey-200); font: 400 12px/20px var(--ag-tools-mono); letter-spacing: 0; font-variant-numeric: lining-nums tabular-nums; }
+.ag-tools-wall i { position: relative; isolation: isolate; display: inline-block; width: 10.8px; height: 20px; vertical-align: top; text-align: center; }
+.ag-tools-wall i::before { content: ''; position: absolute; inset: 2px -1px; z-index: -1; border-radius: 3px; background: var(--ag-tools-grey-100); opacity: 0; transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1); }
+.ag-tools-wall i[data-lit] { color: var(--ag-tools-grey-400); }
+.ag-tools-wall i[data-lit]::before { opacity: 1; }
+.ag-tools-search {
+  position: absolute; left: 50%; top: 132px; width: 291px; height: 48px; overflow: hidden; transform: translateX(-50%); border-radius: 999px; background: #fff; color: var(--ag-tools-grey-300);
+  box-shadow: 0 9px 18px -6px rgb(39 39 42 / 0.16), 0 3px 4.5px -3px rgb(39 39 42 / 0.12), 0 0 0 1px rgb(39 39 42 / 0.08); transition: width 0.35s cubic-bezier(0.34, 1.3, 0.64, 1), box-shadow 0.2s ease-out;
+}
+.ag-tools-search[data-open] { width: min(420px, calc(100% - 48px)); box-shadow: 0 9px 18px -6px rgb(39 39 42 / 0.16), 0 3px 4.5px -3px rgb(39 39 42 / 0.12), 0 0 0 1.5px var(--ag-tools-grey-400); }
+.ag-tools-search svg { position: absolute; left: 18px; top: 14px; }
+.ag-tools-search > span { position: absolute; left: 48px; top: 50%; display: flex; align-items: center; transform: translateY(-50%); color: var(--ag-tools-ink); font: 400 14px/24px var(--ag-tools-mono); letter-spacing: 0; white-space: nowrap; }
+.ag-tools-search b { font-weight: 400; }
+.ag-tools-search i { display: none; width: 1px; height: 16px; margin-left: 1px; background: var(--ag-tools-ink); animation: ag-tools-blink 1s step-end infinite; }
+.ag-tools-search[data-typing] i { display: block; }
+@keyframes ag-tools-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ag-tools-search { transition: none; } }

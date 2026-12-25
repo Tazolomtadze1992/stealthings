@@ -1,0 +1,9 @@
+/* Change the look here. The card's own colours are in draw.ts, the times at its top. */
+.ag-ident-logos { --ident-logo: #92939e; --ident-font: 'Inter', system-ui, sans-serif; position: absolute; left: 184px; top: 428px; display: flex; width: 848px; height: 72px; }
+.ag-ident-logos span { display: flex; flex: none; align-items: center; justify-content: center; width: 212px; animation: ag-ident-in 570ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 100ms) backwards; }
+.ag-ident-logos svg { overflow: visible; fill: var(--ident-logo); font-family: var(--ident-font); }
+.ag-ident-canvas { position: absolute; left: 0; top: 0; width: 1216px; height: 600px; }
+@keyframes ag-ident-in { from { opacity: 0; transform: translateY(-5px); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+.ag-ident-logos.is-still span { animation: none; }
+/* phones show the middle of the board, so the logos stand closer: 40px apart, as on the site */
+@media (max-width: 767px) { .ag-ident-logos { left: 0; justify-content: center; gap: 40px; width: 1216px; } .ag-ident-logos span { width: auto; } }

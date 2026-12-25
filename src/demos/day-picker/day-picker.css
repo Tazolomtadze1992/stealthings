@@ -1,0 +1,88 @@
+.day-picker {
+  --back: #f5f4f5;
+  --behind: #808080;
+  --sheet: #fdfbfe;
+  --text: #0c0c0d;
+  --soft: #88878c;
+  --grey: #efeef0;
+  --accent: #9a92fd;
+  --red: #fb5c55;
+  --corner: 42px;
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif;
+  --move: 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  width: 100%; max-width: 700px; contain: inline-size; overflow: hidden; box-sizing: border-box; padding: 0 12px 36px;
+  background: var(--back); color: var(--text); font: 400 14px/20px var(--font);
+}
+.day-picker *, .day-picker *::before, .day-picker *::after { box-sizing: border-box; }
+.day-picker button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+.day-picker button:focus-visible { outline: 2px solid #5b50e6; outline-offset: 2px; }
+.day-picker h2 { margin: 0; font-size: 16px; line-height: 20px; font-weight: 600; }
+.day-picker svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The lower part of a phone, cut off at the top like in the video */
+.day-picker-phone { width: 100%; max-width: 391px; margin: 0 auto; padding: 0 3px 3px; border-radius: 0 0 66px 66px; background: linear-gradient(90deg, #555, #cfcfcf 1.5px, #6a6a6a 3px, #6a6a6a calc(100% - 3px), #cfcfcf calc(100% - 1.5px), #555); }
+.day-picker-screen { position: relative; height: 654px; overflow: hidden; border: solid #050505; border-width: 0 12px 12px; border-radius: 0 0 63px 63px; background: var(--behind); }
+.day-picker-behind { position: absolute; left: 27px; bottom: 434px; width: 39px; height: 39px; border-radius: 9px; background: #524b88; }
+
+/* The sheet: a fixed window, and the paper in it slides down to look shorter */
+.day-picker-sheet { position: absolute; inset: auto 6px 6px; height: 596px; overflow: hidden; border-radius: var(--corner); }
+.day-picker-paper { position: absolute; inset: 0; border-radius: var(--corner) var(--corner) 0 0; background: var(--sheet); transition: transform var(--move); }
+.day-picker-sheet[data-step='1'] .day-picker-paper { transform: translateY(145px); }
+.day-picker-step { position: absolute; inset: 0; transition: opacity 0.2s ease-out; }
+.day-picker-step[inert] { opacity: 0; }
+.day-picker-step header { position: absolute; inset: 24px 24px auto; height: 32px; display: grid; place-items: center; }
+.day-picker .day-picker-round { position: absolute; left: 0; top: 0; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--grey); color: #6f6e73; }
+.day-picker .day-picker-round.is-right { left: auto; right: 0; }
+.day-picker-round svg { width: 14px; height: 14px; }
+.day-picker .day-picker-go { position: absolute; left: 24px; right: 24px; bottom: 24px; height: 43px; border-radius: 22px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; transition: transform 0.15s ease-out; }
+.day-picker-go:active { transform: scale(0.98); }
+
+/* Step 1 */
+.day-picker-amount { position: absolute; inset: 106px 0 auto; height: 80px; text-align: center; font-size: 62px; line-height: 80px; font-weight: 700; letter-spacing: -1px; }
+.day-picker-switch { position: absolute; top: 229px; left: 27px; right: 27px; height: 42px; display: grid; grid-template-columns: 1fr 1fr; border-radius: 21px; background: var(--grey); }
+.day-picker-switch::before { content: ''; position: absolute; inset: 1px 50% 1px 1px; border-radius: 20px; background: var(--sheet); box-shadow: 0 1px 4px rgb(0 0 0 / 0.04); transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.day-picker-switch[data-right]::before { transform: translateX(100%); }
+.day-picker .day-picker-switch button { position: relative; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 20px; color: #a3a2a7; transition: color 0.2s; }
+.day-picker .day-picker-switch button[aria-pressed='true'] { color: var(--text); font-weight: 600; }
+.day-picker-switch svg { width: 8px; height: 12px; stroke-width: 1.6; }
+.day-picker-keys { position: absolute; top: 292px; left: 22px; right: 22px; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 56px; }
+.day-picker-keys button { display: grid; place-items: center; margin: 2px 10px; border-radius: 16px; font-size: 21px; font-weight: 600; transition: background 0.25s; }
+.day-picker-keys button:active { background: var(--grey); transition-duration: 0s; }
+.day-picker-keys svg { width: 17px; height: 17px; stroke-width: 2; }
+
+/* Step 2: the calendar */
+.day-picker-tile { position: absolute; top: 117px; left: 50%; width: 136px; height: 138px; margin-left: -68px; border-radius: 25px; background: #fffeff; box-shadow: 0 4px 22px rgb(20 10 40 / 0.07), 0 0 2px rgb(20 10 40 / 0.06); }
+.day-picker-red { position: absolute; inset: 0 0 auto; height: 38px; border-radius: 25px 25px 0 0; background: var(--red); color: #fff; font-size: 15.5px; line-height: 38px; font-weight: 600; letter-spacing: 2px; text-indent: 2px; text-align: center; }
+.day-picker-pages { position: absolute; inset: 38px 0 0; perspective: 820px; perspective-origin: 50% 50%; }
+.day-picker-flap { position: absolute; inset: 0; transform-style: preserve-3d; visibility: hidden; }
+.day-picker-half { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: #fffeff; backface-visibility: hidden; }
+.day-picker-half.is-top { top: 0; border-radius: 12px 12px 0 0; box-shadow: inset 0 -1px 0 #ececee; }
+.day-picker-half.is-low { top: 50%; border-radius: 0 0 25px 25px; box-shadow: inset 0 1px 0 #f3f2f4; }
+.day-picker-half.is-back { transform: rotateX(180deg); transform-origin: 50% 0; }
+.day-picker-half > div { position: absolute; left: 0; right: 0; top: 0; height: 200%; display: grid; place-items: center; }
+.day-picker-half.is-low > div { top: -100%; }
+/* A page in the air: paler ink and a soft edge */
+.day-picker-flap .day-picker-half::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.16)); box-shadow: inset 0 0 0 1px rgb(30 20 60 / 0.07), inset 0 0 12px rgb(30 20 60 / 0.05); opacity: var(--air, 0); }
+.day-picker-number { font-size: 76px; line-height: 100px; font-weight: 700; letter-spacing: -1.5px; font-variant-numeric: tabular-nums; }
+.day-picker-last { width: 100%; height: 100%; padding: 0 24px; display: grid; grid-template: 1fr 1fr / auto auto; align-items: center; justify-content: space-between; align-content: stretch; }
+.day-picker-last i:nth-of-type(1) { justify-self: end; }
+.day-picker-last b { font-size: 25px; line-height: 30px; font-weight: 700; letter-spacing: -0.3px; }
+.day-picker-last b:last-child { padding-bottom: 6px; } .day-picker-last b:first-child { padding-top: 8px; }
+.day-picker-last i { width: 30px; height: 1px; margin-top: 9px; background: #e4e3e7; } .day-picker-last i:nth-of-type(2) { margin-top: -5px; }
+
+/* Step 2: the slider */
+.day-picker-slider { position: absolute; top: 283px; left: 47px; right: 47px; height: 32px; --at: calc(16px + var(--p) * (100% - 32px)); }
+.day-picker-slider::before { content: ''; position: absolute; inset: 12.5px 0; border-radius: 4px; background: #e9e8ea; }
+.day-picker-fill { position: absolute; left: 0; top: 12.5px; height: 7px; width: var(--at); border-radius: 4px 0 0 4px; background: var(--accent); transition: width 0.12s ease-out; }
+.day-picker-thumb { position: absolute; left: var(--at); top: 0; width: 32px; height: 32px; margin-left: -16px; border-radius: 50%; background: #fffeff; box-shadow: 0 2px 8px rgb(20 10 40 / 0.12), 0 0 1px rgb(20 10 40 / 0.14); transition: left 0.12s ease-out; }
+.day-picker-slider[data-held] :is(.day-picker-fill, .day-picker-thumb) { transition: none; }
+.day-picker-slider input { position: absolute; inset: -6px 0; width: 100%; height: 44px; margin: 0; opacity: 0; cursor: grab; touch-action: none; }
+.day-picker-slider input:active { cursor: grabbing; }
+.day-picker-slider:has(input:focus-visible) .day-picker-thumb { outline: 2px solid #5b50e6; outline-offset: 2px; }
+.day-picker-ends { position: absolute; top: 323px; left: 49px; right: 49px; display: flex; justify-content: space-between; font-size: 13.5px; color: var(--soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  .day-picker *, .day-picker *::before { transition-duration: 0.01ms !important; }
+  .day-picker .day-picker-step { transition-duration: 0.15s !important; }
+}

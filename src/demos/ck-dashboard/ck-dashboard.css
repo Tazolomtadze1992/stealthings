@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&family=Inter+Tight:wght@600&display=swap');
+@import './screens.css';
+
+/* Change these to re-dress the whole piece. */
+.ck-dashboard {
+  --page: #f7f7f8; --ink: #131316; --soft: #5e5f6e; --grey: #747686; --pale: #9394a1;
+  --key: #6c47ff; --rule: #ececee; --edge: #eeeef0; --quiet: #5f5f6f; --panel: #fafafb;
+  --corner: 8px;
+  --display: 'Inter Tight', 'Inter', sans-serif; --body: 'Inter', sans-serif; --code: 'Geist Mono', ui-monospace, monospace;
+  container-type: inline-size; position: relative; isolation: isolate; box-sizing: border-box; width: 100%; padding: 80px 0; overflow: clip;
+  background: radial-gradient(60% 420px at 50% 0, #fff, rgb(255 255 255 / 0)) var(--page); border-top: 1px solid #e9e9ec; color: var(--ink); font-family: var(--body);
+}
+:where(.ck-dashboard) :where(h2, h3, h4, p) { margin: 0; font-weight: 500; }
+.ck-dash-icon { display: block; flex: none; }
+.ck-dash-page { box-sizing: border-box; width: 100%; max-width: 1248px; margin: 0 auto; padding: 0 24px; }
+.ck-dash-page { display: grid; }
+.ck-dash-left, .ck-dash-left + * { min-width: 0; }
+.ck-dash-left h2 { font: 600 20px/26px var(--display); letter-spacing: 0.01em; }
+.ck-dash-left > p { margin-top: 8px; font-size: 15px; line-height: 24px; letter-spacing: -0.012em; color: var(--soft); }
+.ck-dash-left strong { font-weight: 400; color: var(--ink); }
+.ck-dash-lines { display: flex; flex-direction: column; gap: 16px; }
+.ck-dash-lines button { display: flex; align-items: center; gap: 12px; min-height: 38.4px; padding: 0; border: 0; border-radius: 8px; background: none; font: 500 15px/24px var(--body); letter-spacing: -0.015em; text-align: left; color: var(--grey); cursor: pointer; transition: color 0.2s; touch-action: manipulation; }
+.ck-dash-lines button[aria-pressed='true'], .ck-dash-lines button:hover { color: var(--ink); }
+.ck-dash-lines button > span { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 6px; background: #fff; color: var(--pale); box-shadow: 0 2px 2px -1px rgb(19 19 22 / 0.15), 0 0 0 0.5px rgb(19 19 22 / 0.15), inset 0 1px 0 rgb(255 255 255 / 0.8); transition: color 0.2s; }
+.ck-dash-lines button[aria-pressed='true'] > span { color: var(--key); }
+.ck-dashboard button:focus { outline: none; } .ck-dash-lines button:focus-visible { outline: 2px solid var(--key); outline-offset: 4px; }
+
+/* The window is drawn 1088px wide and shrunk to its place. tan(atan2()) turns two lengths into a plain number. */
+.ck-dash-right { position: relative; container-type: inline-size; margin: 56px 0 64px; aspect-ratio: 728 / 464.6; }
+.ck-dash-left { display: contents; } .ck-dash-right { order: 1; } .ck-dash-lines { order: 2; }
+.ck-dash-window { position: absolute; inset: 0; overflow: hidden; border-radius: var(--corner); background: #f9f9fa; box-shadow: 0 0 0 0.5px rgb(25 28 33 / 0.15), 0 12px 24px -3px rgb(0 0 0 / 0.08); }
+.ck-dash-real { --k: tan(atan2(100cqw, 1088px)); position: relative; width: 1088px; height: 694.4px; transform: scale(var(--k)); transform-origin: 0 0; user-select: none; }
+.ck-dash-glow { position: absolute; inset: -16px; border-radius: 12px; background: linear-gradient(rgb(58 212 253 / 0.11), rgb(98 72 246 / 0.19) 50.73%); filter: blur(24px); }
+.ck-dash-dots { position: absolute; inset: -40px -48px -48px; width: calc(100% + 96px); height: calc(100% + 88px); opacity: 0.55; mask: linear-gradient(to top, transparent, #fff 10% 90%, transparent) center / 95% 95% no-repeat intersect, linear-gradient(to left, transparent, #fff 10% 90%, transparent) center / 95% 95% no-repeat; }
+
+@container (min-width: 1024px) {
+  .ck-dash-page { grid-template-columns: minmax(0, 384fr) minmax(0, 728fr); gap: 88px; align-items: center; }
+  .ck-dash-left { display: block; } .ck-dash-right { order: 0; margin: 0; }
+  .ck-dash-left h2 { font-size: 32px; line-height: 36px; } .ck-dash-left > p { margin-top: 24px; } .ck-dash-lines { margin-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .ck-dashboard * { transition: none !important; } }

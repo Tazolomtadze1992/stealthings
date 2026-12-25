@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&display=swap');
+.ck-team {
+  --ground: #f7f7f8; --ink: #131316; --text: #5e5f6e; --accent: #6c47ff;
+  --display: 'Inter Tight', 'Inter', system-ui, sans-serif; --font: 'Inter', system-ui, sans-serif;
+  container-type: inline-size; width: 100%; background: var(--ground); font-family: var(--font); color: var(--ink); overflow: clip;
+}
+.ck-team section { box-sizing: border-box; max-width: 1280px; margin: 0 auto; padding: 128px 32px; }
+.ck-team h2 { margin: 0; font: 500 13px/24px var(--font); letter-spacing: -0.012em; color: var(--accent); }
+.ck-team-title { margin: 16px 0 0; font: 600 32px/40px var(--display); text-wrap: balance; }
+.ck-team-lead { max-width: 448px; margin: 16px 0; font: 400 15px/24px var(--font); letter-spacing: -0.012em; color: var(--text); text-wrap: pretty; }
+
+.ck-team a { position: relative; display: inline-flex; align-items: center; margin-top: 5px; border-radius: 4px; overflow: hidden; font: 500 13px/24px var(--font); letter-spacing: -0.012em; color: inherit; text-decoration: none; }
+.ck-team a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ck-team a svg { flex: none; width: 10px; height: 10px; margin-left: 8px; fill: currentColor; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; opacity: 0.6; transition: transform 0.3s cubic-bezier(0.4, 0.36, 0, 1), opacity 0.3s cubic-bezier(0.4, 0.36, 0, 1); }
+.ck-team a svg + svg { margin-left: -10px; opacity: 0; transform: translateX(-8px); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ck-team a:hover svg { opacity: 0; transform: translateX(24px); }
+  .ck-team a:hover svg + svg { opacity: 1; transform: none; }
+}
+
+.ck-team-grid { display: grid; grid-auto-flow: column; grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 48px; }
+.ck-team-grid > div { display: grid; grid-template-columns: minmax(0, 1fr); }
+.ck-team-grid > .is-roles, .ck-team-grid > .is-org { grid-row: span 2; }
+@container (max-width: 1279px) {
+  .ck-team section { max-width: 1024px; }
+  .ck-team-grid { grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
+  .ck-team-grid > .is-join { order: -1; }
+}
+@container (max-width: 1023px) { .ck-team section { max-width: 768px; } }
+@container (max-width: 767px) {
+  .ck-team section { max-width: 640px; padding-inline: 24px; }
+  .ck-team-grid { grid-template: repeat(6, minmax(0, 1fr)) / minmax(0, 1fr); }
+}

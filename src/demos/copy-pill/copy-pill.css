@@ -1,0 +1,73 @@
+.copy-pill {
+  --page: #141416;
+  --pill: #18181a;
+  --ink: #ededf0;
+  --button: #fff;
+  --button-ink: #141416;
+  --size: 32px;       /* icons and button */
+  --pad: 6px;
+  --step: 22px;       /* from one icon to the next */
+  --narrow: 252px;
+  --wide: 292px;
+  --label: 118px;     /* width of the white button with its words */
+  --spring: linear(0, 0.013 2%, 0.101 6.2%, 0.35 13.5%, 0.71 23.5%, 0.871 29.4%, 0.976 35.6%, 1.028 42.3%, 1.042 49.5%, 1.013 69%, 0.998 84%, 1);
+  --font: "Inter", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 860px;
+  min-height: 420px;
+  background: var(--page);
+  font-family: var(--font);
+}
+.copy-pill-body {
+  position: relative;
+  width: var(--narrow);
+  height: calc(var(--size) + var(--pad) * 2);
+  border-radius: 99px;
+  background: var(--pill);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.34), 0 2px 5px rgb(0 0 0 / 0.24);
+  transition: width 0.6s var(--spring);
+}
+.copy-pill-body[data-wide="true"] { width: var(--wide); }
+/* Light along the top edge, gone before the corners */
+.copy-pill-body::before { content: ""; position: absolute; inset: 0 12px auto; height: 1px; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.13) 12%, rgb(255 255 255 / 0.13) 88%, transparent); }
+
+.copy-pill-icons { position: absolute; left: var(--pad); top: var(--pad); }
+.copy-pill-icon {
+  position: absolute; display: grid; place-items: center; width: var(--size); height: var(--size); border-radius: 50%;
+  transform: translateX(calc(var(--spot) * var(--step)));
+  transition: transform 0.5s cubic-bezier(0.3, 1, 0.4, 1), opacity 0.3s ease;
+}
+.copy-pill-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.copy-pill-icon[data-spot="left"] { opacity: 0; transform: translateX(-10px) scale(0.6); }
+.copy-pill-icon[data-spot="next"] { opacity: 0; transform: translateX(calc(3 * var(--step) + 6px)) scale(0.6); }
+/* Folding: everybody slides under the front one */
+.copy-pill-body:not([data-phase="rest"]) .copy-pill-icon:is([data-spot="behind"], [data-spot="next"]) { opacity: 0; transform: translateX(0) scale(0.8); transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.14s ease 0.18s; }
+
+.copy-pill-text { position: absolute; left: calc(var(--pad) + var(--size) + 9px); top: 0; bottom: 0; display: flex; align-items: center; font: 400 13.5px/1 var(--mono); color: var(--ink); white-space: pre; }
+.copy-pill-text > span { line-height: 22px; width: 0; overflow: hidden; opacity: 0; transition: opacity 0.12s, width 0s 0.12s; }
+.copy-pill-body:not([data-phase="rest"]) .copy-pill-text > span { width: calc(var(--letters) * 1ch); opacity: 1; transition: opacity 0s 0.26s, width 0.62s steps(21) 0.26s; }
+
+.copy-pill-button {
+  position: absolute; right: var(--pad); top: var(--pad); display: grid; place-items: center; place-content: center; width: var(--label); height: var(--size); border-radius: 99px;
+  background: var(--button); color: var(--button-ink); overflow: hidden; cursor: pointer; outline: none; touch-action: manipulation;
+  transition: width 0.5s cubic-bezier(0.3, 1, 0.4, 1), scale 0.16s ease-out;
+}
+.copy-pill-button > * { grid-area: 1 / 1; transition: opacity 0.2s ease, scale 0.3s cubic-bezier(0.3, 1, 0.4, 1), filter 0.2s ease; }
+.copy-pill-button:active { scale: 0.96; }
+.copy-pill-button:focus-visible { box-shadow: 0 0 0 2px var(--pill), 0 0 0 4px #6ea0ff; }
+.copy-pill-label { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; }
+.copy-pill-button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; scale: 0.5; filter: blur(3px); }
+.copy-pill-tick path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.copy-pill-body:not([data-phase="rest"]) .copy-pill-button { width: var(--size); transition-delay: 0.2s, 0s; }
+.copy-pill-body:not([data-phase="rest"]) .copy-pill-label { opacity: 0; filter: blur(3px); transition-delay: 0.2s; }
+.copy-pill-body[data-phase="open"] .copy-pill-copy { opacity: 1; scale: 1; filter: none; transition-delay: 0.36s; }
+.copy-pill-body[data-phase="done"] .copy-pill-tick { opacity: 1; scale: 1; filter: none; }
+.copy-pill-body[data-phase="done"] .copy-pill-tick path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.28s ease-out 0.06s; }
+.copy-pill-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-pill *, .copy-pill *::before { transition-duration: 0s !important; transition-delay: 0s !important; }
+}

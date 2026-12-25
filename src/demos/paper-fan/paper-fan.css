@@ -1,0 +1,44 @@
+.paper-fan {
+  --ink: #000;
+  --on-ink: #fff;
+  --line: rgb(0 0 0 / .05);        /* the two thin lines at the sides */
+  --corner: 10px;
+  --display: "Inter Tight", "Inter", sans-serif;
+  --display-fit: .038em;           /* opens Inter Tight up to the width of their font, so lines break in the same places. 0 for your own font */
+  --text: "Inter", sans-serif;
+  --side: 64px;                    /* page margin */
+  --cover: 210px;                  /* width of a cover, height is 1.41 times that */
+  --front: 238.3px;                /* width of the front cover */
+  box-sizing: border-box; width: 100%; max-width: calc(1178px + 2 * var(--side)); padding-inline: var(--side); color: var(--ink); font: 400 16px/24px var(--text);
+}
+.paper-fan *, .paper-fan *::before, .paper-fan *::after { box-sizing: border-box }
+
+.paper-fan-frame { display: flex; flex-direction: column; align-items: center; padding: 100px 12px; border-inline: 1px solid var(--line) }
+.paper-fan h2 { margin: 0; max-width: 707px; font: 400 32px/36px var(--display); letter-spacing: var(--display-fit); text-align: center; text-wrap: balance; text-box: trim-both cap alphabetic } /* text-box cuts the empty room above and below the letters */
+.paper-fan-button { display: inline-flex; align-items: center; height: 44px; margin: 32px 0 40px; padding: 0 20px; border-radius: 99px; background: var(--ink); color: var(--on-ink); text-decoration: none; white-space: nowrap }
+.paper-fan :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+
+/* --gap: what is visible of each cover. --open: how far the covers part, so that all but 9px of the pointed one shows.
+   The last line of `min` is for narrow screens: it keeps 6px of every other cover in sight. */
+.paper-fan ul { container-type: inline-size; position: relative; width: calc(66.667% - 4px); height: calc(var(--front) * 1.41); margin: 0; padding: 0; list-style: none }
+.paper-fan li { --gap: calc((100cqw - var(--front)) / 4); --open: min(calc((var(--cover) - 9px - var(--gap)) * 4 / 3), calc((var(--gap) - 6px) * 4)); position: absolute; top: calc((var(--front) - var(--cover)) * .705); left: calc(var(--i) * var(--gap)); width: var(--cover); transform: translateX(calc(var(--steps) * var(--open))); transition: transform 300ms cubic-bezier(0, 0, .2, 1) }
+.paper-fan li[data-front] { top: 0; width: var(--front) }
+
+/* A cover: picture, fold line, two punch holes, title, small print. All sizes are shares of its width (cqw). */
+.paper-fan li a { container-type: size; position: relative; display: block; aspect-ratio: 1 / 1.41; overflow: hidden; border-radius: var(--corner) 0 0 var(--corner); color: #fff; text-decoration: none; box-shadow: 0 1px 1px rgb(0 0 0 / .04), 0 2px 4px rgb(0 0 0 / .04) }
+.paper-fan li[data-front] a { border-radius: var(--corner) }
+.paper-fan img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none }
+.paper-fan li a::before { content: ''; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 10.4cqw; border-right: 1px solid rgb(0 0 0 / .07); background: radial-gradient(circle at 5.1cqw 25.9cqh, #000 .85cqw, transparent 1.05cqw), radial-gradient(circle at 5.1cqw 74.1cqh, #000 .85cqw, transparent 1.05cqw) }
+.paper-fan li a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .075) }
+.paper-fan h3, .paper-fan li p { position: absolute; left: 17.2cqw; margin: 0; font-family: var(--display); font-weight: 400; letter-spacing: calc(var(--display-fit) - .01em) }
+.paper-fan h3 { top: 5.6cqw; width: 76cqw; font-size: 9.1cqw; line-height: 8.95cqw; background: var(--tint); -webkit-background-clip: text; background-clip: text; color: transparent }
+.paper-fan li p { bottom: 7.6cqw; width: 48cqw; font-size: 3.6cqw; line-height: 3.8cqw }
+
+@media (max-width: 1023px) { .paper-fan { --side: 40px } .paper-fan ul { width: 100% } }
+@media (max-width: 639px) {
+  .paper-fan { --side: 20px; --cover: 170.2px; --front: 192.9px }
+  .paper-fan-frame { padding: 64px 8px }
+  .paper-fan h2 { max-width: 240px; font-size: 26px; line-height: 32px }
+  .paper-fan-button { margin-bottom: 24px }
+}
+@media (prefers-reduced-motion: reduce) { .paper-fan li { transition: none } }

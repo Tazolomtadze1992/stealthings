@@ -1,0 +1,49 @@
+/* Colours, corners and fonts sit at the top of ../ck-bento/shell.css. */
+.ck-session { position: absolute; inset: 0; display: grid; place-items: center; }
+.ck-session-block { position: relative; }
+.ck-session-sheet {
+  position: relative; z-index: 10; width: 256px; margin-top: 48px; padding: 56px 24px 24px; border-radius: 8px; color: var(--ck-text); font-size: 10px; line-height: 18px;
+  background: linear-gradient(to bottom right, rgb(255 255 255 / 0.05), transparent 65%), rgb(116 118 134 / 0.05);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.05), 0 2px 13px rgb(0 0 0 / 0.2), 0 1px 2px rgb(0 0 0 / 0.2);
+}
+
+/* The laptop: a flat base and a lid that turns on its lower edge, from 75 degrees towards you to 20 degrees back. */
+.ck-session-laptop { position: relative; z-index: 20; isolation: isolate; width: 116px; margin: 0 auto 24px; perspective: 1000px; }
+.ck-session-base { position: relative; height: 6px; border-radius: 4px 4px 6px 6px; background: linear-gradient(var(--ck-grey-600) 65%, var(--ck-grey-700)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1); }
+.ck-session-base::before { content: ''; position: absolute; left: 50%; top: 0; width: 20px; height: 2px; translate: -50% 0; border-radius: 0 0 2px 2px; background: var(--ck-grey-700); box-shadow: inset 2px 0 1px -2px rgb(0 0 0 / 0.5), inset -2px 0 1px -2px rgb(0 0 0 / 0.5), 0 1px 0 rgb(255 255 255 / 0.1); }
+.ck-session-lid {
+  position: absolute; bottom: calc(100% - 1px); left: 50%; display: flex; align-items: center; justify-content: center; width: 104px; height: 68px; border: 1px solid var(--ck-grey-600); border-radius: 4px 4px 0 0;
+  background: var(--ck-grey-600); box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.75); transform: rotateX(-75deg) translateX(-50%); transform-origin: bottom; transform-style: preserve-3d; perspective: 60px;
+  transition: transform 1s var(--ck-swing), background 0.3s var(--ck-soft) 0.3s;
+}
+.ck-session-lid::before { content: ''; position: absolute; inset: -1px; z-index: 10; border-radius: inherit; background: linear-gradient(rgb(0 0 0 / 0.4) 1px, rgb(0 0 0 / 0.8)); transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1); }
+.ck-session-lid::after { content: ''; position: absolute; inset: 0 -1px auto; z-index: -10; height: 2px; border-radius: 2px 2px 0 0; background: var(--ck-grey-500); transform: rotateX(90deg) translateY(-1px); }
+.ck-session-glow { position: absolute; inset: 2px 0 auto; height: 20px; background: linear-gradient(rgb(255 255 255 / 0.15), transparent); filter: blur(8px); transform: rotateX(90deg); transform-origin: top; transition: transform 2s var(--ck-out) 0.4s, opacity 2s var(--ck-out) 0.4s; }
+.ck-session-sheen { position: absolute; inset: 0; z-index: 30; overflow: hidden; border-radius: inherit; opacity: 0; transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+.ck-session-sheen::before { content: ''; position: absolute; width: 125%; height: 125%; translate: -40px -50%; rotate: -45deg; background: linear-gradient(to left, rgb(255 255 255 / 0.08), transparent); }
+.ck-session-lid > span { padding: 8px; border-radius: 50%; background: var(--ck-page); box-shadow: 0 1px rgb(255 255 255 / 0.05); opacity: 0; transition: opacity 0.5s var(--ck-out) 0.25s; }
+.ck-session-mark { position: relative; z-index: 20; width: 14px; fill: var(--ck-light); filter: brightness(1.5) drop-shadow(0 0 8px rgb(93 227 255 / 0.5)); }
+
+/* A row: the word starts in the middle and slides left, the answer comes out of a blur. Each row a little later. */
+.ck-session-row { --late: 0s; --from: 87.2px; display: flex; padding: 6px 0; }
+.ck-session-row + .ck-session-row { --late: 0.05s; --from: 84px; border-top: 1px solid rgb(255 255 255 / 0.05); }
+.ck-session-row + .ck-session-row + .ck-session-row { --late: 0.1s; --from: 82.4px; }
+.ck-session-row span { flex: none; width: 56px; transform: translateX(var(--from)); transition: transform 0.6s var(--ck-swing) var(--late); }
+.ck-session-row b { color: var(--ck-title); font-weight: 500; white-space: nowrap; opacity: 0; filter: blur(8px); transition: opacity 1s var(--ck-out), filter 1s var(--ck-out); }
+.ck-session-row + .ck-session-row + .ck-session-row b { transition-delay: 0.2s; }
+.ck-session-out { margin-top: 24px; padding: 4px; border-radius: 6px; color: var(--ck-grey-600); font-weight: 500; text-align: center; box-shadow: inset 0 0 0 1px var(--ck-grey-850); transition: color 1s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 1s cubic-bezier(0.4, 0, 0.2, 1); }
+
+.ck-session-side { position: absolute; left: 100%; top: 122px; width: 208px; margin-left: 6px; }
+.ck-session-side + .ck-session-side { right: 100%; left: auto; margin: 0 6px 0 0; scale: -1 1; }
+.ck-session-wire { position: absolute; left: 50%; top: 30px; width: 600px; height: 87px; margin-left: -300px; }
+.ck-session-wire path { stroke: rgb(255 255 255 / 0.05); }
+.ck-session-shade { position: absolute; inset: 0; background: radial-gradient(97.14% 100% at top, rgb(33 33 38 / 0) 42.04%, var(--ck-card) 89.82%); }
+
+[data-on] .ck-session-lid { background: var(--ck-card); transform: rotateX(20deg) translateX(-50%); transition: transform 1s var(--ck-swing), background 0.5s ease-out; }
+[data-on] .ck-session-lid::before { opacity: 0; transition-duration: 0.5s; }
+[data-on] .ck-session-glow { opacity: 0; transform: none; transition: transform 1s ease-out, opacity 1s ease-out; }
+[data-on] .ck-session-sheen { opacity: 1; transition-duration: 1s; }
+[data-on] .ck-session-lid > span { opacity: 1; transition: opacity 2s var(--ck-out) 0.5s; }
+[data-on] .ck-session-row span { transform: none; }
+[data-on] .ck-session-row b { opacity: 1; filter: blur(0); transition: opacity 0.6s ease-out, filter 0.6s ease-out; transition-delay: calc(0.2s + var(--late)) !important; }
+[data-on] .ck-session-out { color: #fff; box-shadow: inset 0 0 0 1px var(--ck-grey-700); }

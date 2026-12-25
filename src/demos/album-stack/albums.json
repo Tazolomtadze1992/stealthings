@@ -1,0 +1,494 @@
+[
+  {
+    "category": "East Coast",
+    "id": 662324135,
+    "artist": "Nas",
+    "album": "Illmatic",
+    "year": "1994",
+    "cover": "/albums/662324135.jpg",
+    "preview": {
+      "title": "N.Y. State of Mind",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d2/7b/55/d27b552f-207f-fae8-0c5c-3d6e182d1129/mzaf_9410599955610673897.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "East Coast",
+    "id": 204669326,
+    "artist": "The Notorious B.I.G.",
+    "album": "Ready to Die (The Remaster)",
+    "year": "1994",
+    "cover": "/albums/204669326.jpg",
+    "preview": {
+      "title": "Things Done Changed (2005 Remaster)",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/75/0e/dd/750edd0a-a9ca-359b-172d-66a2f6ba143a/mzaf_5492741906340086397.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "East Coast",
+    "id": 1746566237,
+    "artist": "Wu-Tang Clan",
+    "album": "Enter the Wu-Tang (36 Chambers)",
+    "year": "1993",
+    "cover": "/albums/1746566237.jpg",
+    "preview": {
+      "title": "Shame On a Nuh (feat. Raekwon, Ol' Dirty Bastard & Method Man)",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/73/77/aa/7377aaca-375f-ac90-405a-c1a4e05a2020/mzaf_1196234574366802596.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "East Coast",
+    "id": 1440835438,
+    "artist": "GZA",
+    "album": "Liquid Swords",
+    "year": "1995",
+    "cover": "/albums/1440835438.jpg",
+    "preview": {
+      "title": "Liquid Swords",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/79/92/72/79927232-307b-443a-644f-3b1304d196d3/mzaf_10973844591286841427.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "East Coast",
+    "id": 258634938,
+    "artist": "Raekwon",
+    "album": "Only Built 4 Cuban Linx...",
+    "year": "1995",
+    "cover": "/albums/258634938.jpg",
+    "preview": {
+      "title": "Knuckleheadz (feat. Ghostface Killah & U-God)",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ee/13/64/ee13649c-68b9-22b5-f1eb-2ef7aaa720a7/mzaf_5025081622538274883.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "East Coast",
+    "id": 255342338,
+    "artist": "Mobb Deep",
+    "album": "The Infamous",
+    "year": "1995",
+    "cover": "/albums/255342338.jpg",
+    "preview": {
+      "title": "The Start of Your Ending (41st Side)",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a8/8c/70/a88c70d5-e0b2-fd7f-68ce-e3309244ee58/mzaf_2061857045835627679.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "East Coast",
+    "id": 1440923735,
+    "artist": "Redman",
+    "album": "Muddy Waters",
+    "year": "1996",
+    "cover": "/albums/1440923735.jpg",
+    "preview": {
+      "title": "Rock Da Spot",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/37/3e/03/373e03e9-a24f-0b94-9708-67129ea16fa7/mzaf_3966135988641563654.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Boom Bap",
+    "id": 1500489652,
+    "artist": "Black Moon",
+    "album": "Enta Da Stage",
+    "year": "1993",
+    "cover": "/albums/1500489652.jpg",
+    "preview": {
+      "title": "Powaful Impak!",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ee/21/f6/ee21f66d-cf14-2bd3-1a3e-99ac1b5fe2d5/mzaf_3527970279002162697.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Boom Bap",
+    "id": 14141262,
+    "artist": "Smif-N-Wessun",
+    "album": "Dah Shinin'",
+    "year": "1995",
+    "cover": "/albums/14141262.jpg",
+    "preview": {
+      "title": "Timz n Hood Chek",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/ef/c7/afefc7a3-bec3-648b-539b-18dc28d2b7ce/mzaf_13278142431233057943.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Boom Bap",
+    "id": 723440117,
+    "artist": "Originoo Gunn Clappaz",
+    "album": "Da Storm",
+    "year": "1996",
+    "cover": "/albums/723440117.jpg",
+    "preview": {
+      "title": "Calm Before Da Storm",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1b/c7/e5/1bc7e5a5-7242-ebd9-b4fc-a6d1bd0fa084/mzaf_9057421522126425623.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Boom Bap",
+    "id": 268472365,
+    "artist": "Cella Dwellas",
+    "album": "Realms 'n' Reality",
+    "year": "1996",
+    "cover": "/albums/268472365.jpg",
+    "preview": {
+      "title": "Advance to Boardwalk",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/df/ec/4b/dfec4bd9-0739-dc83-14da-ba83f8f20ef6/mzaf_13181928153673473927.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Boom Bap",
+    "id": 305123831,
+    "artist": "Das EFX",
+    "album": "Dead Serious",
+    "year": "1992",
+    "cover": "/albums/305123831.jpg",
+    "preview": {
+      "title": "Mic Checka",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c3/b3/d5/c3b3d558-e4de-9a14-43fa-5e9559c55898/mzaf_4302100870151402449.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Boom Bap",
+    "id": 357955015,
+    "artist": "Artifacts",
+    "album": "That's Them",
+    "year": "1997",
+    "cover": "/albums/357955015.jpg",
+    "preview": {
+      "title": "Art of Facts",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/47/f1/cd/47f1cdf8-2adf-5bc5-f5aa-7cdb1fd26835/mzaf_12336468079923802556.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "West Coast",
+    "id": 266797392,
+    "artist": "Cypress Hill",
+    "album": "Black Sunday",
+    "year": "1993",
+    "cover": "/albums/266797392.jpg",
+    "preview": {
+      "title": "I Wanna Get High",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/37/54/7e/37547e6e-d539-1916-c785-d288fd27e2c3/mzaf_8056584695456549180.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "West Coast",
+    "id": 162249171,
+    "artist": "Cypress Hill",
+    "album": "III (Temples Of Boom)",
+    "year": "1995",
+    "cover": "/albums/162249171.jpg",
+    "preview": {
+      "title": "Spark Another Owl",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/47/f6/32/47f632a1-75fd-c04b-47cf-9ece685051d9/mzaf_13988934331160288881.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "West Coast",
+    "id": 1676264771,
+    "artist": "Tha Dogg Pound",
+    "album": "Dogg Food",
+    "year": "1995",
+    "cover": "/albums/1676264771.jpg",
+    "preview": {
+      "title": "Dogg Pound Gangstaz",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/df/8c/21/df8c2156-28ad-b1a6-f03a-d9a31f4281cd/mzaf_17861110335559529578.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "West Coast",
+    "id": 724690687,
+    "artist": "Westside Connection",
+    "album": "Bow Down",
+    "year": "1996",
+    "cover": "/albums/724690687.jpg",
+    "preview": {
+      "title": "Bow Down",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1f/69/95/1f699592-57d3-70b1-40bf-020acc4e5acf/mzaf_15699632471604741702.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "West Coast",
+    "id": 171248038,
+    "artist": "The Psycho Realm",
+    "album": "The Psycho Realm",
+    "year": "1997",
+    "cover": "/albums/171248038.jpg",
+    "preview": {
+      "title": "Showdown",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/42/5a/3f/425a3fd4-2574-908a-8098-f4377c6f5512/mzaf_946528233138342835.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "West Coast",
+    "id": 369570847,
+    "artist": "Souls of Mischief",
+    "album": "93 'til Infinity",
+    "year": "1993",
+    "cover": "/albums/369570847.jpg",
+    "preview": {
+      "title": "Let 'Em Know",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/67/77/d6/6777d603-1893-ba4a-a682-55b259f3d9ed/mzaf_17876978508464846663.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "West Coast",
+    "id": 1440914966,
+    "artist": "The Pharcyde",
+    "album": "Labcabincalifornia",
+    "year": "1995",
+    "cover": "/albums/1440914966.jpg",
+    "preview": {
+      "title": "B******t",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c7/3c/fa/c73cfa9c-550c-7e8c-0d55-6927787bd68e/mzaf_1099895866683128324.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Jazzy",
+    "id": 278911460,
+    "artist": "A Tribe Called Quest",
+    "album": "The Low End Theory",
+    "year": "1991",
+    "cover": "/albums/278911460.jpg",
+    "preview": {
+      "title": "Excursions",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/50/3e/34/503e3472-6709-5bff-2127-691ef5294788/mzaf_16051286153985801785.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Jazzy",
+    "id": 254976948,
+    "artist": "A Tribe Called Quest",
+    "album": "Beats, Rhymes & Life",
+    "year": "1996",
+    "cover": "/albums/254976948.jpg",
+    "preview": {
+      "title": "Phony Rappers (feat. Consequence)",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/46/62/44/4662443d-62aa-fed2-4119-8ba0df74f689/mzaf_18049965517646112448.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Jazzy",
+    "id": 725211790,
+    "artist": "Digable Planets",
+    "album": "Reachin' (A New Refutation Of Time And Space)",
+    "year": "1993",
+    "cover": "/albums/725211790.jpg",
+    "preview": {
+      "title": "It's Good To Be Here",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a7/1f/f4/a71ff4a2-81b7-430b-be9d-7a46b4bb5536/mzaf_9971729243512191972.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Jazzy",
+    "id": 724050563,
+    "artist": "Digable Planets",
+    "album": "Blowout Comb",
+    "year": "1994",
+    "cover": "/albums/724050563.jpg",
+    "preview": {
+      "title": "Slowes' Comb / The May 4th Movement Starring Doodlebug",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/de/4b/be/de4bbe4e-7e9a-1fee-9290-59375e5c1da6/mzaf_1069259040683640884.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Jazzy",
+    "id": 1725363561,
+    "artist": "The Roots",
+    "album": "Do You Want More?!!!??!",
+    "year": "1995",
+    "cover": "/albums/1725363561.jpg",
+    "preview": {
+      "title": "Proceed",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/43/a9/28/43a9287f-0b1d-66e5-aedd-a47c52ae2836/mzaf_5471473144828495546.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Jazzy",
+    "id": 1664600863,
+    "artist": "De La Soul",
+    "album": "Stakes Is High",
+    "year": "1996",
+    "cover": "/albums/1664600863.jpg",
+    "preview": {
+      "title": "Supa Emcees",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/47/f1/07/47f10721-be25-f199-b470-78f8f121a394/mzaf_3226481423315246136.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Jazzy",
+    "id": 269954456,
+    "artist": "Jazz Liberatorz",
+    "album": "Clin d'oeil",
+    "year": "2008",
+    "cover": "/albums/269954456.jpg",
+    "preview": {
+      "title": "Clin D'oeil",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/05/1e/38/051e3896-c2e2-3c1f-9f88-ffaa0f8a5539/mzaf_14445061985583428197.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Underground",
+    "id": 1623688022,
+    "artist": "Aesop Rock",
+    "album": "Labor Days",
+    "year": "2001",
+    "cover": "/albums/1623688022.jpg",
+    "preview": {
+      "title": "Labor",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/22/7f/96/227f96b6-52aa-b997-2aff-42709b2a2797/mzaf_10562690514611495192.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Underground",
+    "id": 1675275204,
+    "artist": "Company Flow",
+    "album": "Funcrusher Plus",
+    "year": "1997",
+    "cover": "/albums/1675275204.jpg",
+    "preview": {
+      "title": "Bad Touch Example",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e8/0f/35/e80f35c4-0f66-5189-a601-8080147d0520/mzaf_8216554026548301448.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Underground",
+    "id": 1660711417,
+    "artist": "Cannibal Ox",
+    "album": "The Cold Vein (Deluxe Edition)",
+    "year": "2001",
+    "cover": "/albums/1660711417.jpg",
+    "preview": {
+      "title": "Iron Galaxy",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9e/d1/40/9ed140d2-6bfe-1f67-6ba3-1eac07db8d72/mzaf_2975828694107895066.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Underground",
+    "id": 887699504,
+    "artist": "Madvillain",
+    "album": "Madvillainy",
+    "year": "2004",
+    "cover": "/albums/887699504.jpg",
+    "preview": {
+      "title": "Meat Grinder",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/75/e0/85/75e0854a-d871-1ec2-469a-24133f6f40bd/mzaf_2258291927849618571.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Underground",
+    "id": 288544306,
+    "artist": "Deltron 3030",
+    "album": "Deltron 3030",
+    "year": "2000",
+    "cover": "/albums/288544306.jpg",
+    "preview": {
+      "title": "3030",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0f/64/90/0f64906a-31bb-f3c1-0632-96f8589e767c/mzaf_2826355199033998042.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Underground",
+    "id": 1855592600,
+    "artist": "Jedi Mind Tricks, Jus Allah & Stoupe",
+    "album": "Violent By Design",
+    "year": "2004",
+    "cover": "/albums/1855592600.jpg",
+    "preview": {
+      "title": "Retaliation",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/56/32/f7/5632f7cc-aa56-1e00-50d9-bcf04441924a/mzaf_5287280372089843131.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Underground",
+    "id": 836275005,
+    "artist": "Frankenstein",
+    "album": "The Science of Sound",
+    "year": "2014",
+    "cover": "/albums/836275005.jpg",
+    "preview": {
+      "title": "Rain Is Gone",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/e8/74/83/e8748313-3554-9e04-8b47-2891490bc2b4/mzaf_4865876474955972215.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Lyricists",
+    "id": 1440845652,
+    "artist": "Gang Starr",
+    "album": "Hard to Earn",
+    "year": "1994",
+    "cover": "/albums/1440845652.jpg",
+    "preview": {
+      "title": "Alongwaytogo",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ee/b4/c9/eeb4c9bd-4091-913b-121f-2dc900cb7c08/mzaf_9256672472837155468.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Lyricists",
+    "id": 723351765,
+    "artist": "Gang Starr",
+    "album": "Moment of Truth",
+    "year": "1998",
+    "cover": "/albums/723351765.jpg",
+    "preview": {
+      "title": "You Know My Steez",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/58/36/2d/58362d14-79f5-5059-20c9-0ed8c4946e9f/mzaf_4050443229066193905.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Lyricists",
+    "id": 1434911347,
+    "artist": "Jeru the Damaja",
+    "album": "The Sun Rises in the East",
+    "year": "1994",
+    "cover": "/albums/1434911347.jpg",
+    "preview": {
+      "title": "D. Original",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/99/d1/8a/99d18aae-1809-68c8-cdae-58baba0ed288/mzaf_8292098808418027373.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Lyricists",
+    "id": 1443468931,
+    "artist": "Jeru the Damaja",
+    "album": "Wrath of the Math",
+    "year": "1996",
+    "cover": "/albums/1443468931.jpg",
+    "preview": {
+      "title": "The Frustrated N***a",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/97/1e/60/971e60a7-f0c7-51da-d0de-f32bfd9cc6df/mzaf_17152186519942327960.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Lyricists",
+    "id": 1762655250,
+    "artist": "Afu-Ra",
+    "album": "Body Of The Life Force",
+    "year": "2000",
+    "cover": "/albums/1762655250.jpg",
+    "preview": {
+      "title": "Soul Assasination",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/0f/4d/9e0f4d92-0d99-1e5f-cf87-12a429408163/mzaf_10728236258361678214.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Lyricists",
+    "id": 1444213589,
+    "artist": "Mos Def",
+    "album": "Black On Both Sides",
+    "year": "1999",
+    "cover": "/albums/1444213589.jpg",
+    "preview": {
+      "title": "Fear Not of Man",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/07/06/69/07066930-15ac-a56c-bbd9-097545d3a75d/mzaf_6511158725764783475.plus.aac.p.m4a"
+    }
+  },
+  {
+    "category": "Lyricists",
+    "id": 1054461239,
+    "artist": "Fugees",
+    "album": "The Score",
+    "year": "1996",
+    "cover": "/albums/1054461239.jpg",
+    "preview": {
+      "title": "How Many Mics",
+      "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/79/ce/46/79ce465f-84c3-aedd-5326-865240017568/mzaf_14366356612641438052.plus.aac.p.m4a"
+    }
+  }
+]

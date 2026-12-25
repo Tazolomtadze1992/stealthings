@@ -1,0 +1,83 @@
+.category-scatter {
+  --surface: #1c1917; --frame: #292524; --ink: #fff; --ink-soft: #a59f97; --ink-off: #777169; --ink-hover: #d6d1cb; --button: rgb(255 255 255 / .15); --disc: #fff; --on-disc: #000;
+  --font: 'Inter', system-ui, sans-serif; --display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --land: cubic-bezier(.16, 1, .3, 1); --tall: 772px;
+  container-type: inline-size; width: 100%; background: var(--surface); color: var(--ink); font-family: var(--font);
+}
+.category-scatter *, .category-scatter *::before { box-sizing: border-box }
+.category-scatter-stage { position: relative; overflow: hidden; height: 662.5px }
+
+/* The frames. --move is how much of the push a frame takes. */
+.category-scatter-frame { --push-x: var(--narrow-x); --push-y: var(--narrow-y); position: absolute; left: var(--x); top: var(--y); width: calc(255px * var(--size)); aspect-ratio: 3 / 4; overflow: hidden; border-radius: 2.67% / 2%; background: var(--frame); transform: translate(calc(var(--push-x) * var(--move)), calc(var(--push-y) * var(--move))); transition: transform 1200ms var(--land) var(--late) }
+.category-scatter-frame:nth-child(1) { --size: .559; --move: -.4; --late: 45ms; --x: calc(9.05% - 71.4px); --y: 278.5px }
+.category-scatter-frame:nth-child(2) { --size: .529; --move: .35; --late: 0ms; --x: calc(91.1% - 67.8px); --y: 298.5px }
+.category-scatter-frame:nth-child(3) { --size: .765; --move: 1; --late: 90ms; --x: calc(50% - 97.5px); --y: 158.5px; z-index: 1 }
+.category-scatter-frame:nth-child(4) { --size: .735; --move: 1; --late: 135ms; display: none }
+.category-scatter-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+/* The mask is three times the picture: solid in one corner, clear in the other. Sliding it across is the wipe. */
+.category-scatter-frame img[data-new=true] { animation: category-scatter-wipe 1200ms var(--land) var(--late) backwards }
+@keyframes category-scatter-wipe {
+  from { -webkit-mask: linear-gradient(47.5deg, #000 36%, transparent 64%) 96% 4% / 300% 300%; mask: linear-gradient(47.5deg, #000 36%, transparent 64%) 96% 4% / 300% 300% }
+  to { -webkit-mask: linear-gradient(47.5deg, #000 36%, transparent 64%) 4% 96% / 300% 300%; mask: linear-gradient(47.5deg, #000 36%, transparent 64%) 4% 96% / 300% 300% }
+}
+
+/* The whole frame is the button, the disc only shows it */
+.category-scatter-frame button { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; border-radius: inherit; background: none; color: var(--on-disc); cursor: pointer }
+.category-scatter-frame button > * { grid-area: 1 / 1; transition: transform 500ms var(--land) }
+.category-scatter-frame span { width: 44px; height: 44px; border-radius: 99px; background: var(--disc); box-shadow: 0 0 0 .5px rgb(0 0 0 / .125), 0 1px 1px rgb(0 0 0 / .04), 0 2px 4px rgb(0 0 0 / .04) }
+.category-scatter-frame svg { position: relative; width: 20px; height: 20px; fill: currentColor; stroke: currentColor; stroke-linejoin: round }
+.category-scatter-frame .category-scatter-ring { width: 56px; height: 56px; fill: none; stroke: var(--disc); stroke-width: 2; stroke-linecap: round; transform: scale(.7963) rotate(-90deg) }
+.category-scatter-ring circle { stroke-dasharray: .06 1 }
+.category-scatter-frame[data-playing=true] circle { animation: category-scatter-clock 8s linear forwards }
+.category-scatter[data-active=false] circle { animation-play-state: paused }
+@keyframes category-scatter-clock { to { stroke-dasharray: 1 1 } }
+.category-scatter-frame:is([data-playing=true], :has(:focus-visible)) span { transform: scale(.9259) }
+.category-scatter-frame:is([data-playing=true], :has(:focus-visible)) .category-scatter-ring { transform: scale(.9259) rotate(-90deg) }
+.category-scatter-frame button:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px }
+
+.category-scatter-label { position: absolute; inset: 58.5px 0 auto; margin: 0; font-size: 15px; line-height: 22px; letter-spacing: .01em; text-align: center; color: var(--ink-soft) }
+.category-scatter-list { position: absolute; inset: 88px 0 auto; display: flex; padding: 4px 50%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none }
+.category-scatter-list::-webkit-scrollbar { display: none }
+.category-scatter-list button { flex: none; padding: 0 16px; border: 0; border-radius: 8px; background: none; cursor: pointer; font: 400 22px/28px var(--display); letter-spacing: .02em; white-space: nowrap; color: var(--ink-off); scroll-snap-align: center; transition: color 200ms cubic-bezier(.4, 0, .2, 1) }
+.category-scatter-list button[aria-selected=true] { color: var(--ink) }
+.category-scatter :is(.category-scatter-list button, a):focus-visible { outline: 2px solid var(--ink); outline-offset: -2px }
+
+/* All texts share one place and one middle line */
+.category-scatter-texts { position: absolute; left: 50%; top: 557px; display: grid; align-items: center; width: min(384px, 100% - 40px); transform: translate(-50%, -50%); text-align: center }
+.category-scatter-texts > div { grid-area: 1 / 1; opacity: 0 }
+.category-scatter-texts > div[data-on=true] { opacity: 1; transition: opacity 1000ms cubic-bezier(.4, 0, .2, 1) }
+.category-scatter-texts p { margin: 0 0 20px; font-size: 13px; line-height: 18px; letter-spacing: .01em; color: var(--ink-soft); text-wrap: balance }
+.category-scatter-texts b { font-weight: 400; color: var(--ink) }
+.category-scatter-texts a { display: inline-block; margin-inline: 4px; padding: 7.5px 14px; border-radius: 99px; background: var(--button); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: var(--ink); font-size: 14px; line-height: 21px; text-decoration: none; transition: background-color 150ms }
+.category-scatter-texts a + a { margin-left: 4px }
+
+@media (hover: hover) and (pointer: fine) {
+  .category-scatter-frame:hover span { transform: scale(.9259) }
+  .category-scatter-frame:hover .category-scatter-ring { transform: scale(.9259) rotate(-90deg) }
+  .category-scatter-list button:not([aria-selected=true]):hover { color: var(--ink-hover) }
+  .category-scatter-texts a:hover { background: rgb(255 255 255 / .2) }
+}
+
+@container (min-width: 1000px) {
+  .category-scatter-stage { height: var(--tall) }
+  .category-scatter-frame { --push-x: var(--wide-x); --push-y: var(--wide-y) }
+  .category-scatter-frame:nth-child(1) { --move: 1; --size: .765; --x: calc(9.58% - 31px); --y: 34.6px }
+  .category-scatter-frame:nth-child(2) { --move: .8; --size: .631; --x: calc(45.45% - 367px); --y: 507px }
+  .category-scatter-frame:nth-child(3) { --size: .765; --x: calc(89% - 149px); --y: 431px }
+  .category-scatter-frame:nth-child(4) { --move: .72; --size: .561; --x: calc(58.38% + 173px); --y: 58px; display: block }
+  .category-scatter-label { top: 141px }
+  .category-scatter-list { inset: 177.5px auto auto 50%; flex-direction: column; align-items: center; padding: 0; overflow: visible; transform: translateX(-50%) }
+  .category-scatter-list button { padding: 0 8px; font-size: 24px; line-height: 37px }
+  .category-scatter-texts { top: 658px }
+}
+@container (min-width: 1200px) {
+  .category-scatter-frame:nth-child(1) { --size: 1; --x: calc(9.58% - 38.5px); --y: 33.6px }
+  .category-scatter-frame:nth-child(2) { --size: .8235; --x: calc(45.45% - 412px); --y: 444px }
+  .category-scatter-frame:nth-child(3) { --size: 1; --x: calc(89% - 200px); --y: 360.4px }
+  .category-scatter-frame:nth-child(4) { --size: .735; --x: calc(58.38% + 165.2px); --y: 54.2px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .category-scatter-frame { transform: none; transition: none }
+  .category-scatter-frame img[data-new=true] { animation-duration: 1ms; animation-delay: 0s }
+  .category-scatter-frame button > *, .category-scatter-list button, .category-scatter-texts > div[data-on=true] { transition: none }
+}

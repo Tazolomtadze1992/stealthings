@@ -1,0 +1,39 @@
+/* Colours, corners and fonts sit at the top of ../ck-bento/shell.css. */
+.ck-code-card { --ck-code-spring: linear(0, 0.0224, 0.0794, 0.1581, 0.2486, 0.3435, 0.4375, 0.5269, 0.6093, 0.6833, 0.7484, 0.8044, 0.8518, 0.8911, 0.9231, 0.9487, 0.9688, 0.9841, 0.9954, 1.0036, 1.0091, 1.0125, 1.0144, 1.0151, 1.015, 1.0142, 1.0131, 1.0118, 1.0104, 1.0089, 1.0076, 1.0063, 1.0051, 1.0041, 1.0032, 1.0024, 1.0018, 1.0013, 1.0009, 1.0006, 1); }
+.ck-code { position: absolute; inset: 0 0 auto; isolation: isolate; height: 206px; overflow: hidden; padding-top: 24px; transform: scale(0.98); transition: transform 0.5s var(--ck-out-calm); }
+.ck-code-phone { width: 264px; height: 224px; margin: 0 auto; padding: 6px; border-radius: 44px; background: linear-gradient(rgb(255 255 255 / 0.05), rgb(255 255 255 / 0) 67.19%), var(--ck-raised); box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.05), 0 2px 5px 0 rgb(0 0 0 / 0.4); }
+.ck-code-screen { position: relative; height: 200px; overflow: hidden; padding: 12px 20px 0; border-radius: 38px; background: rgb(19 19 22 / 0.5); }
+
+.ck-code-lock { position: relative; z-index: 10; display: grid; place-items: center; width: 24px; height: 24px; margin: 0 auto; border-radius: 50%; background: var(--ck-page); box-shadow: 0 0 8px 1px rgb(var(--ck-light-rgb) / 0), 0 1px rgb(255 255 255 / 0.05), inset 0 1px rgb(255 255 255 / 0); transition: background 0.3s var(--ck-soft), box-shadow 0.3s var(--ck-soft); }
+.ck-code-lock svg { width: 16px; height: 16px; color: var(--ck-grey-500); transition: color 0.4s ease-out; }
+.ck-code-lock rect { fill: currentcolor; }
+.ck-code-lock path { fill: none; stroke: currentcolor; }
+.ck-code-lock-rim { color: rgb(255 255 255 / 0.4); translate: 0 1px; opacity: 0; transition: opacity 0.4s ease-out; }
+
+/* The message hangs above the screen, small, half see-through and a little blurred, until it drops in. */
+.ck-code-note {
+  position: absolute; inset: 48px 8px auto; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 16px; background: var(--ck-raised); box-shadow: 0 6px 12px rgb(19 19 22 / 0.6), inset 0 1px rgb(255 255 255 / 0.03);
+  opacity: 0.5; filter: blur(2px); transform: translateY(-104px) scale(0.9); transform-origin: top; transition: transform 0.3s var(--ck-soft), opacity 0.3s var(--ck-soft), filter 0.3s var(--ck-soft);
+}
+.ck-code-note > span { flex: none; width: 40px; height: 40px; border-radius: 10px; background: radial-gradient(circle at top, rgb(114 233 255 / 0.2), rgb(114 233 255 / 0)), var(--ck-grey-700); box-shadow: inset 0 1px rgb(255 255 255 / 0.05); }
+.ck-code-note svg { fill: var(--ck-light); filter: drop-shadow(0 0 5px rgb(var(--ck-light-rgb) / 0.45)); }
+.ck-code-note > div { min-width: 0; }
+.ck-code-note b { display: block; color: var(--ck-light); font-size: 10px; font-weight: 500; line-height: 16px; }
+.ck-code-note p { margin: 0; overflow: hidden; color: #d9d9de; font-size: 11px; line-height: 16px; letter-spacing: -0.01em; text-overflow: ellipsis; white-space: nowrap; }
+.ck-code-note em { color: #fff; font-style: normal; }
+
+.ck-code-apps { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 8px; margin-top: 24px; }
+.ck-code-apps > div { flex: none; width: 40px; color: #b7b8c2; font-size: 10px; font-weight: 500; line-height: 16px; text-align: center; }
+.ck-code-apps span { position: relative; display: block; width: 40px; height: 40px; margin-bottom: 6px; border-radius: 10px; background: var(--ck-raised); box-shadow: inset 0 1px rgb(255 255 255 / 0.05); }
+.ck-code-apps svg { filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.2)); }
+.ck-code-line { fill: none; stroke-width: 4.6; }
+.ck-code-apps i { position: absolute; left: -6px; top: -6px; z-index: 10; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: rgb(255 255 255 / 0.25); color: var(--ck-page); font: 600 10px/1 var(--ck-font); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transform: scale(0.75); transition: transform 0.5s var(--ck-out-calm), background 0.5s var(--ck-out-calm), box-shadow 0.5s var(--ck-out-calm); }
+.ck-code-fade { position: absolute; inset: 0; background: linear-gradient(to top, var(--ck-card), transparent); transition: transform 0.3s var(--ck-soft); }
+
+[data-on] .ck-code { transform: translateY(-32px); }
+[data-on] .ck-code-fade { transform: translateY(32px); }
+[data-on] .ck-code-lock { background: var(--ck-light); box-shadow: 0 0 8px 1px rgb(var(--ck-light-rgb) / 0.3), 0 1px rgb(255 255 255 / 0), inset 0 1px rgb(255 255 255 / 0.2); }
+[data-on] .ck-code-lock svg { color: #043048; }
+[data-on] .ck-code-lock-rim { opacity: 1; }
+[data-on] .ck-code-note { opacity: 1; filter: blur(0); transform: none; transition: transform 0.6s var(--ck-code-spring) 0.2s, opacity 0.6s var(--ck-code-spring) 0.2s, filter 0.6s ease-out 0.2s; }
+[data-on] .ck-code-apps i { background: var(--ck-light); box-shadow: 0 0 8px 1px rgb(var(--ck-light-rgb) / 0.3), inset 0 1px rgb(255 255 255 / 0.2); transform: none; }

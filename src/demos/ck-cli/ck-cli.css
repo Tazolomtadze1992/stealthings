@@ -1,0 +1,54 @@
+/* Re-dress it here. */
+.ck-cli-page, .ck-cli-card {
+  --ck-page: #131316;
+  --ck-card: #212126;
+  --ck-raised: #2f3037;
+  --ck-title: #fff;
+  --ck-text: #9394a1;
+  --ck-light: #5de3ff;
+  --ck-radius: 16px;
+  --ck-font: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --ck-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.ck-cli-page { width: 100%; max-width: calc(394.66px + 80px); padding: 40px; background: var(--ck-page); }
+@media (max-width: 500px) { .ck-cli-page { padding: 40px 24px; } }
+
+.ck-cli-card {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 280px; overflow: hidden;
+  border-radius: var(--ck-radius); background: var(--ck-card); font-family: var(--ck-font); text-align: left;
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.025), inset 0 0 0 1px rgb(255 255 255 / 0.025);
+}
+.ck-cli-words { position: relative; z-index: 20; flex: none; padding: 24px; }
+.ck-cli-words h3 { margin: 0; font-size: 13px; line-height: 24px; font-weight: 500; letter-spacing: -0.012em; color: var(--ck-title); }
+.ck-cli-words p { max-width: 376px; margin: 8px 0 0; font-size: 13px; line-height: 20px; letter-spacing: -0.004em; text-wrap: pretty; color: var(--ck-text); }
+.ck-cli-art { position: relative; z-index: 10; flex: auto; min-height: 160px; pointer-events: none; user-select: none; }
+.ck-cli-art *, .ck-cli-art *::before, .ck-cli-art *::after { box-sizing: border-box; }
+
+.ck-cli-scene { position: absolute; inset: 0; mask: linear-gradient(#000 60%, rgb(0 0 0 / 0.6) 75%, rgb(0 0 0 / 0.2) 90%, transparent); }
+.ck-cli-panel { position: absolute; z-index: 10; top: 0; left: 0; width: 75px; height: 145px; }
+.ck-cli-wires { position: absolute; z-index: 5; top: 24px; left: 73px; width: 239px; height: 105px; }
+.ck-cli-wires svg, .ck-cli-wires canvas { position: absolute; inset: 0; display: block; }
+.ck-cli-hub { position: absolute; z-index: 10; top: 32px; left: 50%; width: 90px; height: 90px; margin-left: -45px; }
+.ck-cli-plate { position: absolute; top: 8px; left: 10px; width: 70px; height: 70px; border: 3px solid #18181c; border-radius: 50%; background: linear-gradient(135deg, rgb(255 255 255 / 0.05), transparent 63%), var(--ck-raised); }
+.ck-cli-plate::before { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 2px 13px rgb(0 0 0 / 0.2), inset 0 1px 2px rgb(0 0 0 / 0.2), inset 0 0 4px rgb(19 19 22 / 0.5), inset 0 1px 1px rgb(255 255 255 / 0.05); }
+.ck-cli-light { position: absolute; top: 11px; left: 13px; width: 64px; height: 64px; overflow: hidden; border-radius: 50%; }
+.ck-cli-tint { position: absolute; inset: 0; background: radial-gradient(111.72% 100% at 50% 0%, rgb(118 237 255 / 0.2), rgb(118 237 255 / 0) 53.91%); }
+.ck-cli-gloss { position: absolute; inset: -28px; background: linear-gradient(to bottom right, rgb(255 255 255 / 0) 35%, rgb(255 255 255 / 0.1) 50%, rgb(255 255 255 / 0) 65%); mix-blend-mode: overlay; }
+.ck-cli-mark { position: absolute; top: 27px; left: 29px; width: 32px; height: 32px; overflow: visible; }
+.ck-cli-mark.is-lit { filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.35)) drop-shadow(0 0 4px rgb(107 231 255 / 0.4)) drop-shadow(0 0 4px rgb(107 231 255 / 0.3)); }
+.ck-cli-orbit { position: absolute; top: 25.6px; right: -140.8px; width: 256px; height: 248px; }
+.ck-cli-orbit > svg { position: absolute; top: 0; left: 0; border-radius: 50%; background: var(--ck-card); }
+.ck-cli-moon { position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(rgb(255 255 255 / 0.05), transparent 67%), var(--ck-raised); box-shadow: 0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); }
+.ck-cli-moon::before, .ck-cli-moon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05); mask: linear-gradient(to right, #fff, transparent); }
+.ck-cli-moon::after { box-shadow: inset 0 0 0 1px rgb(100 229 255 / 0.08); mask: linear-gradient(to left, #fff, transparent); }
+.ck-cli-moon svg { display: block; width: 20px; height: 20px; fill: #fff; }
+
+@media (max-width: 1023px) {
+  .ck-cli-wires { top: 44px; }
+  .ck-cli-hub { top: 56px; }
+  .ck-cli-orbit { top: 47.4px; right: -160px; }
+}
+
+/* In a gallery tile the page colour fills the whole frame. */
+[inert] .ck-cli-page { display: grid; place-items: center; max-width: none; height: 100%; padding: 0; }
+[inert] .ck-cli-page > .ck-cli-card { width: 394.66px; height: 280px; }

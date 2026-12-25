@@ -1,0 +1,85 @@
+.slice-hero {
+  --ink: #000;
+  --on-ink: #fff;
+  --surface: #fff;                 /* white button, answer bubbles */
+  --placeholder: #ebe8e4;          /* behind a photo that is still loading */
+  --corner: 16px;
+  --bubble-corner: 21px;
+  --display: "Inter Tight", "Inter", sans-serif;
+  --display-fit: .038em;           /* opens Inter Tight up to the width of their font, so lines break in the same places. 0 for your own font */
+  --text: "Inter", sans-serif;
+  --raised: 0 0 0 .5px rgb(0 0 0 / .125), 0 1px 1px rgb(0 0 0 / .04), 0 2px 4px rgb(0 0 0 / .04);
+  --side: 64px;                    /* page margin */
+  --move: 420ms cubic-bezier(.22, 1, .36, 1);
+  box-sizing: border-box; width: 100%; max-width: calc(1178px + 2 * var(--side)); padding: 64px var(--side); color: var(--ink); font: 400 15px/22px var(--text);
+}
+.slice-hero *, .slice-hero *::before, .slice-hero *::after { box-sizing: border-box }
+.slice-hero :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+
+/* Head. `text-box` cuts the empty room above capitals and below the baseline, as the original does. */
+.slice-hero-head { display: grid; grid-template-columns: minmax(0, 1fr) calc(41.667% - 25px); row-gap: 32px; margin-bottom: 40px; align-items: start }
+.slice-hero h2 { margin: 0; font: 400 44px/48px var(--display); letter-spacing: calc(-.02em + var(--display-fit)); text-wrap: balance; text-box: trim-both cap alphabetic }
+.slice-hero-head p { grid-area: 1 / 2 / 3; margin: 0; letter-spacing: .15px; text-box: trim-both cap alphabetic; text-wrap: pretty }
+.slice-hero-buttons { grid-column: 1; display: flex; gap: 8px }
+.slice-hero-buttons a { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 99px; background: var(--ink); color: var(--on-ink); font: 400 16px/24px var(--text); text-decoration: none; white-space: nowrap; transition: background-color 150ms, opacity 150ms }
+.slice-hero-buttons a[data-second] { background: var(--surface); color: var(--ink); box-shadow: var(--raised) }
+
+/* Photos. Each layer is as big as the open slice plus 16px on both sides (the row minus 384px). Inside transform and
+   clip-path 100% means the layer itself, so the width of the row is written from there: 100% + 384px. */
+.slice-hero-stage { position: relative; height: 600px }
+.slice-hero-row { position: absolute; inset: 0; overflow: hidden }
+.slice-hero-slide { --row: calc(100% + 384px); position: absolute; inset: 0 auto 0 0; width: calc(100% - 384px); background: var(--placeholder); transform: translateX(calc(var(--x) + var(--w) / 2 - 50%)); clip-path: inset(0 calc(50% - var(--w) / 2) round var(--corner)); transition: transform var(--move), clip-path var(--move) }
+.slice-hero-slide > img { width: 100%; height: 100%; object-fit: cover; user-select: none }
+
+/* Two layers that ride on the left and the right edge of the window, for the caption and the chat. */
+.slice-hero-left, .slice-hero-right { position: absolute; inset: 0; pointer-events: none; transition: transform var(--move) }
+.slice-hero-left { transform: translateX(calc(50% - var(--w) / 2)) }
+.slice-hero-right { transform: translateX(calc(var(--w) / 2 - 50%)) }
+
+.slice-hero-caption { position: absolute; top: 20px; left: 20px; display: flex; gap: 8px; color: #fff; font-weight: 500; letter-spacing: .15px; text-decoration: none; opacity: 0; transition: opacity 300ms cubic-bezier(.4, 0, .2, 1) }
+.slice-hero-caption::before { content: ''; position: absolute; z-index: -1; inset: -20px -64px -56px -20px; width: 484px; height: 112px; background: radial-gradient(farthest-side at top left, rgb(0 0 0 / .6), transparent) }
+.slice-hero-slide[data-open] .slice-hero-caption { opacity: 1; pointer-events: auto; transition-delay: 450ms } /* waits for the photo */
+.slice-hero-slide:not([data-open]) .slice-hero-caption { visibility: hidden; transition: opacity 300ms cubic-bezier(.4, 0, .2, 1), visibility 0s 300ms }
+.slice-hero-caption:focus-visible { outline-color: #fff; border-radius: 4px }
+.slice-hero-caption svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round }
+.slice-hero-caption small { display: flex; align-items: center; gap: 6px; font: 400 14px/21px var(--text); letter-spacing: .14px; opacity: .8 }
+
+.slice-hero-chat { position: absolute; right: 20px; bottom: 20px; width: 308px }
+.slice-hero-line { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start }
+.slice-hero-line[data-me] { align-items: flex-end }
+.slice-hero-line:nth-last-child(n + 5) { display: none }
+.slice-hero-line p { flex: none; margin: 8px 0 0; max-width: 277px; padding: 8.5px 14px; border-radius: 7px var(--bubble-corner) var(--bubble-corner); background: var(--surface); box-shadow: var(--raised); color: var(--ink); font: 400 14px/21px var(--text); letter-spacing: .14px; transform-origin: 0 100% }
+.slice-hero-line[data-me] p { max-width: 240px; border-radius: var(--bubble-corner) 7px var(--bubble-corner) var(--bubble-corner); background: rgb(255 255 255 / .25); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1); backdrop-filter: blur(12px); color: #fff; font-weight: 500; transform-origin: 100% 100% }
+
+/* The click areas jump at once. They reach 4px into the gaps, so there is no dead strip between slices. */
+.slice-hero-hits button { --row: 100%; position: absolute; top: 0; bottom: 0; left: calc(var(--x) - 4px); width: calc(var(--w) + 8px); padding: 0; border: 0; background: none; cursor: pointer }
+.slice-hero-hits button[aria-expanded='true'] { pointer-events: none }
+.slice-hero .slice-hero-hits button:focus-visible { outline: none } /* the ring goes round the photo, not round the 4px extra */
+.slice-hero-hits button:focus-visible::after { content: ''; position: absolute; inset: 0 4px; border-radius: var(--corner); outline: 2px solid var(--ink); outline-offset: 2px }
+
+@media (max-width: 1023px) {
+  .slice-hero { --side: 40px }
+  .slice-hero-head { grid-template-columns: minmax(0, 655px); row-gap: 32px }
+  .slice-hero-head p { grid-area: auto }
+  .slice-hero h2 { margin-bottom: -4px } /* 28px to the text */
+  /* Swipe row: 90% wide, so the next photo peeks in. It runs to both edges of the screen. */
+  .slice-hero-stage { height: auto; margin-inline: calc(-1 * var(--side)) }
+  .slice-hero-row { position: static; display: flex; gap: 12px; padding-inline: var(--side); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); overscroll-behavior-x: contain; scrollbar-width: none }
+  .slice-hero-row::-webkit-scrollbar { display: none }
+  .slice-hero-slide { position: relative; inset: auto; flex: none; width: min(90%, 760px); aspect-ratio: 760 / 600; border-radius: var(--corner); overflow: hidden; scroll-snap-align: start; transform: none; clip-path: none }
+  .slice-hero-left, .slice-hero-right { transform: none }
+  .slice-hero-hits { display: none }
+}
+@media (max-width: 639px) {
+  .slice-hero { --side: 20px; --corner: 12px; padding-block: 48px }
+  .slice-hero-head { margin-bottom: 24px }
+  .slice-hero h2 { font-size: 36px; line-height: 42px }
+  .slice-hero-row { gap: 8px }
+  .slice-hero-slide { aspect-ratio: 1 }
+  .slice-hero-left { display: none }
+  .slice-hero-chat { right: 16px; bottom: 16px; width: calc(100% - 88px) }
+  .slice-hero-line:nth-last-child(n + 3) { display: none }
+  .slice-hero-line p { max-width: 100% }
+  .slice-hero-line[data-me] p { max-width: 90% }
+}
+@media (prefers-reduced-motion: reduce) { .slice-hero * { transition: none !important } }

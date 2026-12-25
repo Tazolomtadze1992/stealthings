@@ -1,0 +1,57 @@
+.globe-card {
+  --globe-bg: #0e0f11;
+  --globe-box: #1d1e20;
+  --globe-hover: #28292b;
+  --globe-text: #f4f4f5;
+  --globe-soft: #77787c;
+  --globe-ok: #30b566;
+  --globe-radius: 30px;
+  --globe-font: 'Inter', system-ui, sans-serif;
+  position: relative; width: 320px; height: 320px; max-width: 100%; overflow: hidden; border-radius: var(--globe-radius);
+  background: var(--globe-bg); color: var(--globe-text); font-family: var(--globe-font); font-variant-numeric: tabular-nums; user-select: none;
+}
+.globe-card button { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.globe-card button:focus-visible { box-shadow: inset 0 0 0 2px #6f95ff; }
+.globe-card-globe { position: absolute; inset: 0; width: 320px; height: 320px; pointer-events: none; }
+.globe-card-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.globe-card-title { position: absolute; left: 21px; top: 21px; display: flex; align-items: center; gap: 8px; height: 22px; font-size: 16px; font-weight: 500; letter-spacing: 0.01em; }
+.globe-card-sub { position: absolute; left: 21px; top: 45px; height: 20px; font-size: 13.5px; line-height: 20px; letter-spacing: 0.015em; color: var(--globe-soft); }
+.globe-card-wipe { display: inline-grid; white-space: pre; }
+.globe-card-line { grid-area: 1 / 1; }
+.globe-card-letter { display: inline-block; white-space: pre; }
+.globe-card-flag { flex: none; border-radius: 3.5px; }
+.globe-card-title .globe-card-flag { animation: globe-card-flag 0.3s ease-out; }
+@keyframes globe-card-flag { from { opacity: 0; } }
+
+.globe-card .globe-card-power {
+  position: absolute; right: 21px; top: 21px; display: grid; place-items: center; width: 64px; height: 39px; border-radius: 20px;
+  background: #242527; color: #e4e4e6; transition: background 0.22s ease-out, color 0.22s ease-out, transform 0.16s ease-out;
+}
+.globe-card .globe-card-power:active { transform: scale(0.96); }
+.globe-card[data-phase='on'] .globe-card-power { background: #fff; color: #1b1c1e; }
+.globe-card[data-phase='search'] .globe-card-power svg { animation: globe-card-wait 0.95s ease-in-out infinite; }
+@keyframes globe-card-wait { 0%, 78%, 100% { opacity: 1; } 35% { opacity: 0.38; } }
+
+.globe-card-box { position: absolute; overflow: hidden; background: var(--globe-box); }
+.globe-card .globe-card-pill { position: absolute; left: 0; top: 0; display: flex; align-items: center; height: 30px; padding: 0 14px 0 12px; border-radius: 15px; font-size: 12.5px; white-space: nowrap; transition: opacity 0.18s 0.26s; }
+.globe-card-where { font-weight: 600; margin-right: 14px; }
+.globe-card[data-phase='on'] .globe-card-where { font-weight: 500; color: var(--globe-ok); }
+.globe-card-ping { color: var(--globe-soft); letter-spacing: 0.02em; }
+.globe-card-pill svg { margin-left: 12px; color: #8b8c90; }
+.globe-card-box[data-open='true'] .globe-card-pill { opacity: 0; pointer-events: none; transition: none; }
+
+.globe-card-list { position: absolute; left: 0; top: 0; display: grid; gap: 1px; width: 302px; padding: 7px 8px; }
+.globe-card-list button { display: flex; align-items: center; height: 44px; padding: 0 12.5px; border-radius: 13px; font-size: 14.5px; text-align: left; opacity: 0; transition: background 0.12s; }
+.globe-card-list .globe-card-flag { margin-right: 11px; }
+.globe-card-list .globe-card-ping { margin-left: auto; font-size: 13.5px; }
+.globe-card-tick { margin-left: 13px; color: #3fae72; }
+.globe-card-box[data-open='true'] .globe-card-list button { opacity: 1; transition: background 0.12s, opacity 0.22s calc(0.12s + var(--i) * 0.035s) ease-out; }
+.globe-card-list button:focus-visible { background: var(--globe-hover); }
+@media (hover: hover) {
+  .globe-card-list button:hover { background: var(--globe-hover); }
+  .globe-card:not([data-phase='on']) .globe-card-power:hover { background: #2b2c2f; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .globe-card *, .globe-card-box[data-open='true'] .globe-card-list button { animation: none !important; transition-delay: 0s !important; transition-duration: 0.1s !important; }
+}

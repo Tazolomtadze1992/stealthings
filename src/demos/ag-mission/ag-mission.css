@@ -1,0 +1,33 @@
+.ag-mission {
+  --agm-bg: #fff;
+  --agm-ink: #26262b;
+  --agm-blue: #285df5;
+  --agm-text: #4d4e57;
+  --agm-rule: rgb(58 58 64 / 0.1);
+  --agm-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --agm-font: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --agm-side: 88px;          /* page edge to the two vertical lines */
+
+  container-type: inline-size;
+  width: 100%;
+  max-width: 1440px;
+  background: var(--agm-bg);
+  font-family: var(--agm-font);
+}
+.ag-mission * { box-sizing: border-box; margin: 0; }
+.ag-mission__hero { position: relative; height: 600px; overflow: hidden; }
+.ag-mission__hero::before, .ag-mission__hero::after { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; width: 1px; background: var(--agm-rule); }
+.ag-mission__hero::before { left: var(--agm-side); }
+.ag-mission__hero::after { right: var(--agm-side); }
+.ag-mission canvas { position: absolute; top: 0; left: var(--agm-side); width: calc(100% - 2 * var(--agm-side)); height: 100%; }
+.ag-mission__text { position: absolute; right: 24px; bottom: 64px; left: 24px; max-width: 437px; margin: 0 auto; text-align: center; }
+.ag-mission h1 { color: var(--agm-ink); font: 500 56px/56px var(--agm-display); letter-spacing: -1.96px; }
+.ag-mission h1 span { display: block; color: var(--agm-blue); }
+.ag-mission p { text-wrap: balance; margin-top: 24px; color: var(--agm-text); font-size: 17px; line-height: 26px; letter-spacing: -0.255px; }
+
+@container (max-width: 1279px) { .ag-mission__hero { --agm-side: 16px; } }
+@container (max-width: 767px) {
+  .ag-mission__hero { --agm-side: 8px; height: 480px; }
+  .ag-mission h1 { font-size: clamp(34px, calc(26px + 3cqw), 44px); line-height: 1.08; }
+  .ag-mission p { font-size: 14px; line-height: 24px; letter-spacing: -0.14px; }
+}

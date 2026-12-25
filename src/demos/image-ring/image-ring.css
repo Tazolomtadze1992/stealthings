@@ -1,0 +1,43 @@
+/* Image ring: the dark hero. Layout switches on the stage's own width, so it also works inside a zoomed tile. */
+.image-ring {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: 1280px;
+  border-radius: 16px;
+  background: #0c0a09;
+  color: #fff;
+}
+.image-ring-inner { position: relative; display: flex; flex-direction: column; gap: 48px; padding: 64px 20px; }
+.image-ring-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 36px;
+  line-height: 42px;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  text-box: trim-both cap alphabetic;
+}
+.image-ring-title span { position: relative; display: block; color: #d6d3d1; }
+/* A soft patch of background behind the second line, so far-side cards never sit under the words. */
+.image-ring-title i {
+  position: absolute;
+  inset: -48px;
+  z-index: -1;
+  pointer-events: none;
+  background: #0c0a09;
+  mask-image: linear-gradient(to right, transparent, black 3rem, black calc(100% - 3rem), transparent), linear-gradient(to bottom, transparent, black 3rem, black calc(100% - 3rem), transparent);
+  mask-composite: intersect;
+}
+.image-ring-orbit { position: relative; width: 100%; margin: 0 auto; aspect-ratio: 694 / 537; }
+.image-ring-box { position: relative; width: 100%; height: 100%; user-select: none; cursor: grab; outline: none; }
+.image-ring-box[data-dragging] { cursor: grabbing; }
+.image-ring-box:focus-visible { outline: 2px solid rgb(255 255 255 / 0.7); outline-offset: 8px; border-radius: 12px; }
+
+@container (min-width: 900px) {
+  .image-ring-inner { min-height: 672px; justify-content: center; padding: 96px 64px; }
+  .image-ring-title { max-width: 542px; font-size: 44px; line-height: 48px; }
+  .image-ring-orbit { position: absolute; right: 104px; top: 50%; width: calc((100% - 128px) * 0.6); margin: 0; transform: translateY(-50%); }
+}

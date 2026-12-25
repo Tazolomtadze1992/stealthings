@@ -1,0 +1,48 @@
+.card-freeze {
+  --card-freeze-back: #0d0d0d;
+  --card-freeze-blue: #1b3be0;
+  --card-freeze-light: #8fb2ff;
+  --card-freeze-round: 12px;
+  --card-freeze-btn: #ececec;
+  position: relative; width: min(360px, 100%); padding: 28px 0 30px; background: var(--card-freeze-back); border-radius: 24px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; color: #fff; font-family: 'Inter', system-ui, sans-serif; text-align: center; user-select: none; -webkit-user-select: none;
+}
+.card-freeze p { margin: 0; }
+.card-freeze-card {
+  position: relative; display: block; width: 320px; max-width: calc(100% - 40px); aspect-ratio: 320 / 203; border: 0; padding: 0; border-radius: var(--card-freeze-round); overflow: hidden;
+  background: var(--card-freeze-blue); color: #fff; font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; outline: none;
+}
+.card-freeze-card[aria-disabled='true'] { cursor: default; }
+.card-freeze-card:focus-visible, .card-freeze-btn:focus-visible { box-shadow: 0 0 0 2px var(--card-freeze-back), 0 0 0 4px #fff; }
+/* Card art: two soft bands of light, seen through a grid of dots (halftone). */
+.card-freeze-art { position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 90% at 108% -18%, transparent 46%, rgb(160 190 255 / 0.9) 47%, rgb(120 150 255 / 0.25) 62%, transparent 63%),
+    radial-gradient(150% 120% at 118% -30%, transparent 58%, rgb(150 180 255 / 0.75) 59%, rgb(90 120 255 / 0.1) 80%, transparent 81%),
+    linear-gradient(200deg, #2a4cf0, #1631c9 70%);
+}
+.card-freeze-art::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, var(--card-freeze-blue) 0.9px, transparent 1.2px) 0 0 / 4px 4px; opacity: 0.55; mask-image: linear-gradient(250deg, #000 20%, transparent 75%); }
+.card-freeze-bank { position: absolute; left: 20px; top: 22px; font-size: 16px; font-weight: 500; letter-spacing: -0.2px; }
+.card-freeze-chip { position: absolute; left: 30px; top: 72px; width: 38px; height: 30px; border-radius: 7px; background: linear-gradient(135deg, #f1f1f1, #c9cdd6); }
+.card-freeze-chip i { position: absolute; inset: 7px 9px; border: 1px solid rgb(0 0 0 / 0.22); border-radius: 3px; box-shadow: -9px 0 0 -8px rgb(0 0 0 / 0.3); }
+.card-freeze-wave { position: absolute; left: 82px; top: 80px; opacity: 0.85; }
+.card-freeze-num { position: absolute; left: 20px; top: 136px; font-size: 15px; font-weight: 500; letter-spacing: 1.2px; }
+.card-freeze-num small { margin-left: 12px; font-size: 10.5px; letter-spacing: 0.6px; }
+.card-freeze-holder { position: absolute; left: 20px; top: 166px; font-size: 10.5px; font-weight: 500; }
+.card-freeze-mark { position: absolute; right: 18px; bottom: 16px; font-size: 21px; font-weight: 500; font-style: italic; letter-spacing: -0.5px; -webkit-text-stroke: 0.8px #fff; transform: skewX(-8deg); }
+.card-freeze-ice { position: absolute; left: 50%; top: 0; width: 360px; height: 100%; margin-left: -180px; pointer-events: none; }
+
+.card-freeze-title { margin-top: 30px !important; font-size: 15px; line-height: 20px; font-weight: 500; -webkit-text-stroke: 0.3px #fff; }
+.card-freeze-hint { display: grid; margin-top: 3px !important; font-size: 12px; line-height: 17px; color: #9a9a9a; }
+.card-freeze-hint span, .card-freeze-btn span { grid-area: 1 / 1; opacity: 0; filter: blur(5px); transition: opacity 0.22s ease, filter 0.22s ease; }
+.card-freeze-hint span[data-on='true'], .card-freeze-btn span[data-on='true'] { opacity: 1; filter: blur(0); }
+.card-freeze-btn {
+  position: relative; display: grid; place-items: center; width: 126px; height: 38px; margin-top: 18px; border: 0; padding: 0; border-radius: 19px; background: var(--card-freeze-btn); color: #111;
+  font: 500 13px/1 'Inter', system-ui, sans-serif; cursor: pointer; outline: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform 0.15s ease;
+}
+.card-freeze-btn:active { transform: scale(0.97); }
+.card-freeze-btn span { display: inline-flex; align-items: center; gap: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .card-freeze-hint span, .card-freeze-btn span { filter: none !important; transition: opacity 0.15s ease; }
+  .card-freeze-btn { transition: none; }
+}

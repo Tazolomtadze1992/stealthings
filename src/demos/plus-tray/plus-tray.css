@@ -1,0 +1,58 @@
+.plus-tray {
+  --yellow: #e5f222; --yellow-back: #e7f24e; --menu: #fefdfd; --ink: #1b1b1a; --dim: #85847f; --hair: #ececea; --chip: #efeeed; --home: #efefed;
+  --corner: 56px; --corner-card: 16px; --font: 'Inter', sans-serif; --out: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative; display: grid; justify-items: center; width: 100%; max-width: 780px; height: 640px; overflow: clip; border-radius: 24px;
+  background: linear-gradient(125deg, #f8f8f6 35%, #e4e4e2 65%, #b1b1af); color: var(--ink); font: 400 15px/20px var(--font);
+}
+.plus-tray-phone {
+  position: absolute; bottom: 38px; width: 404px; max-width: 100%; height: 612px; overflow: hidden; border: 7px solid #0b0b0b; border-top: 0; border-radius: 0 0 var(--corner) var(--corner);
+  background: #fdfdfc; box-shadow: 0 0 0 2px #9c9c9a, 0 0 0 4px #dcdcda, 6px 14px 30px rgb(0 0 0 / 0.22); -webkit-tap-highlight-color: transparent;
+}
+.plus-tray svg { display: inline-block; flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; vertical-align: -4px; }
+.plus-tray .plus-tray-full { fill: currentColor; stroke: none; }
+.plus-tray b { font-weight: 500; }
+
+/* The page behind */
+.plus-tray-page { position: absolute; inset: auto 16px -24px; }
+.plus-tray h3 { margin: 30px 0 11px; font-size: 14.5px; font-weight: 500; line-height: 20px; }
+.plus-tray section { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 12px 13px; margin-bottom: 12px; padding: 13px 12px 11px; border: 1px solid var(--hair); border-radius: var(--corner-card); background: #fefefd; box-shadow: 0 1px 3px rgb(0 0 0 / 0.02); }
+.plus-tray section > i { display: grid; place-items: center; width: 28px; height: 28px; margin-top: 5px; border-radius: 50%; color: #fff; font-size: 13px; font-style: normal; font-weight: 500; }
+.plus-tray section > i svg { color: #8a8a88; }
+.plus-tray section b, .plus-tray section div > span { display: block; }
+.plus-tray section div > span { color: var(--dim); font-size: 13.5px; }
+.plus-tray section > p { grid-column: 1 / -1; margin: 0; padding: 11px; border: 1px solid var(--hair); border-radius: 11px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); text-align: center; font-weight: 500; }
+.plus-tray section.plus-tray-wallet { grid-template-columns: 1fr auto auto; gap: 5px; }
+
+/* Tab bar: it stands on the page without a background of its own, as in the original */
+.plus-tray-nav { position: absolute; inset: auto 0 20px 25px; display: flex; gap: 0; height: 47px; transition: opacity 0.15s 0.08s; }
+.plus-tray-nav::before { content: ''; position: absolute; inset: -16px 0 -20px -25px; background: linear-gradient(transparent, rgb(253 253 252 / 0.86) 50%); }
+.plus-tray-nav[data-away] { opacity: 0; transition-delay: 0s; }
+.plus-tray-nav span { position: relative; display: grid; place-items: center; width: 92px; border-radius: 24px; color: #5d5d5b; }
+.plus-tray-nav [data-on] { background: var(--home); color: #2b2b2a; }
+.plus-tray-nav svg { width: 20px; height: 20px; }
+
+/* Button and menu are this one box. Only its bottom right corner is fixed. */
+.plus-tray-box {
+  position: absolute; right: 18px; bottom: 17px; overflow: hidden; background: var(--yellow);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.02), 0 2px 8px rgb(0 0 0 / 0.07);
+  transition: background-color 0.07s linear, box-shadow 0.2s, scale 0.25s var(--out);
+}
+.plus-tray-box[data-open] { background: var(--menu); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.035), 0 12px 36px rgb(0 0 0 / 0.11), 0 2px 8px rgb(0 0 0 / 0.04); transition-duration: 0.11s, 0.2s, 0.25s; }
+.plus-tray-box:not([data-open]):active { scale: 0.93; transition-duration: 0.07s, 0.2s, 0.1s; }
+.plus-tray-box button { cursor: pointer; outline: none; color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; }
+.plus-tray-plus { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 27px; transition: opacity 0.14s 0.1s, filter 0.14s 0.1s; touch-action: manipulation; }
+[data-open] > .plus-tray-plus { opacity: 0; filter: blur(4px); pointer-events: none; transition: opacity 0.06s, filter 0.06s; }
+.plus-tray-plus:focus-visible { box-shadow: inset 0 0 0 2px var(--ink); }
+.plus-tray-rows { position: absolute; right: 0; bottom: 0; width: 242px; height: 318px; padding: 16px 8px 0; transform-origin: 100% 100%; opacity: 0; filter: blur(9px); transform: scale(0.88); transition: opacity 0.05s, filter 0.05s, transform 0s 0.05s; }
+[data-open] > .plus-tray-rows { opacity: 1; filter: none; transform: none; transition: opacity 0.2s ease-out 0.03s, filter 0.36s ease-out, transform 0.36s var(--out); }
+.plus-tray-rows button { display: flex; align-items: center; gap: 12px; width: 100%; height: 57px; padding: 0 7px; border-radius: 20px; text-align: left; font-size: 15.5px; font-weight: 500; transition: background-color 0.12s; }
+.plus-tray-rows i { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 50%; background: var(--chip); }
+.plus-tray-rows button:active, .plus-tray-rows button:focus-visible { background: #f5f4f3; }
+.plus-tray-rows button:focus-visible { box-shadow: inset 0 0 0 1.5px #b9b9b5; }
+@media (hover: hover) { .plus-tray-rows button:hover { background: #f7f6f5; } }
+
+@media (max-width: 420px) { .plus-tray { height: 600px; border-radius: 0; } .plus-tray-phone { bottom: 0; border: 0; border-radius: 0; box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .plus-tray-box, .plus-tray-box[data-open] { transition: none; }
+  .plus-tray-box .plus-tray-rows, [data-open] > .plus-tray-rows { filter: none; transform: none; transition: opacity 0.15s; }
+}

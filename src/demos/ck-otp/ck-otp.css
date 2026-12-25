@@ -1,0 +1,22 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap");
+/* Colours, corners and fonts sit at the top of ../ck-bento/shell.css. Here: the keys. */
+.ck-otp-card { --ck-otp-fill: #24333c; --ck-otp-round: 6px; }
+.ck-otp { position: absolute; left: 50%; top: 50%; width: 252px; height: 40px; margin: -20px 0 0 -126px; }
+.ck-otp-row { position: absolute; inset: 0; display: flex; gap: 12px; }
+.ck-otp-row > span { display: grid; place-items: center; width: 32px; height: 40px; }
+.ck-otp-row > .ck-otp-key {
+  border-radius: var(--ck-otp-round); background: var(--ck-page);
+  box-shadow: 0 10px 19px 4px rgb(0 0 0 / 0.16), 0 -10px 16px -4px rgb(255 255 255 / 0.04), 0 0 0 1px rgb(255 255 255 / 0.01), 0 1px 0 0 rgb(255 255 255 / 0.02);
+}
+.ck-otp-pass { position: absolute; inset: 0; }
+.ck-otp-pass b { position: relative; z-index: 20; color: #fff; font: 500 16px/24px var(--ck-mono); opacity: 0; transform: scale(0.1); }
+/* The lit fill and the caret only show inside the six keys, so between two keys they disappear for a moment. */
+.ck-otp-inside {
+  position: absolute; inset: 0;
+  clip-path: path("M6 0h20a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6h-20a6 6 0 0 1-6-6v-28a6 6 0 0 1 6-6ZM50 0h20a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6h-20a6 6 0 0 1-6-6v-28a6 6 0 0 1 6-6ZM94 0h20a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6h-20a6 6 0 0 1-6-6v-28a6 6 0 0 1 6-6ZM138 0h20a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6h-20a6 6 0 0 1-6-6v-28a6 6 0 0 1 6-6ZM182 0h20a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6h-20a6 6 0 0 1-6-6v-28a6 6 0 0 1 6-6ZM226 0h20a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6h-20a6 6 0 0 1-6-6v-28a6 6 0 0 1 6-6Z");
+}
+.ck-otp-inside [data-fill] { position: absolute; left: 0; top: 0; width: 32px; height: 40px; border-radius: var(--ck-otp-round); background: var(--ck-otp-fill); opacity: 0; }
+.ck-otp-inside [data-caret] { position: absolute; left: 6px; bottom: 5px; width: 20px; height: 1px; background: rgb(93 227 255 / 0.4); box-shadow: 0 0 4px rgb(var(--ck-light-rgb) / 0.4); transform-origin: 50% -14px; opacity: 0; }
+.ck-otp-frame { position: absolute; left: 0; top: 0; width: 32px; height: 40px; border-radius: var(--ck-otp-round); box-shadow: inset 0 0 0 1px var(--ck-light), 0 0 4px 2px rgb(var(--ck-light-rgb) / 0.2); opacity: 0; }
+.ck-otp-still b { transform: none; transition: opacity 0.2s; }
+.ck-otp-still[data-on] b { opacity: 1; }

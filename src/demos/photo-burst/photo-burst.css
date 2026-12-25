@@ -1,0 +1,82 @@
+.photo-burst {
+  --pb-back: #111;
+  --pb-panel: #050505;
+  --pb-round: 14px;
+  --pb-card-round: 11px;
+  --pb-card: 197px;
+  --pb-font: 'Inter', system-ui, sans-serif;
+
+  position: relative; width: 100%; max-width: 1120px; height: 728px; overflow: hidden; background: var(--pb-back); color: #fff; font-family: var(--pb-font); container-type: inline-size;
+}
+.photo-burst-panel { position: absolute; inset: 61px 5.6%; overflow: hidden; border-radius: var(--pb-round); background: var(--pb-panel); }
+.photo-burst canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.photo-burst[data-asked] canvas { filter: grayscale(0.9) brightness(0.17); transition: filter 0.6s cubic-bezier(0.3, 0.6, 0.4, 1); }
+.photo-burst-veil { position: absolute; inset: 0; background: radial-gradient(60% 70% at 50% 50%, #0006, #0000), linear-gradient(#0000 55%, #000a); opacity: 0; }
+.photo-burst[data-asked] .photo-burst-veil { opacity: 1; transition: opacity 0.6s; }
+
+/* The question. Everything comes in from a blur, one after the other. */
+.photo-burst-ask { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; visibility: hidden; }
+.photo-burst-ask > *, .photo-burst-cards > * { opacity: 0; filter: blur(14px); transform: translateY(6px); }
+.photo-burst[data-asked] .photo-burst-ask { visibility: visible; }
+.photo-burst[data-asked] .photo-burst-ask > *, .photo-burst[data-asked] .photo-burst-cards > * {
+  opacity: 1; filter: blur(0); transform: none; transition: opacity 0.34s ease-out, filter 0.38s ease-out, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: calc(var(--at, 0) * 1ms);
+}
+.photo-burst .photo-burst-cards { opacity: 1; filter: none; transform: none; }
+
+.photo-burst-steps { display: flex; gap: 4px; height: 3px; margin-top: 25px; }
+.photo-burst-steps i { width: 9px; border-radius: 2px; background: #fff3; }
+.photo-burst-steps i:first-child { width: 13px; background: #fff; }
+.photo-burst-title { margin: 81px 0 0; font-size: 29px; line-height: 36px; font-weight: 500; letter-spacing: -0.8px; text-align: center; text-wrap: balance; }
+.photo-burst-sub { margin: 8px 0 0; color: #ffffff94; font-size: 13px; line-height: 18px; text-align: center; }
+
+.photo-burst-cards { display: flex; gap: 13px; margin-top: 20px; }
+.photo-burst-enter { width: var(--pb-card); }
+.photo-burst-card {
+  position: relative; display: block; width: 100%; height: 259px; padding: 0; overflow: hidden; border: 0; border-radius: var(--pb-card-round); outline: none; cursor: pointer; text-align: left;
+  color: #fff; background: var(--pb-art); box-shadow: 0 0 0 0 #fff; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease-out; -webkit-tap-highlight-color: transparent;
+}
+.photo-burst-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff1f; }
+.photo-burst-card[aria-checked='true'] { transform: scale(1.03); box-shadow: 0 0 0 2px #fff; }
+.photo-burst-card:focus-visible { box-shadow: 0 0 0 2px #000, 0 0 0 4px #ffffffb3; }
+.photo-burst-card[aria-checked='true']:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000, 0 0 0 6px #ffffffb3; }
+.photo-burst-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo-burst-shade { position: absolute; inset: 0; background: var(--pb-shade); }
+
+.photo-burst-tick { position: absolute; top: 11px; right: 11px; display: grid; place-items: center; width: 14px; height: 14px; box-sizing: border-box; border: 1.3px solid #ffffff8c; border-radius: 50%; transition: background 0.18s, border-color 0.18s; }
+.photo-burst-tick path { fill: none; stroke: #0a0a0a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.2s 0.06s ease-out; }
+[aria-checked='true'] .photo-burst-tick { background: #fff; border-color: #fff; }
+[aria-checked='true'] .photo-burst-tick path { stroke-dashoffset: 0; }
+
+.photo-burst-words { position: absolute; inset: auto 15px 14px; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.photo-burst-words svg { display: block; width: 19px; height: 19px; margin-bottom: 9px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.photo-burst-name { display: block; font-size: 13.5px; line-height: 18px; font-weight: 500; letter-spacing: -0.1px; }
+.photo-burst-more { position: absolute; top: 100%; left: 0; right: 0; padding-top: 3px; color: #ffffffa8; font-size: 10.5px; line-height: 14px; opacity: 0; filter: blur(4px); transition: opacity 0.22s ease-out, filter 0.28s ease-out; }
+.photo-burst-card[aria-checked='true'] .photo-burst-words, .photo-burst-card:focus-visible .photo-burst-words, .photo-burst-card[data-point] .photo-burst-words { transform: translateY(-31px); }
+.photo-burst-card[aria-checked='true'] .photo-burst-more, .photo-burst-card:focus-visible .photo-burst-more, .photo-burst-card[data-point] .photo-burst-more { opacity: 1; filter: none; }
+
+.photo-burst-go { width: 232px; height: 36px; margin-top: 19px; padding: 0; border: 0; border-radius: 18px; outline: none; color: #0a0a0a; font: 500 12px/36px var(--pb-font); }
+.photo-burst-go span { display: block; border-radius: inherit; background: #8b8b8b; color: #2c2c2c; transition: background 0.22s ease-out, color 0.22s ease-out; }
+.photo-burst-go:not([aria-disabled='true']) { cursor: pointer; }
+.photo-burst-go:not([aria-disabled='true']) span { background: #fff; color: #0a0a0a; }
+.photo-burst-go:not([aria-disabled='true']):active span { background: #dcdcdc; }
+.photo-burst-skip { margin-top: 10px; padding: 6px 14px; border: 0; outline: none; background: none; color: #ffffffa6; font: 500 11px/14px var(--pb-font); cursor: pointer; transition: color 0.15s; }
+.photo-burst-go:focus-visible, .photo-burst-skip:focus-visible, .photo-burst-again:focus-visible { box-shadow: 0 0 0 2px #000, 0 0 0 4px #ffffffb3; border-radius: 18px; }
+
+.photo-burst-again { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; outline: none; background: none; color: #ffffff61; cursor: pointer; transition: color 0.15s; }
+.photo-burst-again svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .photo-burst-again:hover, .photo-burst-skip:hover { color: #fff; } }
+
+@container (max-width: 640px) {
+  .photo-burst-panel { inset: 14px 14px 50px; }
+  .photo-burst-title { margin-top: 64px; padding: 0 20px; font-size: 25px; line-height: 31px; }
+  .photo-burst-sub { padding: 0 20px; }
+  .photo-burst-enter { width: min(var(--pb-card), calc(50cqw - 36px)); }
+  .photo-burst-cards { gap: 10px; }
+  .photo-burst-words { inset: auto 12px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-burst *, .photo-burst-ask > *, .photo-burst-cards > * { transform: none !important; filter: none; transition-property: opacity, background, color !important; transition-duration: 0.15s !important; transition-delay: 0s !important; }
+  .photo-burst .photo-burst-card .photo-burst-words { transform: none; }
+  .photo-burst-card[aria-checked='true'] .photo-burst-words, .photo-burst-card:focus-visible .photo-burst-words, .photo-burst-card[data-point] .photo-burst-words { transform: translateY(-31px) !important; }
+  .photo-burst[data-asked] canvas { filter: grayscale(0.9) brightness(0.17); }
+}

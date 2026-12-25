@@ -1,0 +1,25 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap");
+/* Colours, corners and fonts sit at the top of ../ck-bento/shell.css. */
+.ck-fraud-card { --ck-fraud-red: #ef4444; }
+.ck-fraud-card .ck-bento-art { display: grid; place-items: center; }
+.ck-fraud { position: relative; isolation: isolate; width: 304px; }
+.ck-fraud-bar { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 6px; background: linear-gradient(to bottom right, rgb(255 255 255 / 0.05), transparent 65%), var(--ck-raised); box-shadow: 0 0 0 4px rgb(19 19 22 / 0.5); }
+.ck-fraud-bar svg { flex: none; width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 1.25; stroke-linecap: round; }
+.ck-fraud-bar span { color: var(--ck-grey-500); font: 400 11px/16px var(--ck-mono); white-space: nowrap; transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+.ck-fraud-bar time { margin-left: auto; color: var(--ck-grey-600); font-size: 10px; line-height: 18px; }
+.ck-fraud-way { position: absolute; left: 19px; top: 42px; z-index: -1; width: 39px; height: 393px; }
+.ck-fraud-way path { stroke: rgb(255 255 255 / 0.05); }
+
+.ck-fraud-list { display: grid; gap: 24px; padding: 64px 0 0 46px; font-size: 10px; line-height: 18px; }
+.ck-fraud-list > div { display: flex; gap: 16px; }
+.ck-fraud-list > div > span { position: relative; flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: rgb(94 95 110 / 0.2); }
+.ck-fraud-list span::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: var(--ck-grey-600); box-shadow: inset 0 1px rgb(255 255 255 / 0.1), 0 1px 2px rgb(0 0 0 / 0.25); }
+.ck-fraud-list svg { position: absolute; inset: 0; width: 20px; height: 20px; padding: 2px; border-radius: 50%; background: var(--ck-fraud-red); fill: none; stroke: var(--ck-page); stroke-width: 1.25; stroke-linecap: round; opacity: 0; transform: scale(0.8); transition: opacity 0.2s var(--ck-swing) var(--late), transform 0.2s var(--ck-swing) var(--late); }
+.ck-fraud-list b, .ck-fraud-list small { display: block; font-size: 10px; white-space: nowrap; opacity: 0; }
+.ck-fraud-list b { color: #fff; font-weight: 500; filter: blur(8px); transition: opacity 0.5s var(--ck-swing) var(--late), filter 0.5s var(--ck-swing) var(--late); }
+.ck-fraud-list small { color: var(--ck-grey-600); transform: translateY(8px); transition: opacity 0.5s var(--ck-out) calc(var(--late) + 0.2s), transform 0.5s var(--ck-out) calc(var(--late) + 0.2s); }
+
+[data-on] .ck-fraud-bar span { color: #fff; }
+[data-on] .ck-fraud-list svg { opacity: 1; transform: none; }
+[data-on] .ck-fraud-list b { opacity: 1; filter: blur(0); }
+[data-on] .ck-fraud-list small { opacity: 1; transform: none; }

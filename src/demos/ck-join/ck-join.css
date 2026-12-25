@@ -1,0 +1,29 @@
+.ck-join, .ck-join-card {
+  --ground: #f7f7f8; --card: #fff; --ink: #131316; --text: #5e5f6e; --icon: #9394a1;
+  --line: rgb(19 19 22 / 0.1); --edge: rgb(19 19 22 / 0.05); --violet: #6c47ff; --sky: #5de3ff; --radius: 16px;
+  --shadow: 0 1px 1px rgb(0 0 0 / 0.05), 0 4px 6px rgb(34 42 53 / 0.04), 0 24px 68px rgb(47 48 55 / 0.05), 0 2px 3px rgb(0 0 0 / 0.04);
+  --font: 'Inter', system-ui, sans-serif;
+}
+.ck-join { display: grid; grid-template-columns: minmax(0, 400px); place-content: center; box-sizing: border-box; width: 100%; min-height: 100%; padding: 40px 24px; background: var(--ground); }
+
+.ck-join-card { position: relative; isolation: isolate; display: flex; flex-direction: column; min-width: 0; min-height: 260px; border-radius: var(--radius); overflow: hidden; background: var(--card); box-shadow: var(--shadow); font-family: var(--font); color: var(--ink); }
+.ck-join-text { position: relative; z-index: 2; flex: none; padding: 0 24px 24px; }
+.ck-join-text h3 { margin: 0; font: 500 13px/24px var(--font); letter-spacing: -0.005em; }
+.ck-join-text p { max-width: 376px; margin: 8px 0 0; font: 400 13px/20px var(--font); letter-spacing: -0.01em; color: var(--text); text-wrap: pretty; }
+
+.ck-join-art { position: relative; z-index: 1; flex: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 164px; pointer-events: none; user-select: none; }
+.ck-join-rings { position: absolute; z-index: -1; left: 50%; top: calc(50% - 54px); filter: blur(1px); }
+.ck-join-rings i { position: absolute; box-sizing: border-box; border: 1px solid var(--icon); border-radius: 50%; }
+
+.ck-join-faces { display: flex; gap: 16px; }
+.ck-join-faces span { box-sizing: border-box; width: 40px; height: 40px; border: 2px solid #fff; border-radius: 50%; background: var(--ground); box-shadow: 0 0 0 1px var(--edge), var(--shadow); opacity: 0.25; transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1); }
+.ck-join-faces .is-on { opacity: 1; }
+.ck-join-faces i { display: block; width: 36px; height: 36px; border-radius: 50%; background-repeat: no-repeat; }
+
+.ck-join-lines { position: relative; width: 128px; height: 55px; }
+.ck-join-lines svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke: var(--line); }
+
+.ck-join-button { position: relative; display: flex; align-items: center; gap: 6px; margin-top: 1px; padding: 4px 8px 4px 6px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px var(--edge), var(--shadow); font: 500 11px/20px var(--font); }
+.ck-join-button svg { width: 16px; height: 16px; stroke: var(--icon); stroke-width: 1.2; stroke-linecap: round; }
+.ck-join-button i { position: absolute; z-index: -1; bottom: -6px; left: 50%; width: 80px; height: 24px; margin-left: -40px; border-radius: 50%; background: linear-gradient(to right in oklab, var(--violet) 25%, var(--sky) 75%); filter: blur(8px); }
+@media (prefers-reduced-motion: reduce) { .ck-join-faces span { transition-duration: 0.2s; } }

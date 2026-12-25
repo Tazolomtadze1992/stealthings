@@ -1,0 +1,154 @@
+/* Slider. Values are Lorenzo's; class names are mine. Colours come from --es-* so a parent can theme it. */
+.elastic-slider {
+  --es-radius: var(--elastic-slider-radius, 11px);
+  --es-face: #fefefe;
+  --es-border: #ececec;
+  --es-fill: #f1f1f1;
+  --es-mark: #c2c2c2;
+  --es-label: #989898;
+  --es-strong: #000;
+  --es-focus: #6a7282;
+  --es-preview: #1e1e1e;
+  position: relative;
+  display: flex;
+  width: 350px;
+  max-width: 100%;
+  height: 50px;
+  border: 1px solid var(--es-border);
+  border-radius: var(--es-radius);
+  background: var(--es-face);
+  cursor: grab;
+  overflow: clip;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+}
+[data-theme='dark'] .elastic-slider {
+  --es-face: #050505;
+  --es-border: #222;
+  --es-fill: #1b1b1b;
+  --es-label: #c4c4c4;
+  --es-strong: #fff;
+  --es-focus: #454545;
+  --es-preview: #ececec;
+}
+.elastic-slider:active { cursor: grabbing; }
+.elastic-slider:focus-visible { outline: 1px solid var(--es-focus); outline-offset: 2px; }
+
+.elastic-slider-fill {
+  position: absolute;
+  height: 100%;
+  border-top-right-radius: calc(var(--es-radius) - 0.5px);
+  border-bottom-right-radius: calc(var(--es-radius) - 0.5px);
+  background: var(--es-fill);
+}
+/* A full-size layer moved by x%: its left edge is the position, the 2px bar hangs on that edge. */
+.elastic-slider-handle { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.elastic-slider-handle::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: calc(30px - var(--es-radius) * 0.6);
+  border-radius: calc(2px - (20px - var(--es-radius)) * 0.05);
+  background: var(--es-mark);
+  transform: translate(-50%, -50%);
+}
+
+.elastic-slider-steps { position: absolute; inset: 0; display: flex; align-items: center; }
+.elastic-slider-step {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: calc(3px - (20px - var(--es-radius)) * 0.1);
+  background: var(--es-mark);
+  transform: translate(-50%);
+  transition: opacity 0.3s;
+}
+.elastic-slider-step[data-hidden='true'] { opacity: 0; }
+
+.elastic-slider-text {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+.elastic-slider-label { padding: 0 15px 0 18px; color: var(--es-label); white-space: nowrap; }
+.elastic-slider-value {
+  box-sizing: content-box;
+  display: flex;
+  justify-content: center;
+  min-width: 2ch;
+  padding: 0 18px 0 15px;
+  color: var(--es-strong);
+  font-variant-numeric: tabular-nums;
+}
+.elastic-slider:focus-visible .elastic-slider-label { color: var(--es-strong); }
+.elastic-slider:focus-visible .elastic-slider-handle::before { background: var(--es-strong); }
+@media (hover: hover) {
+  .elastic-slider:hover .elastic-slider-label { color: var(--es-strong); }
+  .elastic-slider:hover .elastic-slider-handle::before { background: var(--es-strong); }
+}
+
+.elastic-slider-roundness { width: 13px; height: 13px; color: var(--es-preview); }
+.elastic-slider-blur { display: flex; align-items: center; justify-content: center; width: 13px; height: 13px; color: var(--es-preview); font-size: 13px; font-weight: 600; line-height: 1; }
+.elastic-slider-saturation { width: 13px; height: 13px; border-radius: 50%; background: conic-gradient(red, #ffff09, #0f0, #0ff, #0100ff, #ff03ff, red); }
+
+/* The demo page around the sliders: his stage sheet, the Randomize trigger and the theme switch. */
+.elastic-slider-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 720px;
+  padding: 64px 8px 24px;
+  border-radius: 28px;
+}
+.elastic-slider-stage[data-theme='dark'] { background: #080808; }
+.elastic-slider-stage-switch { position: absolute; top: 12px; right: 12px; }
+.elastic-slider-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 418px;
+  padding: min(33px, 5%);
+  border: 1px solid #ececec;
+  border-radius: 35px;
+  background: #fefefe;
+  box-shadow: inset 0 0 0 1.5px #fff;
+}
+[data-theme='dark'] .elastic-slider-sheet { border-color: #1b1b1b; background: #0c0c0c; box-shadow: inset 0 0 0 1.5px #050505; }
+.elastic-slider-row + .elastic-slider-row { margin-top: 8px; }
+.elastic-slider-trigger {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 15px;
+  border: 1px solid #e1e1e1;
+  border-radius: 9px;
+  background: none;
+  color: #989898;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+}
+.elastic-slider-trigger span:first-child { padding-right: 2px; }
+.elastic-slider-trigger:focus-visible { outline: 1px solid #6a7282; outline-offset: 1px; }
+.elastic-slider-trigger:active { background: #f1f1f1; }
+[data-theme='dark'] .elastic-slider-trigger { border-color: #272727; color: #676767; }
+[data-theme='dark'] .elastic-slider-trigger:active { background: #212121; }
+@media (hover: hover) {
+  .elastic-slider-trigger:hover { border-color: #ccc; color: #676767; }
+  [data-theme='dark'] .elastic-slider-trigger:hover { border-color: #333; color: #989898; }
+}

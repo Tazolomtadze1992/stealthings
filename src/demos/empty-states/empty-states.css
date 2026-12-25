@@ -1,0 +1,53 @@
+.empty-states {
+  --empty-back: #eeeeee;
+  --empty-card: #fff;
+  --empty-tint: #f6f6f6;
+  --empty-title: #1c1c1c;
+  --empty-text: #6e6e6e;
+  --empty-mark: #c6fcf0;
+  --empty-radius: 18px;
+  --empty-font: 'Inter', system-ui, sans-serif;
+  --empty-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative; width: 480px; max-width: 100vw; height: 390px; overflow: hidden; border-radius: 20px; background: var(--empty-back); font-family: var(--empty-font);
+}
+.empty-states-stage { position: absolute; inset: 0 0 22px; }
+.empty-states-card { position: absolute; left: 50%; top: 50%; border-radius: var(--empty-radius); background: var(--empty-card); text-align: center; will-change: transform, opacity; }
+.empty-states-art { position: absolute; left: 0; right: 0; margin: 0 auto; overflow: visible; }
+.empty-states-art :is(g, circle, path) { transform-box: fill-box; transform-origin: center; }
+
+.empty-states-circle { animation: empty-states-grow 1s 0.3s var(--empty-ease) backwards; }
+.empty-states-window { animation: empty-states-grow 0.9s 0.6s var(--empty-ease) backwards; }
+@keyframes empty-states-grow { from { opacity: 0; transform: scale(0.3); } 30% { opacity: 1; } }
+
+/* The folder waits a little too big and settles when the words arrive. */
+.empty-states-folder { animation: empty-states-fade 0.25s 0.4s backwards, empty-states-settle 0.3s 0.9s cubic-bezier(0.3, 0, 0.2, 1) backwards; }
+.empty-states-plus { animation: empty-states-pop 0.35s 0.52s var(--empty-ease) backwards; }
+@keyframes empty-states-fade { from { opacity: 0; } }
+@keyframes empty-states-settle { from { transform: scale(1.09); } }
+@keyframes empty-states-pop { from { opacity: 0; transform: scale(0.4); } }
+
+.empty-states-rows { top: 12px; width: 261px; height: 56px; }
+.empty-states-rows svg { position: absolute; left: 0; top: 0; transform: translateY(calc(var(--row) * 9.85px + var(--row) * var(--row) * 1.45px)) scale(calc(0.76 + var(--row) * 0.12)); transform-origin: 50% 0; animation: empty-states-row 0.7s calc(0.28s + var(--row) * 0.13s) var(--empty-ease) backwards; }
+@keyframes empty-states-row { from { opacity: 0; transform: translateY(calc(var(--row) * 12px - 12px)) scale(calc(0.66 + var(--row) * 0.12)); } }
+
+.empty-states-title, .empty-states-text { position: absolute; left: 0; right: 0; margin: 0; white-space: nowrap; }
+.empty-states-title { font-size: 16px; line-height: 20px; font-weight: 500; letter-spacing: -0.022em; color: var(--empty-title); }
+.empty-states-text { font-size: 12px; line-height: 16px; letter-spacing: -0.015em; color: var(--empty-text); }
+.empty-states-line { display: block; overflow: hidden; }
+.empty-states-title .empty-states-line { padding-bottom: 11px; margin-bottom: -11px; }
+.empty-states-word { display: inline-block; animation: empty-states-rise var(--t) var(--d) cubic-bezier(0.25, 0.8, 0.35, 1) backwards; }
+@keyframes empty-states-rise { from { transform: translateY(28px); } }
+
+.empty-states-button {
+  position: absolute; left: 50%; display: flex; align-items: center; gap: 9px; height: 36px; padding: 0 11.5px; letter-spacing: -0.015em; border: 1px solid #ededed; border-radius: 9px; translate: -50% 0; white-space: nowrap;
+  background: #fff; color: #3c3c3c; font: 500 12px/1 var(--empty-font); cursor: pointer; outline: none; box-shadow: 0 1px 1px rgb(0 0 0 / 0.02); transition: background 0.15s; animation: empty-states-button 0.4s var(--d) cubic-bezier(0.25, 0.8, 0.35, 1) backwards; touch-action: manipulation;
+}
+@keyframes empty-states-button { from { opacity: 0; transform: translateY(6px) scale(1.1); } }
+.empty-states-button:focus-visible, .empty-states-dots button:focus-visible::after { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2a2a2a; }
+@media (hover: hover) { .empty-states-button:hover { background: #fafafa; } .empty-states-dots button:hover::after { background: #8f8f8f; } }
+
+.empty-states-dots { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; }
+.empty-states-dots button { display: grid; place-items: center; width: 24px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; outline: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.empty-states-dots button::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #c9c9c9; transition: background 0.2s; }
+.empty-states-dots button[aria-current='true']::after { background: #6b6b6b; }
+@media (prefers-reduced-motion: reduce) { .empty-states * { animation: none !important; } }

@@ -1,0 +1,79 @@
+/* Phone dies, watch takes over */
+.ag-watch, .ag-watch-scene {
+  --ag-watch-back: #1b1b1e;
+  --ag-watch-panel: #26262b;
+  --ag-watch-metal: #4d4d55;
+  --ag-watch-card: radial-gradient(433px 123px at 89px 123px, #008d9c 0%, #1181b5 25%, #2276ce 50%, #435fff 100%);
+  --ag-watch-glow: rgb(81 114 248 / 0.2);
+  --ag-watch-corner: 12px;
+  --ag-watch-phone: -apple-system, 'SF Pro Text', 'Inter', sans-serif;
+  --ag-watch-body: 'Inter', sans-serif;
+}
+/* ---- The stage: 1216 by 600, shrunk to the width it is given ---- */
+.ag-watch-scene { position: relative; width: 100%; aspect-ratio: 1216 / 600; container-type: inline-size; pointer-events: none; }
+/* tan(atan2(a, b)) is a trick to get a / b as a plain number out of two lengths. */
+.ag-watch-stage { position: absolute; left: 50%; top: 50%; width: 1216px; height: 600px; margin: -300px 0 0 -608px; scale: tan(atan2(100cqw, 1216px)); }
+/* Phones: the panel is 4 to 3 and shows the middle of the stage, as on the site. */
+@media (max-width: 767px) { .ag-watch-scene { aspect-ratio: 4 / 3; } .ag-watch-stage { scale: .5; } }
+.ag-watch-stage * { box-sizing: border-box; margin: 0; padding: 0; }
+.ag-watch-stage :is(i, b, span, p, div, svg, ol, li, em, img) { max-width: none; }
+/* The still layout, phone left and watch right, is what reduced motion shows. Both are moved to the middle by the film. */
+.ag-watch-phone { position: absolute; left: 233px; top: -232px; width: 454px; height: 814px; mask-image: linear-gradient(to bottom, transparent 232px, #000 352px); }
+.ag-watch-phone > * { position: absolute; }
+.ag-watch-shade { filter: drop-shadow(0 6px 4px rgb(0 0 0 / 0.06)) drop-shadow(0 6px 28px rgb(0 0 0 / 0.05)); }
+.ag-watch-battery { left: 180.6px; top: 384px; }
+.ag-watch-notes { left: 113px; top: 656px; width: 228.86px; display: flex; flex-direction: column; align-items: center; gap: 8px; font: 500 13px/20px var(--ag-watch-phone); letter-spacing: -0.26px; color: #747583; white-space: nowrap; }
+.ag-watch-notes p { display: flex; align-items: center; gap: 12px; }
+.ag-watch-notes p + p { align-self: stretch; gap: 15px; }
+.ag-watch-express { rotate: 180deg; }
+.ag-watch-stage svg { flex: none; overflow: visible; }
+
+.ag-watch-watch { position: absolute; left: 695px; top: 152px; width: 232px; height: 369px; }
+.ag-watch-watch > * { position: absolute; }
+.ag-watch-crown { left: 216px; top: 120px; }
+.ag-watch-band { left: 18.33px; top: 0; }
+.ag-watch-band[data-low] { top: 279.75px; scale: 1 -1; }
+.ag-watch-case { left: 0; top: 58px; width: 218px; height: 252px; border-radius: 66px; background: var(--ag-watch-metal); box-shadow: inset 0 0.75px 0 rgb(255 255 255 / 0.14), 0 6px 56px rgb(0 0 0 / 0.05), 0 6px 8px rgb(0 0 0 / 0.06), 0 0 2px rgb(0 0 0 / 0.42); }
+.ag-watch-glass { left: 6.5px; top: 64.5px; }
+.ag-watch-card { left: 20px; top: 124.12px; width: 178px; height: 120px; overflow: hidden; border-radius: var(--ag-watch-corner); background: var(--ag-watch-card); box-shadow: 0 1.19px 2.97px rgb(0 0 0 / 0.2), 0 0 49.84px 4.15px var(--ag-watch-glow); font-family: var(--ag-watch-body); color: #fff; }
+.ag-watch-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0.5px 0.5px rgb(255 255 255 / 0.4), inset 0 0.5px 0 rgb(255 255 255 / 0.2); }
+.ag-watch-card > * { position: absolute; font-weight: 500; white-space: nowrap; }
+.ag-watch-rings { left: 0; top: 0; }
+.ag-watch-tap { left: 155.38px; top: 11.53px; transform: rotate(180deg); }
+.ag-watch-ping { opacity: 0; }
+.ag-watch-name { left: 8px; top: 89px; font-size: 10px; line-height: 12px; letter-spacing: -0.2px; }
+.ag-watch-address { left: 8px; top: 105px; font-size: 6px; line-height: 7px; letter-spacing: -0.06px; }
+
+/* ---- The panel and the feature line ---- */
+.ag-watch { box-sizing: border-box; width: 100%; padding: 24px max(24px, calc((100% - 1216px) / 2)) 40px; border-radius: 6px; background: var(--ag-watch-back); color: #fff; }
+.ag-watch-panel { position: relative; aspect-ratio: 1216 / 600; overflow: hidden; border-radius: 6px; background: var(--ag-watch-panel); }
+/* The new picture fades and comes into focus over the last one. */
+.ag-watch-layer { position: absolute; inset: 0; background: var(--ag-watch-panel); animation: ag-watch-in 300ms cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+@keyframes ag-watch-in { from { opacity: 0; filter: blur(2px); } }
+.ag-watch-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 264px)); gap: 48px; margin: 40px 0 0; padding: 0; list-style: none; }
+.ag-watch-item { position: relative; opacity: 0.5; transition: opacity 200ms ease, transform 300ms cubic-bezier(0.23, 1, 0.32, 1); }
+.ag-watch-item[data-open] { opacity: 1; transform: translateY(-8px); }
+.ag-watch-item p { margin: 16px 0 0; font: 400 14px/24px var(--ag-watch-body); letter-spacing: -0.14px; color: #b8b9c1; }
+.ag-watch-item button { display: inline; margin: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: 500; letter-spacing: inherit; color: #fff; cursor: pointer; outline: none; }
+.ag-watch-item button::after { content: ''; position: absolute; inset: 0; }
+.ag-watch-item:has(button:focus-visible) { outline: 2px solid #fff; outline-offset: 6px; border-radius: 4px; }
+.ag-watch-icon { display: block; width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.ag-watch-ring { position: absolute; top: 4px; right: 0; width: 16px; height: 16px; opacity: 0; transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1); fill: none; stroke: #fff; stroke-width: 1.5; }
+.ag-watch-ring circle:first-child { stroke: rgb(255 255 255 / 0.16); }
+.ag-watch-ring circle + circle { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ag-watch-ring path { stroke-width: 1.1; stroke-linecap: round; opacity: 0; transform: scale(0.7); transform-origin: center; transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1), transform 260ms cubic-bezier(0.23, 1, 0.32, 1); }
+.ag-watch-item[data-open] .ag-watch-ring { opacity: 1; }
+.ag-watch-items[data-held] .ag-watch-item[data-open] .ag-watch-ring path { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) { .ag-watch-item:not([data-open]):hover { opacity: 0.85; } }
+@media (max-width: 1023px) { .ag-watch-items { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 767px) {
+  .ag-watch-panel { aspect-ratio: 4 / 3; }
+  .ag-watch-items { grid-template-columns: 1fr; gap: 40px; }
+  .ag-watch-item[data-open] { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ag-watch-ring { display: none; }
+  .ag-watch-item { transition: opacity 200ms ease; }
+  .ag-watch-layer { animation: ag-watch-plain 200ms ease backwards; }
+  @keyframes ag-watch-plain { from { opacity: 0; } }
+}

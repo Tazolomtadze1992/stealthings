@@ -1,0 +1,87 @@
+/* Theme switch. Values are Lorenzo's. Light is the default; [data-theme='dark'] on any ancestor flips it. */
+.elastic-slider-theme {
+  --ts-radius: 18px;
+  --ts-face: linear-gradient(90deg, #fefefe 0%, #fafafa 50%, #fefefe 100%);
+  --ts-border: #fefefe;
+  --ts-pill: linear-gradient(180deg, #d3d3d3 20%, #fefefe 100%);
+  --ts-ring: linear-gradient(180deg, #fefefe 0%, #d3d3d3 30%, #fafafa 100%);
+  --ts-ring-border: #e1e1e1;
+  --ts-ring-shadow: #d8d8d8;
+  --ts-icon: #050505;
+  --ts-focus: #6a7282;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border: 1px solid var(--ts-border);
+  border-radius: var(--ts-radius);
+  background: var(--ts-face);
+  box-shadow: 0 0 33px rgb(0 0 0 / 0.08);
+  color: var(--ts-icon);
+}
+[data-theme='dark'] .elastic-slider-theme {
+  --ts-face: linear-gradient(90deg, #0c0c0c 0%, #1b1b1b 50%, #0c0c0c 100%);
+  --ts-border: #272727;
+  --ts-pill: linear-gradient(180deg, #050505 20%, #3d3d3d 100%);
+  --ts-ring: linear-gradient(180deg, #676767 0%, #1b1b1b 30%, #454545 100%);
+  --ts-ring-border: #272727;
+  --ts-ring-shadow: #0c0c0c;
+  --ts-icon: #fefefe;
+  --ts-focus: #454545;
+}
+.elastic-slider-theme svg { width: 16px; height: 16px; fill: currentColor; transform: scale(0.85); }
+
+.elastic-slider-theme-button {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+}
+.elastic-slider-theme-button:focus-visible { outline: 1px solid var(--ts-focus); outline-offset: -3px; border-radius: 13px; }
+
+.elastic-slider-theme-ring {
+  position: absolute;
+  left: 0;
+  z-index: 100;
+  width: 30px;
+  height: 30px;
+  border-radius: calc(var(--ts-radius) - 5px);
+  box-shadow: 0 2px 10px 0 var(--ts-ring-shadow);
+  pointer-events: none;
+}
+.elastic-slider-theme-ring::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--ts-ring-border);
+  border-radius: calc(var(--ts-radius) - 5px);
+  background: var(--ts-ring);
+  mask: radial-gradient(transparent 10px, #000 14px);
+  -webkit-mask: radial-gradient(transparent 10px, #000 14px);
+}
+
+.elastic-slider-theme-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ts-pill);
+  clip-path: inset(5px 70px 5px 5px round 9999px);
+  pointer-events: none;
+}
+.elastic-slider-theme-overlay svg { transform: scale(1); }
+.elastic-slider-theme-overlay .elastic-slider-theme-button { transition: transform 0.5s cubic-bezier(0.17, 0.67, 0.1, 0.99); }
+@media (prefers-reduced-motion: reduce) {
+  .elastic-slider-theme-overlay .elastic-slider-theme-button { transition: none; }
+}

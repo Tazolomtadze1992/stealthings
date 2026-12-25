@@ -1,0 +1,19 @@
+.ag-proof-gal {
+  --panel: #f7f7f8; --ink: #26262b; --soft-ink: #5e5f6b; --slide: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative; height: 344px; overflow: hidden; border-radius: 16px; background: var(--panel); touch-action: pan-y; user-select: none; outline: 0;
+}
+.ag-proof-gal:focus-visible { box-shadow: inset 0 0 0 2px #285df5; }
+.ag-proof-gal-head { display: flex; justify-content: space-between; gap: 12px; padding: 16px 16px 0; font: 400 14px/22px 'Inter Tight', 'Inter', sans-serif; color: var(--soft-ink); }
+.ag-proof-gal-head p { margin: 0; }
+.ag-proof-gal-head b { display: block; font-weight: 400; color: var(--ink); }
+.ag-proof-gal-head span { font-size: 12px; letter-spacing: 0.02em; }
+.ag-proof-gal-stage { position: absolute; left: 50%; top: 87px; width: 160px; height: 160px; margin-left: -80px; pointer-events: none; }
+.ag-proof-gal-stage > div { position: absolute; inset: 0; animation: ag-proof-in 0.42s var(--slide); }
+.ag-proof-gal-stage svg { width: 100%; height: 100%; }
+@keyframes ag-proof-in { from { transform: translateX(var(--from, 0)); opacity: 0; } }
+.ag-proof-gal-thumbs { position: absolute; left: 50%; bottom: 16px; width: 280px; margin-left: -140px; clip-path: inset(-3px); }
+.ag-proof-gal-thumbs > div { display: flex; gap: 8px; transform: translateX(var(--x)); transition: transform 0.42s var(--slide); }
+.ag-proof-gal-thumbs button { flex: none; width: 40px; height: 40px; padding: 4px; border: 0; border-radius: 8px; background: #fff; cursor: pointer; transition: box-shadow 0.2s; }
+.ag-proof-gal-thumbs button[aria-current='true'] { box-shadow: 0 0 0 1.5px var(--ink); }
+.ag-proof-gal-thumbs svg { display: block; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: reduce) { .ag-proof-gal-stage > div { animation: none; } .ag-proof-gal-thumbs * { transition: none; } }

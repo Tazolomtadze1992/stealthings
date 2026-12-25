@@ -1,0 +1,175 @@
+.card-rail {
+  --ink: #000; --ink-text: #202020; --ink-page: #494949; --surface: #fdfcfc; --card: #f5f3f1; --white: #fff; --line: #ebe7e3; --corner: 32px;
+  --lift: 0 0 0 1px rgb(0 0 0 / .06), 0 1px 2px rgb(0 0 0 / .04), 0 2px 4px rgb(0 0 0 / .04);
+  --lift-card: 0 0 .26cqw rgb(0 0 0 / .4), 0 .26cqw .26cqw rgb(0 0 0 / .04), 0 .52cqw 1.04cqw rgb(0 0 0 / .04);
+  --font: 'Inter', system-ui, sans-serif; --display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  container-type: inline-size; width: 100%; background: var(--surface); color: var(--ink); font: 400 16px/24px var(--font);
+}
+.card-rail *, .card-rail *::before, .card-rail *::after { box-sizing: border-box }
+.card-rail :is(h2, h4, p) { margin: 0; font: inherit }
+.card-rail i { font-style: normal }
+.card-rail button { padding: 0; border: 0; cursor: pointer; font: inherit; color: inherit }
+.card-rail svg { display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round }
+.card-rail :is(button, a, .card-rail-view):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+
+/* --side is the distance from the window edge to the first card */
+.card-rail > * { --side: 20px }
+.card-rail header { display: grid; grid-template-columns: 36px 1fr; gap: 16px 10px; align-items: center; padding-inline: calc(var(--side) + 16px) }
+.card-rail header > span { display: grid; place-items: center; height: 36px; border: 1px solid rgb(0 0 0 / .16); border-radius: 10px }
+.card-rail header svg { width: 18px; height: 18px; stroke-width: 1.4; opacity: .6 }
+.card-rail header > p { font-weight: 500; letter-spacing: .01em; opacity: .6 }
+.card-rail h2 { grid-column: 1 / -1; width: 15ch; min-height: 72px; font: 400 30px/36px var(--display); letter-spacing: .01em }
+
+/* The window the row slides behind is as wide as the page. Clip, not hidden, so the browser can not scroll it. */
+.card-rail-view { contain: inline-size; overflow: clip; margin: 64px 0 0; padding-inline: var(--side) }
+.card-rail .card-rail-view:focus-visible { outline-offset: -4px }
+.card-rail-track { display: flex; gap: 10px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none }
+.card-rail-track:active { cursor: grabbing }
+.card-rail article { flex: 0 0 calc(100% - 20px); min-width: 0 }
+.card-rail article > p { margin-top: 16px; padding-inline: 16px; letter-spacing: -.01em; text-wrap: pretty }
+.card-rail footer { display: flex; align-items: center; gap: 16px; margin-top: 32px; padding-inline: calc(var(--side) + 16px) }
+.card-rail footer a { margin-right: auto; padding: 10px 20px; border-radius: 99px; background: var(--white); box-shadow: var(--lift); color: inherit; letter-spacing: .01em; text-decoration: none; transition: background-color 150ms }
+.card-rail footer button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 99px; background: var(--white); box-shadow: var(--lift); transition: opacity 300ms ease-out, background-color 150ms }
+.card-rail footer button[aria-disabled=true] { opacity: .4; cursor: default }
+.card-rail footer svg { width: 24px; height: 24px; stroke-width: 1.5 }
+
+@container (min-width: 768px) { .card-rail > * { --side: 40px } .card-rail-track { gap: 16px } .card-rail article { flex-basis: calc((100% - 16px) / 2) } .card-rail h2 { min-height: 84px; font-size: 36px; line-height: 42px; margin: -1px 0 1px } }
+@container (min-width: 880px) { .card-rail article { flex-basis: calc((100% - 32px) / 3) } }
+@container (min-width: 1200px) { .card-rail > * { --side: max(64px, 50cqw - 588px) } }
+
+/* ---- Inside the cards: 1cqw is 1% of the card's width ---- */
+.card-rail-card { container-type: inline-size; position: relative; overflow: hidden; aspect-ratio: 3 / 4; border-radius: var(--corner); background: var(--card) }
+.card-rail-smoke { background: radial-gradient(90% 45% at 0% 22%, #e9e1d9, transparent), linear-gradient(177deg, #f3ece4 12%, transparent 38%), radial-gradient(60% 40% at 100% 42%, #9b867a, transparent), #6f5546 }
+.card-rail-sound { background: radial-gradient(75% 60% at 0% 22%, #efecee, transparent), radial-gradient(45% 30% at 100% 46%, #b1abc2, transparent), linear-gradient(165deg, #a19bb8, #6a668d 70%) }
+.card-rail-smoke::before { content: ''; position: absolute; inset: 0; opacity: .35; mix-blend-mode: soft-light; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") }
+
+.card-rail-phone { position: absolute; left: 13.53cqw; top: 13.28cqw; width: 72.92cqw; height: 138.5cqw; border-radius: 8.75cqw; background: var(--white); box-shadow: 0 0 .26cqw rgb(0 0 0 / .4), 0 .52cqw 1.04cqw rgb(0 0 0 / .04), 0 1.56cqw 4.17cqw rgb(0 0 0 / .04) }
+.card-rail-status { position: absolute; inset: 4.07cqw 6.78cqw auto 4.63cqw; display: flex; align-items: center; height: 4.11cqw; font: 600 2.69cqw/1 var(--font); letter-spacing: -.01em }
+.card-rail-status > :is(b, svg) { opacity: .4; font-weight: inherit }
+.card-rail-status i { position: absolute; left: 21.46cqw; top: -1.52cqw; width: 20.78cqw; height: 6.56cqw; border-radius: 9cqw; background: var(--card) }
+.card-rail-status svg { height: 2.1cqw; margin-left: 1.17cqw; fill: currentColor; stroke: none }
+.card-rail-status b + i + svg { margin-left: auto }
+.card-rail-status svg:last-child { height: 2.35cqw }
+
+.card-rail-shelf { overflow: hidden; color: var(--ink-text) }
+.card-rail-shelf > strong { position: absolute; left: 5.4cqw; top: 16.55cqw; font: 400 5.21cqw/7.03cqw var(--font); color: var(--ink) }
+.card-rail-chips { position: absolute; left: 5.22cqw; top: 26.9cqw; display: flex; gap: 1.56cqw }
+.card-rail-chips span { height: 6.77cqw; padding: 1.04cqw 3cqw; border-radius: 9cqw; background: var(--card); font-size: 2.86cqw; line-height: 4.69cqw; white-space: nowrap }
+.card-rail-chips span:first-child { width: 6.77cqw; padding: 1.82cqw }
+.card-rail-chips svg { width: 3.13cqw; stroke-width: 1.3 }
+.card-rail-shelf > p { position: absolute; left: 5.22cqw; top: 41.01cqw; font-size: 3.39cqw; line-height: 4.69cqw }
+.card-rail-shelf > p ~ p { top: 91.67cqw }
+.card-rail-shelf small { display: block; margin-top: .48cqw; font-size: 2.86cqw; color: var(--ink); opacity: .4 }
+.card-rail-cover { display: flex; flex: none; flex-direction: column; justify-content: space-between; overflow: hidden; width: 21.61cqw; height: 32.55cqw; padding: 2cqw 1.6cqw; border-radius: 1.11cqw; background: #ddd center / cover; color: var(--white); text-align: center }
+.card-rail-cover b { font: 400 3.5cqw/3.6cqw var(--display) }
+.card-rail-cover i { font-size: 1.9cqw; line-height: 2.4cqw }
+.card-rail-row { position: absolute; left: 5.22cqw; top: 55.05cqw; display: flex }
+.card-rail-row > div { width: 29.97cqw; padding: 4cqw 0 0 2.9cqw; font-size: 2.54cqw; line-height: 3.27cqw; white-space: nowrap }
+.card-rail-row > div > b { display: block; font-size: 2.9cqw; line-height: 4.35cqw; font-weight: 500 }
+.card-rail-row > div > span:not(.card-rail-cover) { display: block; color: #646464 }
+.card-rail-row > div > em { display: block; margin-top: 1.45cqw; font-style: normal; color: #8d8d8d }
+.card-rail-row ~ .card-rail-row { left: 5.95cqw; top: 104.44cqw; gap: 2.9cqw }
+.card-rail-row ~ .card-rail-row > div { display: grid; justify-content: center; align-content: start; width: 43.54cqw; height: 58.06cqw; padding: 4.35cqw 0; border-radius: 2.9cqw; background: var(--card) }
+.card-rail-row ~ .card-rail-row .card-rail-cover { width: 23.22cqw; height: 34.83cqw; border-radius: .77cqw }
+
+/* Voices. On narrow screens it is a plain list you scroll, on wide ones it follows the mouse. */
+.card-rail-voices > div { height: 100%; padding: 15cqw 15%; overflow: hidden auto; overscroll-behavior-y: contain; scrollbar-width: none }
+.card-rail-voices > div::-webkit-scrollbar { display: none }
+.card-rail-voices::before, .card-rail-voices::after { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 17.33cqw; background: linear-gradient(var(--card), transparent); pointer-events: none }
+.card-rail-voices::after { inset: auto 0 0; transform: scaleY(-1) }
+.card-rail-voices button { position: relative; isolation: isolate; display: flex; align-items: center; gap: 2.6cqw; width: 100%; height: 13.53cqw; margin-bottom: 2.25cqw; padding: 2.6cqw; border-radius: 7.81cqw; background: none; text-align: left; font-size: 3.91cqw; line-height: 5.73cqw; letter-spacing: .04cqw; white-space: nowrap; transition: opacity 300ms ease-out }
+.card-rail-voices button::before { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--white); box-shadow: var(--lift-card); opacity: 0; transform: scale(.98, .93); transition: transform 500ms ease-out }
+.card-rail-voices button > i { width: 8.33cqw; height: 8.33cqw; border-radius: 50% }
+.card-rail-voices button > span { display: grid; place-items: center; width: 8.33cqw; height: 8.33cqw; margin-left: auto; border-radius: 50%; background: var(--ink); color: var(--white); opacity: 0 }
+.card-rail-voices button:is([aria-pressed=true], :focus-visible)::before { opacity: 1; transform: none }
+.card-rail-voices button:is([aria-pressed=true], :focus-visible) > span { opacity: 1 }
+.card-rail .card-rail-voices button:focus-visible { outline-offset: -2px }
+.card-rail-icon { width: 12px; height: 12px; fill: currentColor !important }
+
+.card-rail-play { position: absolute; left: 16px; bottom: 16px; isolation: isolate; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 99px; background: none; color: var(--ink) !important }
+.card-rail-play::before { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--white); box-shadow: var(--lift); transition: transform 500ms cubic-bezier(.16, 1, .3, 1) }
+
+/* Prompt */
+.card-rail-prompt { transition: background-color 800ms ease-out }
+.card-rail-prompt > div:first-child { position: absolute; left: 11.02cqw; top: 50cqw; display: grid; width: 78.22cqw; font: 400 6.3cqw/8.4cqw var(--display); letter-spacing: .01em; pointer-events: none }
+.card-rail-prompt p { grid-area: 1 / 1 }
+.card-rail-prompt p span { display: inline-block; white-space: pre }
+.card-rail-prompt p i { display: inline-block; width: 7cqw; height: 7cqw; margin: -.5cqw -.5cqw 0 .4cqw; border-radius: 50%; vertical-align: middle }
+.card-rail-in span { animation: card-rail-in 1000ms cubic-bezier(.16, 1, .3, 1) calc(var(--i) * 18ms) backwards }
+.card-rail-out span { animation: card-rail-out 120ms ease-out calc(var(--i) * 10ms) both }
+@keyframes card-rail-in { from { opacity: 0; filter: blur(2px); transform: translateY(10px) } }
+@keyframes card-rail-out { to { opacity: 0 } }
+.card-rail-turn { position: absolute; right: 8px; bottom: 20px; display: flex }
+.card-rail-turn button { padding: 8px 16px; border-radius: 99px; background: none }
+.card-rail-turn svg { width: 7px; height: 22px; overflow: visible; stroke: #cacaca; stroke-width: 1.5; transition: stroke 150ms }
+
+/* Sound */
+.card-rail-sound .card-rail-phone { top: -29.65cqw; left: 13.39cqw; width: 73.48cqw; height: 139.65cqw; border-radius: 8.82cqw; background: var(--surface); box-shadow: var(--lift-card) }
+.card-rail-page { position: absolute; left: 5.52cqw; top: 34.9cqw; width: 62.6cqw; height: 75.5cqw; overflow: hidden; font-size: 3.41cqw; line-height: 4.72cqw; letter-spacing: .01em; color: var(--ink-page) }
+.card-rail-page p { margin-bottom: 4.72cqw; opacity: .5; transition: opacity 300ms }
+.card-rail-page[data-on=true] p { opacity: 1 }
+.card-rail-bar { position: absolute; left: 5.52cqw; top: 113.25cqw; overflow: hidden; width: 62.28cqw; height: 1.05cqw; border-radius: 1.3cqw; background: var(--line) }
+.card-rail-bar i { display: block; height: 100%; border-radius: 1.3cqw; background: var(--ink-text); animation: card-rail-read 33s linear both }
+.card-rail[data-active=false] .card-rail-bar i { animation-play-state: paused !important }
+@keyframes card-rail-read { from { transform: translateX(-100%) } }
+.card-rail-orb { position: absolute; left: 7.26cqw; top: 122.6cqw; width: 4.2cqw; height: 4.2cqw; border-radius: 50% }
+.card-rail-sound .card-rail-play { left: calc(50% - 22px); top: calc(124.93cqw - 22px) }
+.card-rail-volume { position: absolute; right: 5.28cqw; top: 121cqw; display: grid; place-items: center; width: 7.93cqw; height: 7.93cqw; border-radius: 50%; background: var(--ink-text); color: var(--white) !important }
+.card-rail-volume[aria-pressed=false] { background: var(--line); color: var(--ink-text) !important }
+.card-rail-volume svg { width: 3.97cqw; stroke-width: 1.3 }
+.card-rail-track-name { position: absolute; left: 13.39cqw; top: 112.62cqw; display: flex; justify-content: space-between; width: 73.48cqw }
+.card-rail-track-name button { display: grid; place-items: center; width: 9.46cqw; height: 9.46cqw; border-radius: 50%; background: var(--white); box-shadow: var(--lift); color: var(--ink-text) }
+.card-rail-track-name svg { width: 24px; stroke-width: 1.5 }
+.card-rail-track-name > span { overflow: hidden; width: 42.06cqw; height: 9.46cqw; padding: 1.97cqw 4.23cqw; border-radius: 9cqw; background: var(--white); box-shadow: var(--lift-card); font-size: 3.67cqw; line-height: 5.51cqw; letter-spacing: .04cqw }
+.card-rail-track-name > span > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.card-rail-track-name [data-moved=true] { animation: card-rail-name 300ms ease-out }
+@keyframes card-rail-name { from { opacity: 0; filter: blur(1px); transform: translateX(var(--from)) } }
+
+/* Devices */
+.card-rail-browser { position: absolute; left: 32.81cqw; top: 21cqw; width: 127.8cqw; height: 136.2cqw; border-radius: 8.4cqw; background: var(--white); box-shadow: var(--lift-card) }
+.card-rail-browser > i { float: left; width: 3.15cqw; height: 3.15cqw; margin: 5.14cqw -2.72cqw 0 5.33cqw; border-radius: 50%; background: var(--line) }
+.card-rail-browser > span { position: absolute; left: 31.5cqw; top: 2.87cqw; width: 44.4cqw; height: 7.6cqw; border-radius: 7.9cqw; background: color-mix(in srgb, var(--card) 80%, transparent); font-size: 3.15cqw; line-height: 7.6cqw; text-align: center; color: rgb(0 0 0 / .35) }
+.card-rail-browser > div { position: absolute; left: 26cqw; top: 22.6cqw; width: 82.15cqw; opacity: .6; font-size: 3.41cqw; line-height: 4.72cqw; letter-spacing: .01em; color: var(--ink-page) }
+.card-rail-browser :is(h4, small, b) { display: block; white-space: nowrap }
+.card-rail-browser h4 { font-size: 5.25cqw; line-height: 7.09cqw; letter-spacing: -.01em }
+.card-rail-browser small { margin: 5.8cqw 0; font-size: 2.89cqw; line-height: 4.2cqw; color: #767676 }
+.card-rail-browser b { font-weight: 500; font-size: 3.94cqw; line-height: 5.77cqw }
+.card-rail-browser div p { margin-top: 4.72cqw }
+.card-rail-browser div b + p { margin-top: 5.77cqw }
+.card-rail-devices .card-rail-phone { left: 17.06cqw; top: 40.15cqw; width: 66.14cqw; height: 125.7cqw; border-radius: 7.94cqw }
+.card-rail-devices .card-rail-status { inset: 3.6cqw 6.16cqw auto 3.24cqw; font-size: 2.44cqw }
+.card-rail-devices .card-rail-status i { left: 20.4cqw; top: -1.3cqw; width: 18.86cqw; height: 5.95cqw }
+.card-rail-devices .card-rail-status svg { height: 1.95cqw }
+.card-rail-tools { position: absolute; inset: 11.28cqw 4.71cqw auto; display: flex; justify-content: space-between }
+.card-rail-tools span { padding: 1.49cqw; border-radius: 50%; background: var(--card) }
+.card-rail-tools span + span { opacity: .6 }
+.card-rail-tools svg { width: 3.15cqw; stroke-width: 1.5 }
+.card-rail-devices .card-rail-cover { position: absolute; left: 17.84cqw; top: 26.25cqw; width: 30.46cqw; height: 45.67cqw; padding: 3cqw 2cqw; border-radius: 1.05cqw }
+.card-rail-devices .card-rail-cover b { font-size: 4.8cqw; line-height: 4.9cqw }
+.card-rail-devices .card-rail-phone > p { position: absolute; inset: 75.86cqw 0 auto; text-align: center; font-size: 3.15cqw; line-height: 4.25cqw; letter-spacing: .01em; color: var(--ink-text) }
+.card-rail-devices p small { display: block; margin-top: .2cqw; font-size: 2.6cqw; color: var(--ink); opacity: .4 }
+.card-rail-devices .card-rail-bar { left: 4.98cqw; top: 88.45cqw; width: 56.07cqw; height: .94cqw }
+.card-rail-devices .card-rail-bar i { width: 16.3%; animation: none }
+
+@media (hover: hover) and (pointer: fine) {
+  .card-rail footer a:hover, .card-rail footer button[aria-disabled=false]:hover { background: var(--card) }
+  .card-rail-voices button:hover::before { opacity: 1; transform: none }
+  .card-rail-voices button:hover > span { opacity: 1 }
+  .card-rail-play:hover::before { transform: scale(.9259) }
+  .card-rail-turn button:hover svg { stroke: currentColor }
+}
+.card-rail-play:focus-visible::before { transform: scale(.9259) }
+.card-rail-turn button:focus-visible svg { stroke: currentColor }
+
+/* These look at the window: inside a card a container query would see the card */
+@media (min-width: 768px) {
+  .card-rail-voices > div { position: absolute; inset: 0; overflow: visible; padding: 0; transform: var(--shift) }
+  .card-rail-voices button { position: absolute; left: 15%; top: calc(50% - 6.765cqw); width: 70%; margin: 0; opacity: var(--seen); transform: translateY(var(--row)) }
+  .card-rail-voices:is(:hover, :has(:focus-visible)) button { opacity: 1 }
+  .card-rail-voices button[data-pill=true]::before { opacity: 1; transform: none }
+  .card-rail-voices button[data-pill=true] > span { opacity: 1 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-rail :is(*, *::before) { transition: none !important }
+  .card-rail :is(.card-rail-in, .card-rail-out) span, .card-rail-track-name [data-moved=true] { animation-duration: 1ms; animation-delay: 0s }
+}

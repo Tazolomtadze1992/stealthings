@@ -1,0 +1,51 @@
+.ag-proof-chat {
+  --them: #f7f7f8; --them-ink: #42424a; --dot: #747583; --name: #26262b; --blue-a: #3275ff; --blue-b: #285df5;
+  --rim: 0 0 1px rgb(38 38 43 / 0.12), 0 0 0 1px rgb(38 38 43 / 0.06), 0 3px 8px -4px rgb(38 38 43 / 0.16);
+  position: relative; width: 384px; height: 424px; overflow: hidden; contain: layout;
+  font: 500 12px/20px 'Inter', system-ui, sans-serif; letter-spacing: -0.018px;
+  mask-image: linear-gradient(transparent 0, #000 48px);
+}
+.ag-proof-thread { position: absolute; inset: auto 16px 40px 24px; display: flex; flex-direction: column; }
+.ag-proof-line { display: flex; align-items: center; gap: 8px; }
+.ag-proof-line.is-later { display: none; }
+.ag-proof-line.is-them + .is-them, .ag-proof-line:not(:first-child) { margin-top: 16px; }
+.ag-proof-line.is-second { margin-top: 8px; }
+.ag-proof-line.is-name { margin-top: 12px; }
+.ag-proof-line.is-us, .ag-proof-line.is-typing, .ag-proof-line.is-name { justify-content: flex-end; }
+.ag-proof-line.is-us { position: relative; z-index: 1; }
+
+.ag-proof-bubble { position: relative; flex: none; }
+.ag-proof-bubble p { position: relative; margin: 0; white-space: nowrap; }
+.ag-proof-bubble span { display: block; }
+.is-them .ag-proof-bubble { box-sizing: border-box; width: 232px; padding: 8px 12px; border-radius: 16px; color: var(--them-ink); background: var(--them); box-shadow: var(--rim); transform-origin: 0 100%; }
+.is-them .ag-proof-bubble.is-pill { width: auto; border-radius: 32px; }
+.is-us .ag-proof-bubble { box-sizing: border-box; width: 264px; padding: 8px 16px; color: #fff; transform-origin: 100% 100%; }
+.is-second .ag-proof-bubble { width: 194px; transform-origin: 82% 100%; }
+.ag-proof-blue {
+  position: absolute; inset: 0 auto auto 0; overflow: visible;
+  filter: drop-shadow(0 1px 1.5px rgb(40 93 245 / 0.1)) drop-shadow(0 1px 2px rgb(16 45 126 / 0.16));
+}
+
+.ag-proof-line.is-typing { position: relative; z-index: 1; padding-right: 8px; }
+.is-typing .ag-proof-bubble { display: flex; align-items: center; justify-content: center; gap: 4px; width: 49px; height: 36px; border-radius: 18px; background: var(--them); box-shadow: var(--rim); transform-origin: 100% 100%; }
+.is-typing i { width: 5px; height: 5px; border-radius: 50%; background: var(--dot); animation: ag-proof-dot 1.2s ease-in-out infinite; }
+.is-typing i:nth-child(2) { animation-delay: 0.15s; }
+.is-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes ag-proof-dot { 0%, 60%, 100% { transform: none; opacity: 0.45; } 30% { transform: translateY(-3px); opacity: 1; } }
+/* The reply is here: the dots leave the flow and fade where they were. */
+.ag-proof-line.is-typing.is-gone { position: absolute; right: 0; bottom: 0; margin: 0; z-index: 2; visibility: hidden; animation: ag-proof-gone 0.16s ease-out; }
+.is-gone i, .is-resting i { animation: none; }
+.is-resting .ag-proof-line.is-typing { animation: none; }
+@keyframes ag-proof-gone { from { visibility: visible; opacity: 1; transform: none; } to { visibility: visible; opacity: 0; transform: scale(0.9); } }
+
+.is-name { font-size: 11px; letter-spacing: -0.0165px; color: var(--name); }
+.is-name svg { display: block; flex: none; }
+
+/* On a phone every row keeps its room, so the page below never moves. */
+@container (max-width: 767px) {
+  .ag-proof-chat { height: auto; padding: 32px 0 40px; mask-image: linear-gradient(transparent 0, #000 32px); }
+  .ag-proof-thread { position: relative; inset: auto; margin: 0 16px 0 24px; display: block; }
+  .ag-proof-line.is-later { display: flex; visibility: hidden; }
+  .ag-proof-line.is-typing, .ag-proof-line.is-typing.is-gone { position: absolute; inset: 76px 0 auto auto; margin-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .ag-proof-line.is-typing.is-gone { animation: none; } }

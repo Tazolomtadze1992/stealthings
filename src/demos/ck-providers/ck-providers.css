@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&display=swap');
+@property --ck-turn { syntax: '<angle>'; inherits: false; initial-value: 120deg; }
+@property --ck-lap { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.ck-providers {
+  --ground: #f7f7f8; --rule: rgb(19 19 22 / 0.12); --ink: #131316; --text: #5e5f6e; --quiet: #747686; --off: #b7b8c2; --well: #eeeef0; --tile: #fff; --violet: #6c47ff;
+  --glow: #5de1ff 0%, #c7b2ff 45%, #ffb4e8 100%;
+  --risen: 0 0 0 0.5px rgb(0 0 0 / 0.05), 0 2px 4px rgb(0 0 0 / 0.1), 0 7px 7px rgb(0 0 0 / 0.09), 0 16px 9px rgb(0 0 0 / 0.05), 0 28px 11px rgb(0 0 0 / 0.01);
+  --slide: 600ms; --slide-wait: 150ms; --enter: 400ms; --enter-wait: 350ms; --exit: 450ms; --swift: cubic-bezier(0.175, 0.885, 0.32, 1.1); --even: cubic-bezier(0.4, 0, 0.2, 1);
+  --display: 'Inter Tight', 'Inter', system-ui, sans-serif; --font: 'Inter', system-ui, sans-serif;
+  container-type: inline-size; width: 100%; font-family: var(--font);
+}
+.ck-providers-hero { position: relative; isolation: isolate; overflow: hidden; padding: 176px 24px 40px; border-bottom: 1px solid var(--rule); background: var(--ground); }
+.ck-providers-board { z-index: -3; }
+.ck-providers-wash { position: absolute; inset: 0 0 -702px; z-index: -2; pointer-events: none; background: radial-gradient(154.86% 76.83% at 50% 22.26%, color-mix(in srgb, var(--ground) 40%, transparent) 8.98%, var(--ground) 45.99%); }
+/* Soft bands of light over the board. The same gradient as in ck-circuit, written for CSS. */
+.ck-providers-light { position: absolute; top: -48px; left: 50%; z-index: -1; width: 3504px; height: 918px; margin-left: -1752px; mix-blend-mode: overlay; pointer-events: none; background: radial-gradient(1739px 707px at 1741px 160px, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.3) 16%, rgb(102 102 102 / 0.6) 42% 46%, rgb(195 195 195 / 0.6) 66% 69.3%, rgb(136 136 136 / 0) 91.9%); }
+
+.ck-providers-page { display: grid; gap: 56px; max-width: 1200px; margin: 0 auto; }
+.ck-providers-words { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.ck-providers h1 { margin: 0; font: 700 32px/36px var(--display); letter-spacing: -0.5px; color: var(--ink); }
+.ck-providers p { margin: 16px 0 32px; font-size: 16px; line-height: 24px; letter-spacing: -0.1px; color: var(--text); }
+.ck-providers .ck-pill { align-self: center; }
+.ck-providers-film { position: relative; max-width: 100%; margin: -52px 0 24px; padding: 1px; border: 0; border-radius: 24px; background: conic-gradient(from var(--ck-lap), transparent 195deg, var(--violet) 300deg); font: 400 13px/20px var(--font); color: var(--ink); cursor: pointer; transition: transform 0.15s var(--even); animation: ck-providers-lap 4s linear infinite; }
+.ck-providers-film:active { transform: scale(0.98); }
+.ck-providers-film:focus { outline: none; } .ck-providers-film:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+.ck-providers-film > span { display: flex; align-items: center; gap: 8px; box-sizing: border-box; height: 26px; padding: 0 8px 0 4px; border: 1px solid rgb(19 19 22 / 0.1); border-radius: 22px; background: var(--tile); box-shadow: 0 2px 3px -1px rgb(0 0 0 / 0.08), inset 0 0 0 2px var(--tile); }
+.ck-providers-film svg { flex: none; color: var(--quiet); }
+.ck-providers-film b { overflow: hidden; margin-left: -2px; font-weight: 400; letter-spacing: -0.15px; text-overflow: ellipsis; white-space: nowrap; }
+.ck-providers-film i { display: none; width: 0.5px; height: 18px; background: rgb(19 19 22 / 0.15); }
+.ck-providers-film em { font-style: normal; font-weight: 500; white-space: nowrap; }
+.ck-providers-next { opacity: 0.6; transition: translate 0.3s cubic-bezier(0.4, 0.36, 0, 1); }
+.ck-providers-film:hover .ck-providers-next { translate: 2px; }
+
+.ck-providers-show { min-width: 0; }
+.ck-providers-names { overflow: hidden; padding: 12px; mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); }
+.ck-providers-names > div { position: relative; display: flex; gap: 8px; width: max-content; transition: translate var(--slide) cubic-bezier(1, -0.4, 0.35, 0.95) var(--slide-wait); }
+.ck-providers-names span { position: relative; padding: 8px 12px; border-radius: 99px; background: var(--tile); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 0 0 0 transparent; font-size: 14px; line-height: 14px; letter-spacing: -0.15px; color: var(--off); white-space: nowrap; transition: color 0.2s linear var(--enter-wait), box-shadow 0.2s linear var(--enter-wait); }
+.ck-providers-names span::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(transparent, rgb(0 0 0 / 0.02)); opacity: 0; transition: opacity 0.2s linear var(--enter-wait); }
+.ck-providers-names .is-on { color: var(--ink); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 4px 4px -2px rgb(0 0 0 / 0.04); }
+.ck-providers-names .is-on::after { opacity: 1; }
+
+.ck-providers-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 12px 12px; }
+.ck-providers-empty, .ck-providers-face, .ck-providers-home { container-type: inline-size; aspect-ratio: 180 / 118; border-radius: 16px; }
+.ck-providers-empty { background: linear-gradient(rgb(0 0 0 / 0.01), rgb(0 0 0 / 0.03)) var(--tile); box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.08), 0 0 0 0.5px rgb(0 0 0 / 0.02), inset 0 -2px 3px rgb(0 0 0 / 0.06), inset 0 0 4px rgb(0 0 0 / 0.05); }
+.ck-providers-home { position: relative; }
+.ck-providers-home::before { content: ''; position: absolute; inset: -2px; border-radius: 18px; background: var(--well); box-shadow: inset 0 2px 2px -1px rgb(0 0 0 / 0.08); }
+.ck-providers-home > div { position: absolute; inset: 2px; display: grid; place-items: center; border-radius: 14px; background: var(--tile); box-shadow: 0 1px 1px rgb(0 0 0 / 0.06), 0 2px 5px rgb(0 0 0 / 0.06); color: var(--ink); }
+.ck-providers-home svg { width: 40cqw; }
+.ck-providers-tile { position: relative; }
+.ck-providers-tile.is-on { z-index: 1; }
+.ck-providers-glow { position: absolute; inset: 0; border-radius: 16px; background: linear-gradient(var(--ck-turn), var(--glow)); opacity: 0.55; transition: filter var(--exit) var(--swift); }
+.ck-providers-face { position: relative; display: grid; place-items: center; background: var(--tile); box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.12), 0 0 0 0 transparent, 0 0 0 0 transparent, 0 0 0 0 transparent, 0 0 0 0 transparent; transition: box-shadow var(--exit) ease-in-out; }
+.ck-providers-face span { position: relative; width: 36cqw; height: 36cqw; }
+.ck-providers-face svg { overflow: visible; position: absolute; inset: 0; width: 100%; height: 100%; }
+.ck-providers-colour { opacity: 0; transition: opacity var(--exit) ease-in-out; }
+.is-on > .ck-providers-glow { filter: blur(16px); transition: filter var(--enter) var(--swift) var(--enter-wait); animation: ck-providers-turn 4s linear infinite; }
+.is-on > .ck-providers-face { box-shadow: var(--risen); transition: box-shadow var(--enter) ease-in-out var(--enter-wait); }
+.is-on .ck-providers-colour { opacity: 1; transition: opacity var(--enter) ease-in-out var(--enter-wait); }
+.is-asleep * { animation-play-state: paused !important; }
+@keyframes ck-providers-turn { to { --ck-turn: 480deg; } }
+@keyframes ck-providers-lap { to { --ck-lap: 360deg; } }
+
+@container (width >= 640px) {
+  .ck-providers-hero { padding: 224px 24px 64px; }
+  .ck-providers-board { translate: 0 52px; }
+  .ck-providers h1 { font-size: 40px; line-height: 44px; }
+  .ck-providers p { font-size: 18px; line-height: 28px; letter-spacing: -0.2px; }
+  .ck-providers .ck-pill { align-self: flex-start; }
+  .ck-providers-show { width: 100%; max-width: 576px; margin: 0 auto; }
+  .ck-providers-names { padding: 18px; } .ck-providers-names span { padding: 14px 18px; font-size: 15px; line-height: 15px; }
+  .ck-providers-tiles { gap: 12px; padding: 0 18px 18px; }
+}
+@container (width >= 768px) { .ck-providers-hero { padding-inline: 32px; } .ck-providers-film i { display: block; } .ck-providers h1 { font-size: 48px; line-height: 52px; } }
+@container (width >= 1024px) { .ck-providers-page { grid-template-columns: minmax(0, 584fr) minmax(0, 576fr); align-items: center; gap: 40px; } }
+@container (width >= 1280px) { .ck-providers h1 { font-size: 64px; line-height: 72px; letter-spacing: -0.7px; } }
+@media (prefers-reduced-motion: reduce) { .ck-providers *, .ck-providers-film { animation: none !important; transition: none !important; } }
